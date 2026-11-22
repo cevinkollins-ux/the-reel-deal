@@ -4,8 +4,23 @@
     {
       "name": "reel-deal-static",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8743"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8743",
+        "--bind",
+        "127.0.0.1"
+      ],
       "port": 8743
+    },
+    {
+      "name": "reel-deal-v2-dev",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "v2/tools/dev_server.py",
+        "8744"
+      ],
+      "port": 8744
     }
   ]
 }

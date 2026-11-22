@@ -89,7 +89,7 @@ and "Position" is billed ÷ cast size. ★ = one of IMDb's four "Known for" film
       is an unusually strong example because her fame comes from 90s period
       dramas. For many leads there may be little gap between top-billed films
       and most-voted films.
-- [ ] **Do older films get far fewer votes?** Our guess: yes, on both sites,
+- [x] **Do older films get far fewer votes?** (TMDB answered 2026-11-13, see below) Our guess: yes, on both sites,
       and especially on TMDB, whose users skew younger and which only started
       in 2008, while IMDb began in 1990. Her 1990s films are a hint:
       *Howards End* (617) and *Sense and Sensibility* (1,938) on TMDB.
@@ -100,3 +100,40 @@ and "Position" is billed ÷ cast size. ★ = one of IMDb's four "Known for" film
     bar for pre-2000 films), or use percentile within the decade instead.
   - Whether `popularity` or `vote_average` changes this differently from
     `vote_count`.
+
+## Votes by release year (TMDB, 2026-11-13)
+
+Pulled with `research_votes_by_year.py`: `/discover/movie` for each year,
+sorted by `vote_count`, top 1,000 films per year. TMDB stops paging at
+10,000 results, so a true all-films total isn't available. The top 1,000 is
+close to it, though: the 1,000th film has only 2–96 votes.
+
+| Year | Top 100 sum | Top 1000 sum | Films ≥5k votes | Films ≥1.5k | Most-voted film |
+|---|---|---|---|---|---|
+| 1955 | 31k | 41k | 1 | 4 | Lady and the Tramp (5.8k) |
+| 1965 | 35k | 49k | 0 | 3 | For a Few Dollars More (4.7k) |
+| 1975 | 69k | 85k | 3 | 7 | Jaws (12k) |
+| 1985 | 141k | 170k | 4 | 25 | Back to the Future (23k) |
+| 1990 | 194k | 231k | 10 | 31 | GoodFellas (15k) |
+| 1995 | 288k | 343k | 14 | 49 | Se7en (24k) |
+| 2005 | 428k | 581k | 22 | 89 | Batman Begins (24k) |
+| 2010 | 604k | 867k | 39 | 135 | Inception (41k) |
+| 2016 | 811k | 1.19M | 66 | 163 | Deadpool (34k) |
+| 2020 | 331k | 565k | 18 | 76 | Soul (12k) |
+| 2025 | 206k | 341k | 2 | 54 | Superman (5.8k) |
+
+Findings:
+
+1. **Yes, older films get far fewer votes.** A 1950s–60s year gets about
+   1/25th the votes of a mid-2010s year. 1990 gets about a quarter.
+2. **Votes peak around 2013–2017, then fall.** Recent films haven't built up
+   votes yet, and 2020 was a COVID year. So the bias is against *new* films too.
+3. **A fixed 5k cutoff means very different things from year to year.** It
+   covers about 1 film a year in the 1950s–60s, about 10 in 1990, about 60 in
+   2016 and 2 in 2025. Even *Singin' in the Rain* (3.7k), *Dr. No* (4.3k) and
+   *Butch Cassidy* (2.6k) miss it.
+4. **The top 50 and top 100 move together with the top 1,000.** All three track
+   the same curve, so any of them works as a per-year scale.
+
+Idea: replace the fixed cutoff with **rank within release year** (e.g. top
+~50 by votes for that year), or scale the cutoff by the year's top-100 sum.

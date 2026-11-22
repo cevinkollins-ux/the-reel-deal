@@ -70,12 +70,9 @@ this rule.
   2010–2016").
 - Released before 2000, and a matching "2000 or later". The same pair could
   work for other cutoff years (e.g. before/after 1990).
-- 1-word title.
-- 2-word title.
-- 3-word title.
-- More than 3 words in the title.
-  - For all four word counts, articles and "and" don't count as words
-    ("the", "a", "an", "and"), so "The Dark Knight" is 2 words.
+- **Done (2026-11-19):** Title word count: 1 word, 2 words, 3 words, 3 or
+  more, 4 or more. Articles and "and" don't count as words ("the", "a",
+  "an", "and"), so "The Dark Knight" is 2 words. Dealt from 2026-11-27.
 - Title contains a number, written as digits or spelled out ("3" and
   "Three" both count).
 
