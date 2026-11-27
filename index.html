@@ -757,6 +757,15 @@ function titleHasWordCount(title, value){
   return value.endsWith("+") ? n >= want : n === want;
 }
 
+// A word with the same letter twice in a row: the SS in "Jurassic Park", the
+// OO in "Goodfellas". Spaces and punctuation break a pair, so "Black Klansman"
+// doesn't count, and digits aren't letters, so "2001" doesn't either.
+const DOUBLE_LETTER_VALUES = ["any"];
+function doubleLetterLabel(){ return 'a word with a double letter (like the "SS" in Jurassic)'; }
+function titleHasDoubleLetter(title){
+  return /([A-Z])\1/.test(plainTitle(title));
+}
+
 function releasedInRange(releaseDate, range){
   const [from, to] = range.split("-").map(Number);
   const year = releaseYear(releaseDate);
@@ -1408,6 +1417,18 @@ const CATEGORY_TYPES = {
     minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
     matches: (profile, v) => profile.credits.filter(m => titleHasWordCount(m.title, v)),
   },
+  // Added 2026-11-27, when that day's Daily was already out.
+  doubles: {
+    name: "Title has a double letter",
+    dealsFrom: "2026-11-28",
+    family: "title",
+    label: v => `Title has ${doubleLetterLabel(v)}`,
+    values: () => DOUBLE_LETTER_VALUES,
+    optionLabel: doubleLetterLabel,
+    minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
+    minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
+    matches: (profile, v) => profile.credits.filter(m => titleHasDoubleLetter(m.title)),
+  },
   years: {
     name: "Release-year range",
     family: "time",
@@ -1614,7 +1635,9 @@ const FAQ_ITEMS = [
         <b>Title contains F, V, W or Y</b> checks the whole title, "The" included, for any one of those
         letters. <b>Title has N words</b> counts the words in the title, leaving out "the", "a", "an"
         and "and": "The Dark Knight" is 2 words, "Spider-Man" is 1. "3 or more" and "4 or more" include
-        anything longer. <b>Released</b> ranges (e.g. "Released 2010–2016") include both end years. All of these
+        anything longer. <b>Title has a word with a double letter</b> needs the same letter twice in a row
+        inside one word, like the "SS" in <i>Jurassic Park</i> or the "LL" in <i>Kill Bill</i>; numbers don't count.
+        <b>Released</b> ranges (e.g. "Released 2010–2016") include both end years. All of these
         go by TMDb's English title and release date.`
   },
   {
@@ -2079,7 +2102,7 @@ const DEAL = {
   familyTypes: {
     genre: [["genre", 1]],
     time:  [["decade", 50], ["years", 50]],
-    title: [["startswith", 50], ["contains", 25], ["words", 25]],
+    title: [["startswith", 40], ["contains", 20], ["words", 20], ["doubles", 20]],
   },
 };
 const ATTRIBUTE_FAMILIES = Object.keys(DEAL.familyTypes);

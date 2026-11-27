@@ -73,6 +73,8 @@ this rule.
 - **Done (2026-11-19):** Title word count: 1 word, 2 words, 3 words, 3 or
   more, 4 or more. Articles and "and" don't count as words ("the", "a",
   "an", "and"), so "The Dark Knight" is 2 words. Dealt from 2026-11-27.
+- **Done (2026-11-27):** Title has a word with a double letter (the SS in
+  "Jurassic Park"). Dealt from 2026-11-28.
 - Title contains a number, written as digits or spelled out ("3" and
   "Three" both count).
 

@@ -61,7 +61,7 @@ The script needs its own TMDb API key (separate from the one in the browser page
 
 ## Categories
 
-Every category comes from one of eight fixed types. Each type is one entry in the `CATEGORY_TYPES` table in `index.html`, which says everything about it: its label, allowed values, what a deal tries, how matching films are found, and how a guess is checked. To add a type, add an entry at the end of the table (the comment above it lists the fields) with a `dealsFrom` date, so Dailies already in play don't change.
+Every category comes from one of ten fixed types (one of them retired). Each type is one entry in the `CATEGORY_TYPES` table in `index.html`, which says everything about it: its label, allowed values, what a deal tries, how matching films are found, and how a guess is checked. To add a type, add an entry at the end of the table (the comment above it lists the fields) with a `dealsFrom` date, so Dailies already in play don't change.
 
 | Type | Example | Source array |
 |---|---|---|
@@ -73,15 +73,17 @@ Every category comes from one of eight fixed types. Each type is one entry in th
 | Title starts with | "Title starts with D–M" | any 7–10 letter span of the alphabet (`allLetterRanges()`) |
 | Title contains | "Title contains F, V, W or Y" | `CONTAINS_LETTER_SETS` |
 | Title word count | 'Title has 2 words (ignore "The", "A/An", "And")' | `TITLE_WORD_COUNTS`: 1, 2, 3, 3 or more, 4 or more |
+| Title has a double letter | 'Title has a word with a double letter (like the "SS" in Jurassic)' | `DOUBLE_LETTER_VALUES` (one value) |
 | Release-year range | "Released 2010–2016" | any 5–10 year span from 1980 to this year (`allYearRanges()`) |
 
-A deal picks 3 categories at random from the combined pool of all eight types (co-star candidates are limited to a random 15 other actors per deal, to keep the solvability check fast; letter and year ranges are limited to 3 of each per deal, so the dozens of possible ranges don't crowd out the other types). A dealt grid never has two categories of the same type, so no Comedy + Drama and no two co-stars. Dailies follow this rule from 2026-11-10 on (`ONE_CATEGORY_PER_TYPE_FROM`). In Sandbox, your own picks can share a type, but **Fill in grid** never adds a repeat.
+A deal picks 3 categories at random from the combined pool of all the types (co-star candidates are limited to a random 15 other actors per deal, to keep the solvability check fast; letter and year ranges are limited to 3 of each per deal, so the dozens of possible ranges don't crowd out the other types). A dealt grid never has two categories of the same type, so no Comedy + Drama and no two co-stars. Dailies follow this rule from 2026-11-10 on (`ONE_CATEGORY_PER_TYPE_FROM`). In Sandbox, your own picks can share a type, but **Fill in grid** never adds a repeat.
 
 - **Title starts with** goes by a title's first letter, accents ignored. Each letter range is dealt with a random article rule, and the label always names it: "Title starts with P–Z" counts "The Big Short" as T; `(ignore "The")` skips a leading "The"; `(ignore "A/An")` skips a leading "A" or "An"; `(ignore articles)` skips all three. A title starting with a number fits no range. Dailies before 2026-11-12 (`ARTICLE_MODES_FROM`) always ignore articles, and now say so.
 - **Director** was retired on 2026-11-22: most actors have only one film with a given director, so a cell often had one right answer that another cell could use up. **Co-star** and **franchise** columns need at least 3 shared films per actor (1 well known) from the same date; at 1, 61% of co-star pairings and 40% of franchise ones had a single answer. The upcoming pre-dealt Dailies were re-dealt under these rules.
 - The scoreboard shows the grid's best possible score ("of N possible"): the highest total from nine different films, one per cell.
 - **Title contains** checks the whole title, "The" included.
 - **Title word count** leaves out "the", "a", "an" and "and" (or "&"), so "The Dark Knight" is 2 words; punctuation doesn't split a word, so "Spider-Man" is 1. It's dealt in Dailies from 2026-11-27 on (its `dealsFrom`), after the pre-dealt ones.
+- **Title has a double letter** needs the same letter twice in a row inside one word: the SS in "Jurassic Park", the LL in "Kill Bill". A space or punctuation breaks a pair ("Black Klansman" doesn't count), and digits aren't letters ("2001" doesn't count on its own). It's dealt in Dailies from 2026-11-28 on (its `dealsFrom`); the title family's weights are now starts with 40, contains 20, word count 20, double letter 20.
 - **Release-year ranges** include both end years. A range that's exactly a decade (e.g. 2010–2019) is left out, since Decade covers it.
 - Like Genre and Decade, these three need at least 5 matching films per actor before they're dealt. They use only a film's title and release date, so they cost no extra TMDb calls.
 - These three types only appear in Dailies from 2026-11-09 on (`TITLE_YEAR_CATEGORIES_FROM`), so a Daily already in progress didn't change when they were added. Random deals and Sandbox have them now.
