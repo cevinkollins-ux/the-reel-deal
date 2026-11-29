@@ -7,3 +7,6 @@ __pycache__/
 # v2 dev tooling
 .env
 v2/.cache/
+
+# IMDb bulk data (kept on disk, too big for GitHub)
+imdb_free_data/

@@ -430,6 +430,86 @@
   .faq-q{font-weight:700;margin-bottom:3px;}
   .faq-a{color:#4a4536;line-height:1.4;}
   .faq-a code{background:#e4dcc7;padding:1px 4px;}
+  /* ---------- Tabs: Play | Explorer ---------- */
+  .tabs{display:flex;gap:4px;margin:-10px 0 18px;border-bottom:1px solid var(--ink);}
+  .tab-btn{
+    background:transparent;color:#5a5240;border:1px solid transparent;border-bottom:none;
+    padding:7px 16px;margin-bottom:-1px;font-size:0.92rem;
+  }
+  .tab-btn:hover{background:rgba(0,0,0,0.05);color:var(--ink);}
+  .tab-btn.active{background:var(--paper);color:var(--ink);border-color:var(--ink);font-weight:700;}
+  .tab-lock{font-size:0.72rem;font-weight:400;font-style:italic;color:#8a8265;}
+
+  /* ---------- Explorer ---------- */
+  .x-searchbar{display:flex;margin-bottom:16px;}
+  .x-searchbar input{flex:1;font-size:1rem;}
+  .x-panel{background:var(--card);border:1px solid var(--ledger-line);padding:16px 18px;margin-bottom:18px;}
+  .x-panel h2{font-family:Georgia,serif;font-size:1.05rem;margin:0 0 10px;}
+  .x-panel h2 .muted{font-weight:400;font-size:0.8rem;}
+  .x-locked{text-align:center;padding:30px 18px;}
+  .x-locked p{max-width:52ch;margin:8px auto 16px;line-height:1.5;color:#5a5240;}
+  a.x-link{color:var(--ink);text-decoration:none;border-bottom:1px dotted #8a8265;}
+  a.x-link:hover{color:var(--brass);border-bottom-color:var(--brass);}
+  .x-thumb{
+    width:40px;flex:none;aspect-ratio:2/3;object-fit:cover;display:inline-block;
+    background:#e4dcc7;border:1px solid var(--ledger-line);vertical-align:middle;
+  }
+  .x-broken{visibility:hidden;}
+  .x-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;}
+  @media (max-width:640px){ .x-cols{grid-template-columns:1fr;} }
+  .x-list{list-style:none;margin:0;padding:0;}
+  .x-list li{border-bottom:1px solid #ece5d3;}
+  .x-list li:last-child{border-bottom:none;}
+  .x-list a{display:flex;gap:10px;align-items:center;padding:6px 4px;color:var(--ink);text-decoration:none;}
+  .x-list a:hover{background:#efe4c8;}
+  .x-list .x-name{font-weight:700;}
+  .x-list .x-meta{font-size:0.78rem;color:#8a8265;line-height:1.35;}
+  .x-hero{display:flex;gap:20px;align-items:flex-start;}
+  .x-hero-img{width:185px;flex:none;aspect-ratio:2/3;object-fit:cover;background:#e4dcc7;border:1px solid var(--ledger-line);}
+  .x-hero h1{font-size:1.7rem;margin:0 0 2px;}
+  .x-hero h1 .muted{font-style:normal;font-weight:400;font-size:1.2rem;}
+  .x-tagline{font-style:italic;color:#5a5240;margin:0 0 10px;}
+  .x-facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;font-size:0.88rem;}
+  .x-facts dt{color:#8a8265;white-space:nowrap;}
+  .x-facts dd{margin:0;}
+  .x-overview{line-height:1.5;font-size:0.92rem;margin:12px 0 0;}
+  .x-bio summary{cursor:pointer;list-style:none;}
+  .x-bio summary::-webkit-details-marker{display:none;}
+  .x-bio summary span{color:var(--brass);text-decoration:underline;}
+  .x-bio p{white-space:pre-line;}
+  .x-badge{
+    display:inline-block;font-size:0.7rem;font-style:normal;font-weight:400;letter-spacing:0.3px;
+    border:1px solid var(--brass);color:var(--brass);padding:0 5px;vertical-align:middle;
+  }
+  .x-badge.warn{border-color:var(--wrong);color:var(--wrong);}
+  .x-ext{font-size:0.8rem;margin-top:10px;}
+  .x-ext a{color:var(--brass);margin-right:12px;}
+  .x-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 12px;}
+  .x-card{color:var(--ink);text-decoration:none;font-size:0.8rem;line-height:1.3;}
+  .x-card img, .x-card .x-noimg{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#e4dcc7;border:1px solid var(--ledger-line);margin-bottom:4px;}
+  .x-card:hover .x-card-name{color:var(--brass);}
+  .x-card-name{font-weight:700;}
+  .x-card .x-meta{color:#8a8265;}
+  .x-card .x-pts{color:var(--correct);font-weight:700;}
+  .x-table thead th{top:0;}
+  /* Phones scroll a wide table sideways (which costs the sticky header there). */
+  @media (max-width:640px){ .x-tablewrap{overflow-x:auto;} }
+  .x-table td{vertical-align:middle;}
+  .x-titlecell{display:flex;gap:10px;align-items:center;}
+  .x-titlecell .x-meta{font-size:0.76rem;color:#8a8265;}
+  .x-table tr.x-ruled td{color:#8a8265;}
+  .x-table tr.x-ruled a.x-link{color:#6e6650;}
+  .x-table-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:0.78rem;color:#8a8265;margin-bottom:6px;}
+  .x-table-tools label{cursor:pointer;}
+  .x-more-btn{margin-top:12px;font-size:0.8rem;padding:5px 12px;}
+  @media (max-width:520px){
+    .x-hero{flex-direction:column;}
+    .x-hero-img{width:140px;}
+    .x-table .col-billed, .x-table .col-rating{display:none;}
+    .x-thumb{width:30px;}
+  }
+  body.explorer-unlocked .answer .poster{cursor:pointer;}
+
   /* Phones only: where the result of a guess is shown (see below). */
   .result-bar{display:none;}
   @media (max-width:640px){
@@ -469,6 +549,19 @@
     <div class="sub">A movie trivia grid. Name a film linking each actor to each category — 50 points for a valid answer, up to 50 more for a deep cut: a film few people would connect with that actor. Play today's Daily against your friends, or deal a fresh grid any time.</div>
   </header>
 
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" id="tabPlay" role="tab" aria-selected="true">Play</button>
+    <button type="button" class="tab-btn" id="tabExplore" role="tab" aria-selected="false">Explorer <span class="tab-lock" id="tabExploreLock"></span></button>
+  </nav>
+
+  <div id="explorer" style="display:none;">
+    <div class="x-searchbar" id="xSearchBar">
+      <input type="text" id="xSearch" placeholder="Search for a film or a person…" autocomplete="off" aria-label="Search films and people">
+    </div>
+    <div id="explorerBody"></div>
+  </div>
+
+  <div id="playView">
   <div class="setup">
     <div class="row">
       <button id="dailyPuzzle">Today's Daily</button>
@@ -506,6 +599,7 @@
     </table>
     <div class="used-list" id="usedList"></div>
   </div>
+  </div><!-- /playView -->
 
   <footer>
     Data from TMDb. The deep-cut bonus comes from a film's TMDb votes for its release year and the actor's billing.
@@ -1023,6 +1117,7 @@ let guessCount = 0; // films submitted on this grid, right or wrong (shown, neve
 let sandboxMode = false;
 let gridContext = null; // {kind:"random"|"daily"|"shared"|"custom", date?:"YYYY-MM-DD"} for the grid being played
 let gridLocked = false; // true once a Daily's answers have been revealed — no more submissions
+let answersRevealed = false; // "Ready to see answers" clicked on this grid (opens See All and the Explorer)
 let sandboxCellCounts = {}; // "r-c" -> valid-answer count, kept in sync by refreshSandboxCell
 
 const el = id => document.getElementById(id);
@@ -1110,7 +1205,11 @@ function foldText(text){
 
 // Why a cast credit doesn't count as an answer, or null if it does.
 //   junk         fails isRealFeatureCredit (no votes, bonus content, ...)
-//   unreleased   no release date yet, or one in the future
+//   unreleased   no release date at all
+//   upcoming     a release date in the future. Counts once the film's own page
+//                shows a set release (see hasSetReleaseDate) — checked only
+//                when someone answers with it. TMDb lists no votes for a film
+//                that isn't out, so the vote minimum doesn't apply to these.
 //   archive      the actor is only in it through archive footage or sound
 //   documentary  appears as themself (or with no role named) in a documentary.
 //                Narrating one is a role and still counts.
@@ -1118,8 +1217,9 @@ function foldText(text){
 //                named after them (a stand-up special, say). Playing yourself
 //                in a fiction film (Margot Robbie in The Big Short) counts.
 function ineligibleReason(actorName, m, today){
-  if(!isRealFeatureCredit(m.title, m.vote_count, m.video)) return "junk";
-  if(!m.release_date || m.release_date > today) return "unreleased";
+  const upcoming = !!m.release_date && m.release_date > today;
+  if(!isRealFeatureCredit(m.title, upcoming ? MIN_VOTE_COUNT : m.vote_count, m.video)) return "junk";
+  if(!m.release_date) return "unreleased";
   const character = m.character || "";
   const genres = m.genre_ids || [];
   if(ARCHIVE_ROLE_PATTERN.test(character)) return "archive";
@@ -1127,13 +1227,25 @@ function ineligibleReason(actorName, m, today){
   if(genres.includes(GENRE_IDS["Documentary"]) && (asSelf || !character.trim())) return "documentary";
   if(asSelf && (genres.includes(GENRE_IDS["Music"]) || genres.includes(GENRE_IDS["TV Movie"]))) return "self";
   if(asSelf && foldText(m.title).includes(foldText(actorName))) return "self";
-  return null;
+  return upcoming ? "upcoming" : null;
+}
+
+// Does a film that isn't out yet have a set release date? TMDb's status can't
+// say: Dune: Part Three is "Post Production" a month before its December 18
+// opening. What tells a dated film from one still in development is whether a
+// release (theatrical, digital, ...) is listed for some country. A film that's
+// been cancelled, or is only planned or rumored, doesn't count either way.
+function hasSetReleaseDate(details){
+  if(["Canceled", "Planned", "Rumored"].includes(details.status)) return false;
+  return ((details.release_dates || {}).results || [])
+    .some(country => (country.release_dates || []).some(r => r.release_date));
 }
 
 // What the player is told when they submit a film that's ruled out.
 const INELIGIBLE_MESSAGES = {
   junk:        (film) => `${film} doesn't look like a real feature film on TMDb (no votes or bonus content) — try another title.`,
-  unreleased:  (film) => `${film} isn't out yet — only released films count.`,
+  unreleased:  (film) => `${film} has no release date yet — only films that are out or have a set release date count.`,
+  upcoming:    (film) => `${film} isn't out yet and has no set release date (it's still in development), so it doesn't count.`,
   archive:     (film, actor) => `${actor} is only in ${film} through archive footage, so it doesn't count.`,
   documentary: (film, actor) => `${actor} appears in ${film} as themself — a documentary only counts for a role or for narrating it.`,
   self:        (film, actor) => `${actor} appears in ${film} as themself, not in a role, so it doesn't count.`,
@@ -1145,7 +1257,7 @@ const INELIGIBLE_MESSAGES = {
 const movieDetailCache = new Map(); // movieId -> Promise<details>
 function getMovieDetails(movieId){
   if(movieDetailCache.has(movieId)) return movieDetailCache.get(movieId);
-  const pending = tmdb(`/movie/${movieId}`);
+  const pending = tmdb(`/movie/${movieId}`, {append_to_response: "release_dates"});
   pending.catch(() => movieDetailCache.delete(movieId)); // don't cache failures
   movieDetailCache.set(movieId, pending);
   return pending;
@@ -1548,7 +1660,9 @@ async function openActorHeadshot(actorName){
       setModalBody(`<div class="modal-status">TMDb doesn't have a photo for this actor.</div>`);
       return;
     }
-    setModalBody(`<div class="headshot"><img id="headshotImg"><div class="credit">Photo via TMDb</div></div>`);
+    const explore = explorerUnlocked() && profile.id
+      ? ` · <a class="faq-link" href="#explore/person/${profile.id}">Open in the Explorer</a>` : "";
+    setModalBody(`<div class="headshot"><img id="headshotImg"><div class="credit">Photo via TMDb${explore}</div></div>`);
     const img = el("headshotImg");
     img.alt = `Photo of ${actorName}`;
     // A path can go stale between TMDb's index and its CDN; show a line of
@@ -1593,7 +1707,7 @@ const FAQ_ITEMS = [
     q: "Which films count as an answer?",
     a: `A released feature film the actor has a role in. That leaves out:
         films with no TMDb votes, bonus content (making-ofs, featurettes, trailers, theme-park videos),
-        shorts under ${MIN_RUNTIME_MINUTES} minutes, films that aren't out yet, appearances made only of archive footage, and
+        shorts under ${MIN_RUNTIME_MINUTES} minutes, films that aren't out yet and have no set release date (one with a date counts, for the base ${SCORING.base} points only), appearances made only of archive footage, and
         appearances as themself in documentaries, award shows and TV specials. Narrating a documentary
         counts, and so does playing yourself in a fiction film. If you submit one of these, the cell
         tells you which rule it ran into.`
@@ -1663,6 +1777,15 @@ const FAQ_ITEMS = [
         shown above the grid — if yours doesn't match a friend's, have them click <b>Share grid</b> and
         open their link; a link to today's Daily becomes your Daily. This is the v2 Daily: it's a
         different grid from the original game's Daily on the same date.`
+  },
+  {
+    q: "What's the Explorer?",
+    a: `A bare-bones film and actor lookup, so you can click from an actor to a film to another actor
+        without leaving the site. It covers films only (no TV), from TMDb, with the game's own view of
+        each credit: whether it counts as an answer and what it would score. So it can't be used to look
+        answers up mid-game, it opens only once the grid you're on is done: all nine cells filled, or
+        <b>Ready to see answers</b> clicked (which ends a Daily). Sandbox mode has it open. "Shot on"
+        (film or digital, format, camera) comes from Wikidata, which has it for only some films.`
   }
 ];
 
@@ -1763,7 +1886,7 @@ async function drawLab(){
   const known = films.filter(f => f.s.link >= lab.settings.knownLink).length;
   const reasons = {};
   profile.rejected.forEach(x => { reasons[x.reason] = (reasons[x.reason] || 0) + 1; });
-  const reasonNames = {junk:"no votes / bonus content", unreleased:"unreleased", archive:"archive footage", documentary:"documentary as self", self:"special as self", short:"shorts"};
+  const reasonNames = {junk:"no votes / bonus content", unreleased:"unreleased", archive:"archive footage", documentary:"documentary as self", self:"special as self", short:"shorts", upcoming:"not out yet"};
   const ruledOut = Object.entries(reasons).map(([k, n]) => `${n} ${reasonNames[k] || k}`).join(", ");
   el("labSummary").innerHTML = `<b>${films.length}</b> films count for ${escapeHtml(actor)}, <b>${known}</b> of them well known ` +
     `(link ≥ ${lab.settings.knownLink.toLocaleString()}). ` + (ruledOut ? `Not counted: ${ruledOut}.` : "");
@@ -1905,8 +2028,8 @@ const FILM_COLUMNS = {
 // re-sorts that table only; the next one opens on Votes again.
 const FILM_TABLE_DEFAULT_SORT = {key:"votes", dir:"desc"};
 
-function sortFilms(films, key, dir){
-  const col = FILM_COLUMNS[key];
+function sortFilms(films, key, dir, columns=FILM_COLUMNS){
+  const col = columns[key];
   const sign = dir === "asc" ? 1 : -1;
   return [...films].sort((a, b) => {
     const av = col.value(a), bv = col.value(b);
@@ -1945,7 +2068,10 @@ function renderFilmTable({films, kind, columns, notesHtml = "", mineId = null, p
       const cells = columns.map(key => {
         const col = FILM_COLUMNS[key];
         const tag = key === "title" && mine ? `<span class="mine-tag">your pick</span>` : "";
-        return `<td class="${col.num ? "num" : ""} col-${key}">${col.cell(f)}${tag}</td>`;
+        // Outside Sandbox (where a click copies an API snippet), a title opens the film in the Explorer.
+        const html = key === "title" && !sandboxMode && explorerUnlocked()
+          ? `<a class="x-link" href="#explore/movie/${f.id}">${col.cell(f)}</a>` : col.cell(f);
+        return `<td class="${col.num ? "num" : ""} col-${key}">${html}${tag}</td>`;
       }).join("");
       return `<tr class="${cls}" data-movie-id="${f.id}" data-movie-title="${escapeHtml(f.title)}">${cells}</tr>`;
     }).join("");
@@ -2049,6 +2175,8 @@ function enableSeeAll(){
     puzzle.categories.forEach((cat, c) => injectCellSeeAll(r, c));
   });
   el("seeAllReadyBtn").disabled = true;
+  answersRevealed = true;
+  updateExplorerAccess();
   el("statusLine").textContent = "\"See All\" is ready on each actor and grid box — works whether or not you've answered that cell.";
 }
 
@@ -2626,6 +2754,7 @@ function startGrid(actors, categories, context, saved=null){
   puzzle = {actors, categories};
   gridContext = context;
   gridLocked = false;
+  answersRevealed = false;
   cellAnswers = {};
   cellSelections = {};
   usedMovieIds = new Set();
@@ -2707,6 +2836,7 @@ function refreshScoreDisplay(){
   el("filledCount").textContent = `${Object.keys(cellAnswers).length} / 9 filled` +
     (guessCount ? ` · ${guessCount} guess${guessCount === 1 ? "" : "es"}` : "");
   refreshUsedList();
+  updateExplorerAccess();
 }
 
 // A solved cell becomes the film's poster with its score as a badge in the
@@ -2733,6 +2863,8 @@ function renderCorrectCell(r, c, ans){
     // A path can go stale between TMDb's index and its CDN — fall back to the
     // title rather than leaving a broken-image icon in the cell.
     img.addEventListener("error", () => img.replaceWith(titleEl));
+    // Once the grid is done, a poster opens that film in the Explorer.
+    img.addEventListener("click", () => { if(explorerUnlocked()) location.hash = `#explore/movie/${ans.id}`; });
     img.src = POSTER_IMAGE_BASE + ans.poster_path;
     wrap.appendChild(img);
   } else {
@@ -2763,13 +2895,14 @@ function openPointsBreakdown(ans){
   const billed = ans.order == null ? null : Number(ans.order) + 1;
   const weight = Number(ans.weight) || billingWeight(ans.order == null ? null : Number(ans.order));
   const link = Math.round(adj * weight);
-  const filmLine = `${votes.toLocaleString()} TMDb votes` +
+  const filmLine = ans.upcoming ? `not out yet — TMDb lists it for ${escapeHtml(ans.release_date || "")}` : `${votes.toLocaleString()} TMDb votes` +
     (rank ? ` — about #${rank.toLocaleString()} among ${escapeHtml(year)} releases` : "") +
     (Math.abs(adj - votes) >= Math.max(20, votes * 0.1) ? `, which counts as ${adj.toLocaleString()} once adjusted for its year` : "");
   const roleLine = (billed ? `billed ${ordinal(billed)}` : "no billing position on TMDb") +
     (ans.voice ? ", a voice role" : "") +
     (weight < 0.995 ? ` — counts ×${weight.toFixed(2)}` : " — counts in full");
-  const verdict = bonus === 0 ? "This is one of the first films people would name."
+  const verdict = ans.upcoming ? "It isn't out yet, so there are no votes to judge how deep a cut it is — it earns no bonus."
+    : bonus === 0 ? "This is one of the first films people would name."
     : bonus < 20 ? "A well-known pairing, so only a small bonus."
     : bonus < 40 ? "Not an obvious pick."
     : bonus < SCORING.bonusMax ? "A real deep cut." : "About as deep as cuts get.";
@@ -2780,7 +2913,7 @@ function openPointsBreakdown(ans){
       <div class="total">${Number(ans.points) || 0} pts</div>
       <div class="detail"><b>The film:</b> ${filmLine}.</div>
       <div class="detail"><b>The role:</b> ${roleLine}.</div>
-      <div class="detail"><b>Link strength:</b> ${link.toLocaleString()}. ${verdict}</div>
+      <div class="detail">${ans.upcoming ? "" : `<b>Link strength:</b> ${link.toLocaleString()}. `}${verdict}</div>
       <div class="note">Link strength is the film's year-adjusted votes × the billing weight. At
         ${SCORING.bonusZeroAt.toLocaleString()} or more there's no bonus; at ${SCORING.bonusFullAt} or less it's the full ${SCORING.bonusMax}.
         More in Methodology &amp; FAQ.</div>
@@ -2919,6 +3052,7 @@ function enterSandboxMode(){
   gridContext = null;
   el("usedList").textContent = "";
   el("statusLine").textContent = "Sandbox mode — pick an actor for each row and a category for each column.";
+  updateExplorerAccess();
 
   renderSandboxGrid();
 }
@@ -3240,8 +3374,9 @@ async function doAutocomplete(r, c, query){
     const data = await tmdb("/search/movie", {query});
     if(autocompleteSeq[key] !== seq || !list) return; // the player has typed more since
     const today = todayInNewYork();
-    const filtered = (data.results || []).filter(m =>
-      isRealFeatureCredit(m.title, m.vote_count, m.video) && m.release_date && m.release_date <= today);
+    // A film that isn't out yet has no votes, but can still be an answer.
+    const filtered = (data.results || []).filter(m => m.release_date &&
+      isRealFeatureCredit(m.title, m.release_date > today ? MIN_VOTE_COUNT : m.vote_count, m.video));
     if(!filtered.length){
       list.style.display = "none";
       list.innerHTML = "";
@@ -3363,6 +3498,19 @@ async function submitGuess(r, c){
       }
     }
 
+    // A film that isn't out yet counts if it has a set release date. With no
+    // votes yet there's nothing to say how deep a cut it is, so it earns the
+    // base points and no bonus.
+    if(ruledOut && ruledOut.reason === "upcoming"){
+      const details = await getMovieDetails(film.id);
+      if(hasSetReleaseDate(details)){
+        const restored = {...ruledOut.credit, bonus: 0, points: SCORING.base, upcoming: true};
+        profile.rejected.delete(film.id);
+        profile.byId.set(film.id, restored);
+        profile.credits.push(restored);
+      }
+    }
+
     const credit = profile.byId.get(film.id);
     if(!credit){
       const why = profile.rejected.get(film.id);
@@ -3394,7 +3542,7 @@ async function submitGuess(r, c){
       title: credit.title, release_date: credit.release_date, id: credit.id,
       points: credit.points, bonus: credit.bonus, vote_count: credit.vote_count,
       order: credit.order, voice: credit.voice, weight: credit.weight,
-      year_rank: credit.year_rank, adj_votes: credit.adj_votes,
+      year_rank: credit.year_rank, adj_votes: credit.adj_votes, upcoming: !!credit.upcoming,
       poster_path: credit.poster_path || details.poster_path || null
     };
     cellAnswers[key] = ans;
@@ -3420,8 +3568,608 @@ function refreshUsedList(){
   el("usedList").textContent = entries.length ? "Used so far: " + entries.join(", ") : "";
 }
 
+// ---------- Explorer: look films and people up without leaving the site ----------
+// A second tab with a page per film and per person, linked both ways, so you
+// can click from an actor to a film to a co-star and on. Films only: a
+// person's TV work isn't listed. Every page is plain TMDb data plus the game's
+// own view of it (does a credit count as an answer, what would it score).
+//
+// So it can't be used to look answers up mid-game, it opens only once the grid
+// on screen is done: all nine cells filled, or "Ready to see answers" clicked
+// (which ends a Daily). Sandbox mode has it open, as it shows every answer anyway.
+//
+// Pages live in the URL hash (#explore, #explore?q=..., #explore/movie/ID,
+// #explore/person/ID), so links are plain <a href>s and the browser's Back
+// button walks back through what you clicked.
+
+const X_IMG = {thumb:"https://image.tmdb.org/t/p/w92", card:"https://image.tmdb.org/t/p/w185", hero:"https://image.tmdb.org/t/p/w342"};
+const POOL_NAME_BY_ID = new Map(Object.entries(ACTOR_IDS).map(([name, id]) => [id, name]));
+const X_CAST_SHOWN = 18;           // cast cards before "Full cast"
+const X_KNOWN_FOR = 8;             // posters in a person's "Known for" row
+const X_DETAIL_CONCURRENCY = 6;    // /movie/{id} calls in flight while filling in box office
+const X_RECENT_KEY = "reel2_explorer_recent";
+const X_REASON_LABELS = {
+  junk:"minor entry", unreleased:"no date", upcoming:"not out yet", archive:"archive footage",
+  documentary:"as self", self:"as self", short:"short",
+};
+
+function explorerUnlocked(){
+  if(sandboxMode || !puzzle) return true;
+  return answersRevealed || gridLocked || Object.keys(cellAnswers).length >= 9;
+}
+
+// Called whenever the grid's state changes. Re-draws the Explorer only when it
+// flips between open and locked, so a page you're reading isn't reloaded.
+let explorerWasUnlocked = null;
+function updateExplorerAccess(){
+  const open = explorerUnlocked();
+  document.body.classList.toggle("explorer-unlocked", open);
+  el("tabExploreLock").textContent = open ? "" : "· locked";
+  el("tabExplore").title = open ? "Look up films and people" : "Opens once you've finished this grid";
+  if(explorerWasUnlocked !== null && explorerWasUnlocked !== open && parseExplorerHash()) routeView();
+  explorerWasUnlocked = open;
+}
+
+// TMDb GETs for the Explorer, kept for the session so Back is instant.
+const explorerCache = new Map();
+function xGet(path, params={}){
+  const key = path + "?" + new URLSearchParams(params).toString();
+  if(!explorerCache.has(key)){
+    const pending = tmdb(path, params);
+    pending.catch(() => explorerCache.delete(key));
+    explorerCache.set(key, pending);
+  }
+  return explorerCache.get(key);
+}
+
+// ----- Formatting -----
+const USD_FULL = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
+const USD_SHORT = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", notation:"compact", maximumFractionDigits:1});
+const MUTED_DASH = `<span class="muted">—</span>`;
+function formatLongDate(date){
+  if(!date) return "";
+  const d = new Date(date + "T12:00:00Z");
+  return isNaN(d) ? date : d.toLocaleDateString("en-US", {year:"numeric", month:"long", day:"numeric", timeZone:"UTC"});
+}
+function formatRuntime(min){
+  if(!min) return "";
+  return min >= 60 ? `${Math.floor(min / 60)}h ${String(min % 60).padStart(2, "0")}m` : `${min}m`;
+}
+function yearsBetween(from, to){
+  const a = new Date(from + "T12:00:00Z"), b = new Date(to + "T12:00:00Z");
+  if(isNaN(a) || isNaN(b)) return null;
+  let years = b.getUTCFullYear() - a.getUTCFullYear();
+  if(b.getUTCMonth() < a.getUTCMonth() || (b.getUTCMonth() === a.getUTCMonth() && b.getUTCDate() < a.getUTCDate())) years--;
+  return years;
+}
+function xImg(path, size, cls, alt){
+  if(!path) return `<span class="${cls} x-noimg"></span>`;
+  return `<img class="${cls}" loading="lazy" src="${X_IMG[size]}${escapeHtml(path)}" alt="${escapeHtml(alt || "")}" onerror="this.classList.add('x-broken')">`;
+}
+const moviePath = id => `#explore/movie/${id}`;
+const personPath = id => `#explore/person/${id}`;
+const movieLink = (id, text) => `<a class="x-link" href="${moviePath(id)}">${escapeHtml(text)}</a>`;
+const personLink = (id, text) => `<a class="x-link" href="${personPath(id)}">${escapeHtml(text)}</a>`;
+
+// ----- Tabs and routing -----
+function parseExplorerHash(){
+  const h = location.hash;
+  if(!/^#explore(\/|\?|$)/.test(h)) return null;
+  const page = h.match(/^#explore\/(movie|person)\/(\d+)/);
+  if(page) return {page:page[1], id:Number(page[2])};
+  const q = h.match(/^#explore\?q=(.*)$/);
+  let query = "";
+  if(q){ try{ query = decodeURIComponent(q[1]); } catch(err){ query = q[1]; } }
+  return {page:"home", q:query};
+}
+
+let lastExplorerHash = "#explore";
+function showTab(tab){
+  const explore = tab === "explore";
+  el("explorer").style.display = explore ? "block" : "none";
+  el("playView").style.display = explore ? "none" : "block";
+  el("tabPlay").classList.toggle("active", !explore);
+  el("tabExplore").classList.toggle("active", explore);
+  el("tabPlay").setAttribute("aria-selected", String(!explore));
+  el("tabExplore").setAttribute("aria-selected", String(explore));
+}
+
+function routeView(){
+  const route = parseExplorerHash();
+  showTab(route ? "explore" : "play");
+  if(!route) return;
+  closeModal(); // a link in a See All or headshot modal brought us here
+  lastExplorerHash = location.hash;
+  renderExplorer(route);
+}
+window.addEventListener("hashchange", routeView);
+
+el("tabExplore").addEventListener("click", () => {
+  if(parseExplorerHash()) return;
+  location.hash = lastExplorerHash;
+});
+el("tabPlay").addEventListener("click", () => {
+  if(!parseExplorerHash()) return;
+  history.pushState(null, "", location.pathname + location.search);
+  routeView();
+});
+
+// Typing searches as you go. The first keystroke from a film or person page
+// adds a history entry (so Back returns to that page); later ones replace it.
+const xSearchInput = el("xSearch");
+xSearchInput.addEventListener("input", () => debounce("explorer-search", () => {
+  const q = xSearchInput.value.trim();
+  const hash = q ? `#explore?q=${encodeURIComponent(q)}` : "#explore";
+  const route = parseExplorerHash();
+  if(route && route.page === "home"){
+    history.replaceState(null, "", location.pathname + location.search + hash);
+    lastExplorerHash = hash;
+    renderExplorer({page:"home", q});
+  } else {
+    location.hash = hash;
+  }
+}, 350));
+
+let explorerSeq = 0; // a newer page replaces one still loading
+async function renderExplorer(route){
+  const seq = ++explorerSeq;
+  const root = el("explorerBody");
+  const open = explorerUnlocked();
+  el("xSearchBar").style.display = open ? "flex" : "none";
+  if(!open){ root.innerHTML = explorerLockedHtml(); wireLockedPage(root); return; }
+  if(route.page === "home"){
+    if(xSearchInput.value.trim() !== route.q) xSearchInput.value = route.q;
+    return renderExplorerHome(root, route.q, seq);
+  }
+  root.innerHTML = `<div class="modal-status">Loading…</div>`;
+  window.scrollTo(0, 0);
+  try{
+    if(route.page === "movie") await renderMoviePage(root, route.id, seq);
+    else await renderPersonPage(root, route.id, seq);
+  } catch(err){
+    if(seq === explorerSeq) root.innerHTML = `<div class="modal-status">${escapeHtml(err.message || "Couldn't load that page.")}</div>`;
+  }
+}
+
+function explorerLockedHtml(){
+  const filled = Object.keys(cellAnswers).length;
+  const daily = gridContext && gridContext.kind === "daily";
+  return `<div class="x-panel x-locked">
+    <h2>The Explorer opens when you're done with this grid</h2>
+    <p>So nobody can look answers up mid-game, it unlocks once you've filled all nine cells
+      (${filled} / 9 so far) or clicked <b>Ready to see answers</b>${daily ? " — which ends today's Daily" : ""}.</p>
+    <button type="button" id="xBackToGrid">Back to the grid</button>
+  </div>`;
+}
+function wireLockedPage(root){
+  root.querySelector("#xBackToGrid").addEventListener("click", () => el("tabPlay").click());
+}
+
+// ----- Recently viewed (kept between visits) -----
+function loadRecent(){
+  try{ const list = JSON.parse(safeStorageGet(X_RECENT_KEY) || "[]"); return Array.isArray(list) ? list : []; }
+  catch(err){ return []; }
+}
+function rememberRecent(item){
+  const list = loadRecent().filter(x => !(x.type === item.type && x.id === item.id));
+  list.unshift(item);
+  safeStorageSet(X_RECENT_KEY, JSON.stringify(list.slice(0, 12)));
+}
+
+// ----- Home: search results, or this grid's people and films -----
+function xListItem(href, imgHtml, name, meta){
+  return `<li><a href="${href}">${imgHtml}<span><span class="x-name">${escapeHtml(name)}</span>` +
+    (meta ? `<div class="x-meta">${meta}</div>` : "") + `</span></a></li>`;
+}
+
+async function renderExplorerHome(root, q, seq){
+  if(!q){
+    const sections = [];
+    if(puzzle && puzzle.actors.every(Boolean)){
+      const actors = puzzle.actors.map(name => {
+        const id = ACTOR_IDS[name];
+        return id ? xListItem(personPath(id), `<span class="x-thumb x-noimg" data-headshot="${escapeHtml(name)}"></span>`, name, "in this grid") : "";
+      }).join("");
+      const answers = Object.values(cellAnswers).map(a =>
+        xListItem(moviePath(a.id), xImg(a.poster_path, "thumb", "x-thumb", a.title), a.title, `${formatYear(a.release_date)} · your answer`)).join("");
+      sections.push(`<div class="x-panel"><h2>From this grid</h2><div class="x-cols">
+        <ul class="x-list">${actors}</ul><ul class="x-list">${answers || `<li class="muted">No answers yet.</li>`}</ul></div></div>`);
+    }
+    const recent = loadRecent();
+    if(recent.length){
+      sections.push(`<div class="x-panel"><h2>Recently viewed</h2><ul class="x-list x-cols">${recent.map(r =>
+        xListItem(r.type === "movie" ? moviePath(r.id) : personPath(r.id), xImg(r.img, "thumb", "x-thumb", r.name), r.name, escapeHtml(r.meta || ""))).join("")}</ul></div>`);
+    }
+    root.innerHTML = sections.join("") ||
+      `<div class="x-panel"><div class="modal-status">Search for a film or a person to start.</div></div>`;
+    // Pool actors' photos come from the same lookup the headshot modal uses.
+    root.querySelectorAll("[data-headshot]").forEach(async span => {
+      try{
+        const path = await getHeadshotPath(await getActorProfile(span.dataset.headshot));
+        if(path && span.isConnected) span.outerHTML = xImg(path, "thumb", "x-thumb", span.dataset.headshot);
+      } catch(err){ /* the placeholder stays */ }
+    });
+    return;
+  }
+
+  root.innerHTML = `<div class="modal-status">Searching…</div>`;
+  const [people, movies] = await Promise.all([
+    xGet("/search/person", {query:q, include_adult:"false"}),
+    xGet("/search/movie", {query:q, include_adult:"false"}),
+  ]).catch(err => { if(seq === explorerSeq) root.innerHTML = `<div class="modal-status">${escapeHtml(err.message)}</div>`; return []; });
+  if(seq !== explorerSeq || !people) return;
+
+  const movieItems = (movies.results || []).filter(m => !m.video).slice(0, 12).map(m =>
+    xListItem(moviePath(m.id), xImg(m.poster_path, "thumb", "x-thumb", m.title), m.title,
+      [formatYear(m.release_date), m.vote_count ? `${m.vote_count.toLocaleString()} vote${m.vote_count === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · "))).join("");
+  const personItems = (people.results || []).slice(0, 10).map(p => {
+    const known = (p.known_for || []).filter(k => k.media_type === "movie").map(k => k.title).slice(0, 3);
+    const meta = [p.known_for_department, POOL_NAME_BY_ID.has(p.id) ? "in the actor pool" : "", known.length ? escapeHtml(known.join(", ")) : ""]
+      .filter(Boolean).join(" · ");
+    return xListItem(personPath(p.id), xImg(p.profile_path, "thumb", "x-thumb", p.name), p.name, meta);
+  }).join("");
+  root.innerHTML = `<div class="x-cols">
+    <div class="x-panel"><h2>Films</h2><ul class="x-list">${movieItems || `<li class="muted">No films found.</li>`}</ul></div>
+    <div class="x-panel"><h2>People</h2><ul class="x-list">${personItems || `<li class="muted">No people found.</li>`}</ul></div>
+  </div>`;
+}
+
+// ----- "Shot on": film or digital, format and camera, from Wikidata -----
+// TMDb has no technical specs at all. Wikidata has them for some films
+// ("original film format" for a few thousand, "captured with" for a few dozen),
+// looked up by IMDb id. Where it has nothing, the page links IMDb's tech specs.
+const shotOnCache = new Map();
+function getShotOn(imdbId){
+  if(!/^tt\d+$/.test(imdbId || "")) return Promise.resolve(null);
+  if(shotOnCache.has(imdbId)) return shotOnCache.get(imdbId);
+  const query = `SELECT ?fmtLabel ?camLabel ?aspectLabel ?colorLabel WHERE {
+    ?film wdt:P345 "${imdbId}" .
+    OPTIONAL { ?film wdt:P3803 ?fmt } OPTIONAL { ?film wdt:P4082 ?cam }
+    OPTIONAL { ?film wdt:P2061 ?aspect } OPTIONAL { ?film wdt:P462 ?color }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } LIMIT 60`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 9000);
+  const pending = fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(query), {signal:ctrl.signal})
+    .then(res => { if(!res.ok) throw new Error("Wikidata " + res.status); return res.json(); })
+    .then(data => {
+      const sets = {fmt:new Set(), cam:new Set(), aspect:new Set(), color:new Set()};
+      for(const row of (data.results || {}).bindings || []){
+        for(const k of Object.keys(sets)){
+          const v = row[k + "Label"] && row[k + "Label"].value;
+          if(v && !/^Q\d+$/.test(v)) sets[k].add(v); // an unlabeled item comes back as its id
+        }
+      }
+      return {formats:[...sets.fmt], cameras:[...sets.cam], aspects:[...sets.aspect], colors:[...sets.color]};
+    })
+    .finally(() => clearTimeout(timer));
+  pending.catch(() => shotOnCache.delete(imdbId));
+  shotOnCache.set(imdbId, pending);
+  return pending;
+}
+const DIGITAL_PATTERN = /digital|video|1080|2160|4k|high-definition|betacam|\balexa\b|\bred\b|sony|blackmagic|venice|dxl/i;
+const FILM_PATTERN = /\bmm\b|film|vistavision|cinemascope|panavision 70|imax|super 35|super 16|techniscope|todd-ao|cinerama|\b(65|70)\b|sphero|panaflex|millennium xl|arriflex|arricam|moviecam|mitchell|beaumonte/i;
+function shotOnHtml(s, imdbId){
+  const techLink = imdbId ? ` <a class="x-link" href="https://www.imdb.com/title/${escapeHtml(imdbId)}/technical/" target="_blank" rel="noopener">IMDb tech specs ↗</a>` : "";
+  if(!s || !(s.formats.length || s.cameras.length || s.aspects.length)) return `<span class="muted">not on file</span>${techLink ? " ·" + techLink : ""}`;
+  const all = [...s.formats, ...s.cameras].join(" ");
+  const kind = DIGITAL_PATTERN.test(all) ? "Digital" : FILM_PATTERN.test(all) ? "Film" : "";
+  const parts = [];
+  if(kind || s.formats.length) parts.push([kind, s.formats.join(", ")].filter(Boolean).join(" – "));
+  if(s.cameras.length) parts.push(`camera: ${s.cameras.join(", ")}`);
+  if(s.aspects.length) parts.push(s.aspects.join(", "));
+  if(s.colors.some(c => c !== "color")) parts.push(s.colors.join(" and "));
+  return escapeHtml(parts.join(" · ")) + ` <span class="muted">(Wikidata)</span>`;
+}
+
+// ----- Film page -----
+function crewNames(crew, jobs, max=4){
+  const seen = new Set(), out = [];
+  for(const c of crew || []){
+    if(!jobs.includes(c.job) || seen.has(c.id)) continue;
+    seen.add(c.id);
+    out.push(personLink(c.id, c.name));
+    if(out.length >= max) break;
+  }
+  return out.join(", ");
+}
+function usCertification(m){
+  const us = ((m.release_dates || {}).results || []).find(r => r.iso_3166_1 === "US");
+  const cert = us && us.release_dates.map(r => r.certification).find(Boolean);
+  return cert || "";
+}
+
+async function renderMoviePage(root, id, seq){
+  const m = await xGet(`/movie/${id}`, {append_to_response:"credits,release_dates"});
+  if(seq !== explorerSeq) return;
+  const year = releaseYear(m.release_date);
+  const today = todayInNewYork();
+  const upcoming = m.release_date && m.release_date > today;
+  rememberRecent({type:"movie", id, name:m.title, img:m.poster_path, meta: year ? String(year) : ""});
+
+  const crew = (m.credits || {}).crew || [];
+  const rank = m.vote_count && year >= YEAR_FIRST && year <= YEAR_LAST ? Math.max(1, Math.round(rankInYear(m.vote_count, year))) : null;
+  const feature = isRealFeatureCredit(m.title, upcoming ? MIN_VOTE_COUNT : m.vote_count, m.video, m.runtime);
+  const facts = [
+    ["Released", m.release_date ? formatLongDate(m.release_date) + (upcoming ? ` <span class="x-badge">upcoming</span>` : "") : MUTED_DASH],
+    ["Directed by", crewNames(crew, ["Director"]) || MUTED_DASH],
+    ["Written by", crewNames(crew, ["Screenplay", "Writer", "Story", "Novel", "Author"], 5) || MUTED_DASH],
+    ["Cinematography", crewNames(crew, ["Director of Photography"]) || MUTED_DASH],
+    ["Music", crewNames(crew, ["Original Music Composer", "Music"], 3) || MUTED_DASH],
+    ["Shot on", `<span id="xShotOn" class="muted">looking up…</span>`],
+    ["Runtime", formatRuntime(m.runtime) || MUTED_DASH],
+    ["Genres", (m.genres || []).map(g => escapeHtml(g.name)).join(", ") || MUTED_DASH],
+    ["Rated", escapeHtml(usCertification(m)) || MUTED_DASH],
+    ["Box office", m.revenue ? USD_FULL.format(m.revenue) : `<span class="muted">not reported</span>`],
+    ["Budget", m.budget ? USD_FULL.format(m.budget) : `<span class="muted">not reported</span>`],
+    ["TMDb", m.vote_count ? `${(m.vote_average || 0).toFixed(1)} / 10 from ${m.vote_count.toLocaleString()} votes` +
+       (rank ? ` <span class="muted">— about #${rank.toLocaleString()} by votes among ${year} releases</span>` : "") : `<span class="muted">no votes yet</span>`],
+  ];
+  if(m.belongs_to_collection) facts.push(["Series", escapeHtml(m.belongs_to_collection.name)]);
+  if(m.original_title && m.original_title !== m.title) facts.push(["Original title", escapeHtml(m.original_title)]);
+  if(!feature) facts.push(["In the game", `<span class="x-badge warn">doesn't count</span> <span class="muted">not a feature film by the game's rules (no votes, bonus content, or under ${MIN_RUNTIME_MINUTES} minutes)</span>`]);
+
+  // One card per person; someone in two roles gets both names.
+  const castById = new Map();
+  for(const c of ((m.credits || {}).cast || []).slice().sort((a, b) => a.order - b.order)){
+    const prev = castById.get(c.id);
+    if(prev){ if(c.character) prev.characters.push(c.character); continue; }
+    castById.set(c.id, {...c, characters: c.character ? [c.character] : []});
+  }
+  const cast = [...castById.values()];
+  const genreIds = (m.genres || []).map(g => g.id);
+  const castCard = c => {
+    const poolName = POOL_NAME_BY_ID.get(c.id);
+    let game = "";
+    if(poolName){
+      const credit = {...c, character:c.characters.join(" / "), title:m.title, vote_count:m.vote_count, video:m.video,
+                      release_date:m.release_date, genre_ids:genreIds};
+      const why = feature ? ineligibleReason(poolName, credit, today) : "junk";
+      game = !why ? `<div class="x-pts">in the pool · ${scoreCredit(credit).points} pts</div>`
+           : why === "upcoming" ? `<div class="x-pts">in the pool · ${SCORING.base} pts if dated</div>`
+           : `<div class="x-meta">in the pool · doesn't count (${X_REASON_LABELS[why] || why})</div>`;
+    }
+    return `<a class="x-card" href="${personPath(c.id)}">${xImg(c.profile_path, "card", "", c.name)}
+      <div class="x-card-name">${escapeHtml(c.name)}</div>
+      ${c.characters.length ? `<div class="x-meta">${escapeHtml(c.characters.join(" / "))}</div>` : ""}${game}</a>`;
+  };
+
+  const ext = [`<a href="https://www.themoviedb.org/movie/${id}" target="_blank" rel="noopener">TMDb ↗</a>`];
+  if(m.imdb_id) ext.push(`<a href="https://www.imdb.com/title/${escapeHtml(m.imdb_id)}/" target="_blank" rel="noopener">IMDb ↗</a>`);
+  root.innerHTML = `
+    <div class="x-panel"><div class="x-hero">
+      ${xImg(m.poster_path, "hero", "x-hero-img", `Poster for ${m.title}`)}
+      <div>
+        <h1>${escapeHtml(m.title)} ${year ? `<span class="muted">(${year})</span>` : ""}</h1>
+        ${m.tagline ? `<p class="x-tagline">${escapeHtml(m.tagline)}</p>` : ""}
+        <dl class="x-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+        ${m.overview ? `<p class="x-overview">${escapeHtml(m.overview)}</p>` : ""}
+        <div class="x-ext">${ext.join("")}</div>
+      </div>
+    </div></div>
+    <div class="x-panel"><h2>Cast <span class="muted">${cast.length ? `(${cast.length})` : ""}</span></h2>
+      ${cast.length ? `<div class="x-cards" id="xCast">${cast.slice(0, X_CAST_SHOWN).map(castCard).join("")}</div>` : `<div class="muted">TMDb lists no cast.</div>`}
+      ${cast.length > X_CAST_SHOWN ? `<button type="button" class="secondary x-more-btn" id="xFullCast">Full cast (${cast.length})</button>` : ""}
+    </div>`;
+  const fullBtn = root.querySelector("#xFullCast");
+  if(fullBtn) fullBtn.addEventListener("click", () => {
+    root.querySelector("#xCast").innerHTML = cast.map(castCard).join("");
+    fullBtn.remove();
+  });
+
+  getShotOn(m.imdb_id).then(s => shotOnHtml(s, m.imdb_id), () => shotOnHtml(null, m.imdb_id)).then(html => {
+    const slot = root.querySelector("#xShotOn");
+    if(seq === explorerSeq && slot){ slot.className = ""; slot.innerHTML = html; }
+  });
+}
+
+// ----- Person page -----
+// Explorer table columns, in the shape sortFilms() takes.
+const X_FILM_COLUMNS = {
+  title:   {label:"Film", num:false, value:f => f.title, cell:f => `<div class="x-titlecell">${xImg(f.poster_path, "thumb", "x-thumb", f.title)}<div>${movieLink(f.id, f.title)}` +
+              (f.upcoming ? ` <span class="x-badge">upcoming</span>` : "") +
+              (f.role ? `<div class="x-meta">${escapeHtml(f.role)}</div>` : "") + `</div></div>`},
+  year:    {label:"Year", num:true, value:f => f.release_date || null, cell:f => f.release_date ? formatYear(f.release_date) : MUTED_DASH},
+  billed:  {label:"Billed", num:true, firstDir:"asc", value:f => f.order == null ? null : f.order + 1,
+            cell:f => f.order == null ? MUTED_DASH : ordinal(f.order + 1)},
+  votes:   {label:"Votes", num:true, value:f => f.vote_count || 0, cell:f => f.vote_count ? Number(f.vote_count).toLocaleString() : MUTED_DASH},
+  rating:  {label:"Rating", num:true, value:f => f.vote_count ? f.vote_average : null, cell:f => f.vote_count ? f.vote_average.toFixed(1) : MUTED_DASH},
+  revenue: {label:"Box office", num:true, value:f => f.revenue || null,
+            cell:f => f.revenue ? USD_SHORT.format(f.revenue) : f.detailsLoaded ? MUTED_DASH : `<span class="muted">…</span>`},
+  points:  {label:"Pts", num:true, value:f => f.reason ? null : f.points,
+            cell:f => f.reason ? `<span class="muted">${X_REASON_LABELS[f.reason] || f.reason}</span>` : f.points},
+};
+
+// A sortable table into `container`. Returns a function that redraws it.
+function xFilmTable(container, rows, keys, sort){
+  container.innerHTML = `<table class="film-table x-table"><thead><tr>${keys.map(key => {
+    const col = X_FILM_COLUMNS[key];
+    return `<th class="${col.num ? "num" : ""} col-${key}" data-key="${key}"><button type="button" class="sort-btn">${col.label}<span class="sort-arrow"></span></button></th>`;
+  }).join("")}</tr></thead><tbody></tbody></table>`;
+  const table = container.querySelector("table"), tbody = table.querySelector("tbody");
+  function draw(){
+    table.querySelectorAll("thead th").forEach(th => {
+      const active = th.dataset.key === sort.key;
+      if(active) th.setAttribute("aria-sort", sort.dir === "asc" ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+      th.querySelector(".sort-arrow").textContent = active ? (sort.dir === "asc" ? "▲" : "▼") : "";
+    });
+    tbody.innerHTML = sortFilms(rows(), sort.key, sort.dir, X_FILM_COLUMNS).map(f =>
+      `<tr class="${f.reason && f.reason !== "upcoming" ? "x-ruled" : ""}">${keys.map(key =>
+        `<td class="${X_FILM_COLUMNS[key].num ? "num" : ""} col-${key}">${X_FILM_COLUMNS[key].cell(f)}</td>`).join("")}</tr>`).join("");
+  }
+  table.querySelector("thead").addEventListener("click", e => {
+    const th = e.target.closest("th[data-key]");
+    if(!th) return;
+    const col = X_FILM_COLUMNS[th.dataset.key];
+    if(th.dataset.key === sort.key) sort.dir = sort.dir === "asc" ? "desc" : "asc";
+    else { sort.key = th.dataset.key; sort.dir = col.firstDir || (col.num ? "desc" : "asc"); }
+    draw();
+  });
+  draw();
+  return draw;
+}
+
+// One row per film from a person's cast credits, with the game's verdict on it.
+// Two roles in one film become one row; it counts if either role does.
+function castRows(personName, cast, today){
+  const byId = new Map();
+  for(const c of cast || []){
+    const reason = ineligibleReason(personName, c, today);
+    const prev = byId.get(c.id);
+    if(prev){
+      if(c.character) prev.characters.push(c.character);
+      if((c.order ?? 999) < (prev.order ?? 999)) prev.order = c.order;
+      if(!reason || (prev.reason && reason === "upcoming")) prev.reason = reason;
+      continue;
+    }
+    byId.set(c.id, {...c, characters: c.character ? [c.character] : [], reason});
+  }
+  return [...byId.values()].map(c => {
+    const row = {
+      id:c.id, title:c.title, release_date:c.release_date || "", vote_count:c.vote_count || 0, vote_average:c.vote_average || 0,
+      order: typeof c.order === "number" ? c.order : null, character:c.characters.join(" / "), role:c.characters.join(" / "),
+      poster_path:c.poster_path, reason:c.reason, upcoming: !!c.release_date && c.release_date > today,
+    };
+    return Object.assign(row, scoreCredit(row));
+  });
+}
+
+function crewRows(crew, job, today){
+  const byId = new Map();
+  for(const c of crew || []){
+    if(c.job !== job || byId.has(c.id)) continue;
+    byId.set(c.id, {id:c.id, title:c.title, release_date:c.release_date || "", vote_count:c.vote_count || 0,
+      vote_average:c.vote_average || 0, order:null, role:"", poster_path:c.poster_path, video:c.video,
+      upcoming: !!c.release_date && c.release_date > today,
+      minor: !c.release_date || (!c.vote_count && c.release_date <= today) || !!c.video});
+  }
+  return [...byId.values()];
+}
+
+async function renderPersonPage(root, id, seq){
+  const [p, credits] = await Promise.all([xGet(`/person/${id}`), xGet(`/person/${id}/movie_credits`)]);
+  if(seq !== explorerSeq) return;
+  const today = todayInNewYork();
+  rememberRecent({type:"person", id, name:p.name, img:p.profile_path, meta:p.known_for_department || ""});
+
+  const acting = castRows(p.name, credits.cast, today);
+  const directing = crewRows(credits.crew, "Director", today);
+  // The table lists roles. Appearances as themself, archive footage, bonus
+  // videos and no-vote entries sit behind a checkbox (they don't count in the game either).
+  const HIDDEN_REASONS = ["junk", "unreleased", "documentary", "self", "archive"];
+  const actingMain = acting.filter(f => !HIDDEN_REASONS.includes(f.reason));
+  const actingMinor = acting.length - actingMain.length;
+  const counted = acting.filter(f => !f.reason);
+  const known = counted.filter(isKnownLink).length;
+  const isDirector = p.known_for_department === "Directing" || (!actingMain.length && directing.length);
+
+  // Known for: the films the game rates as best known for them — most votes,
+  // adjusted for year and billing. For a director, their most-voted films.
+  const knownFor = isDirector
+    ? directing.filter(f => !f.minor).sort((a, b) => b.vote_count - a.vote_count).slice(0, X_KNOWN_FOR)
+    : counted.slice().sort((a, b) => b.link - a.link).slice(0, X_KNOWN_FOR);
+
+  const poolName = POOL_NAME_BY_ID.get(id);
+  const end = p.deathday || today;
+  const age = p.birthday ? yearsBetween(p.birthday, end) : null;
+  const facts = [];
+  if(p.known_for_department) facts.push(["Known for", escapeHtml(p.known_for_department)]);
+  if(p.birthday) facts.push(["Born", formatLongDate(p.birthday) + (p.place_of_birth ? ` in ${escapeHtml(p.place_of_birth)}` : "") +
+    (!p.deathday && age != null ? ` <span class="muted">(age ${age})</span>` : "")]);
+  if(p.deathday) facts.push(["Died", formatLongDate(p.deathday) + (age != null ? ` <span class="muted">(aged ${age})</span>` : "")]);
+  const roles = actingMain.length;
+  const directed = directing.filter(f => !f.minor).length;
+  const filmCounts = [roles ? `${roles} acting role${roles === 1 ? "" : "s"}` : "", directed ? `${directed} directed` : ""].filter(Boolean);
+  if(filmCounts.length) facts.push(["Films", filmCounts.join(", ")]);
+  if(counted.length) facts.push(["In the game", counted.length === 1 ? `1 film counts as an answer${known ? ", and it's well known" : ""}`
+    : `${counted.length} films count as answers, ${known} of them well known`]);
+
+  const bio = (p.biography || "").trim();
+  const bioShort = bio.length > 420 ? bio.slice(0, bio.lastIndexOf(" ", 400)) + "…" : bio;
+  const ext = [`<a href="https://www.themoviedb.org/person/${id}" target="_blank" rel="noopener">TMDb ↗</a>`];
+  if(p.imdb_id) ext.push(`<a href="https://www.imdb.com/name/${escapeHtml(p.imdb_id)}/" target="_blank" rel="noopener">IMDb ↗</a>`);
+
+  const knownCards = knownFor.map(f => `<a class="x-card" href="${moviePath(f.id)}">${xImg(f.poster_path, "card", "", f.title)}
+    <div class="x-card-name">${escapeHtml(f.title)}</div><div class="x-meta">${formatYear(f.release_date)}${f.role ? " · " + escapeHtml(f.role) : ""}</div>
+    ${isDirector ? "" : `<div class="x-pts">${f.points} pts</div>`}</a>`).join("");
+
+  const actingPanel = acting.length ? `<div class="x-panel"><h2>Filmography <span class="muted">— acting, newest first</span></h2>
+      <div class="x-table-tools"><span id="xActingStatus"></span>
+        ${actingMinor ? `<label><input type="checkbox" id="xShowMinor"> Show ${actingMinor} more: as self, archive footage, bonus videos, no votes</label>` : ""}</div>
+      <div class="x-tablewrap" id="xActing"></div></div>` : "";
+  const directingPanel = directing.length ? `<div class="x-panel"><h2>Directing</h2><div class="x-tablewrap" id="xDirecting"></div></div>` : "";
+
+  root.innerHTML = `
+    <div class="x-panel"><div class="x-hero">
+      ${xImg(p.profile_path, "hero", "x-hero-img", `Photo of ${p.name}`)}
+      <div>
+        <h1>${escapeHtml(p.name)} ${poolName ? `<span class="x-badge">in the actor pool</span>` : ""}</h1>
+        <dl class="x-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+        ${bio ? `<div class="x-bio x-overview">${bio === bioShort ? `<p>${escapeHtml(bio)}</p>`
+          : `<details><summary>${escapeHtml(bioShort)} <span>more</span></summary><p>${escapeHtml(bio)}</p></details>`}</div>` : ""}
+        <div class="x-ext">${ext.join("")}</div>
+      </div>
+    </div></div>
+    ${knownCards ? `<div class="x-panel"><h2>Known for <span class="muted">${isDirector ? "— most-voted films they directed"
+      : "— best known by the game's measure: votes, adjusted for year and billing"}</span></h2><div class="x-cards">${knownCards}</div></div>` : ""}
+    ${isDirector ? directingPanel + actingPanel : actingPanel + directingPanel}
+    ${!acting.length && !directing.length ? `<div class="x-panel muted">TMDb lists no film credits.</div>` : ""}`;
+
+  // The bio's <summary> shows the short version; once opened, the full text replaces it.
+  const det = root.querySelector(".x-bio details");
+  if(det) det.addEventListener("toggle", () => { det.querySelector("summary").style.display = det.open ? "none" : ""; });
+
+  let showMinor = false;
+  const redraws = [];
+  if(acting.length){
+    redraws.push(xFilmTable(root.querySelector("#xActing"),
+      () => showMinor ? acting : actingMain,
+      ["title", "year", "billed", "votes", "rating", "revenue", "points"], {key:"year", dir:"desc"}));
+    const minorBox = root.querySelector("#xShowMinor");
+    if(minorBox) minorBox.addEventListener("change", () => { showMinor = minorBox.checked; redraws.forEach(fn => fn()); });
+  }
+  if(directing.length){
+    redraws.push(xFilmTable(root.querySelector("#xDirecting"), () => directing.filter(f => showMinor || !f.minor),
+      ["title", "year", "votes", "rating", "revenue"], {key:"year", dir:"desc"}));
+  }
+
+  // Box office (and runtime, which spots shorts) needs each film's own page.
+  // Fetched a few at a time, the table filling in as they arrive.
+  const rowsById = new Map();
+  [...actingMain, ...directing.filter(f => !f.minor)].forEach(f => {
+    if(!rowsById.has(f.id)) rowsById.set(f.id, []);
+    rowsById.get(f.id).push(f);
+  });
+  const ids = [...rowsById.keys()];
+  const status = root.querySelector("#xActingStatus");
+  let done = 0, redrawTimer = null;
+  const scheduleRedraw = () => {
+    if(redrawTimer) return;
+    redrawTimer = setTimeout(() => { redrawTimer = null; if(seq === explorerSeq) redraws.forEach(fn => fn()); }, 250);
+  };
+  const worker = async () => {
+    while(ids.length && seq === explorerSeq){
+      const movieId = ids.shift();
+      try{
+        const d = await getMovieDetails(movieId);
+        for(const f of rowsById.get(movieId)){
+          f.revenue = d.revenue || 0;
+          f.detailsLoaded = true;
+          if(!f.reason && d.runtime > 0 && d.runtime < MIN_RUNTIME_MINUTES) f.reason = "short";
+        }
+      } catch(err){ rowsById.get(movieId).forEach(f => { f.detailsLoaded = true; }); }
+      done++;
+      if(status && seq === explorerSeq) status.textContent = done < rowsById.size ? `Loading box office… ${done} / ${rowsById.size}` : "Box office: TMDb's worldwide figure, where reported.";
+      scheduleRedraw();
+    }
+  };
+  await Promise.all(Array.from({length: X_DETAIL_CONCURRENCY}, worker));
+}
+
+updateExplorerAccess();
+
 // ---------- On load: a shared grid link wins; otherwise go straight to today's Daily ----------
 if(!handleUrlGrid()) startDaily();
+routeView(); // a link straight to an Explorer page opens on that tab
 
 // A tab left open overnight still shows yesterday's Daily. Say so when the
 // player comes back to it, rather than letting them play on unawares.
