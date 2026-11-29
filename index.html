@@ -2008,7 +2008,7 @@ function escapeHtml(text){
 // Columns are defined once. Number columns sort high-to-low on first click
 // (Billed: 1st first), Title sorts A–Z; clicking the active column again flips
 // it. Films with no value for the sort column (e.g. no release date) always
-// sink to the bottom. Ties fall back to title.
+// sink to the bottom. Ties go to the film with more votes, then to title.
 const FILM_COLUMNS = {
   title:  {label:"Title",  num:false, value:f => f.title,
            cell:f => escapeHtml(f.title)},
@@ -2024,9 +2024,10 @@ const FILM_COLUMNS = {
            cell:f => f.points},
 };
 
-// Every "See All" opens sorted by Votes, most first. Clicking a header
-// re-sorts that table only; the next one opens on Votes again.
-const FILM_TABLE_DEFAULT_SORT = {key:"votes", dir:"desc"};
+// Every "See All" opens sorted by Pts, fewest first: the obvious answers on
+// top, the deep cuts at the bottom. Clicking a header re-sorts that table
+// only; the next one opens on Pts again.
+const FILM_TABLE_DEFAULT_SORT = {key:"points", dir:"asc"};
 
 function sortFilms(films, key, dir, columns=FILM_COLUMNS){
   const col = columns[key];
@@ -2039,7 +2040,7 @@ function sortFilms(films, key, dir, columns=FILM_COLUMNS){
       const cmp = typeof av === "string" ? av.localeCompare(bv) : av - bv;
       if(cmp) return cmp * sign;
     }
-    return a.title.localeCompare(b.title);
+    return ((b.vote_count || 0) - (a.vote_count || 0)) || a.title.localeCompare(b.title);
   });
 }
 
