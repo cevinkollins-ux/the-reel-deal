@@ -124,9 +124,8 @@ since the fetch is already happening:
 
 More involved / worth flagging as open questions rather than committing to:
 
-- **Awards** (Oscar winner/nominee, etc.) — TMDb's API has no awards data at
-  all, so this would need a different data source entirely. Skip unless
-  we're open to adding a second API.
+- **Done (2026-11-29):** "Oscar Nominated Film", from a stored list built by
+  `v2/research/build_oscars.py` (TMDb has no awards data).
 - **Keywords/themes** (e.g. "time travel", "based on a true story") via
   `/movie/{id}/keywords` — doable but yet another per-movie call on top of
   the details fetch; only worth it if we fold it into the same

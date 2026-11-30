@@ -45,7 +45,7 @@ Check **Sandbox mode** (next to Deal a new puzzle) to build a grid by hand inste
 - As soon as both a row's actor and a column's category are set, that cell shows a live count of valid answers plus a **See All** button — the same popup used in normal play — so you can see immediately whether a pairing is trivial, impossible, or interesting before committing to it.
 - **Fill in grid** randomly completes whatever actors/categories you haven't set yet, trying to keep the result solvable against anything you *did* set by hand. It never touches or second-guesses your manual picks, even ones with few or zero valid answers — Sandbox mode is meant for exploring those too.
 - Unchecking Sandbox mode converts the current grid into a normal playable one (same actors/categories, fresh score), which you can then send to someone with **Share grid** — but only once all 3 actors and 3 categories are set; otherwise it tells you to finish (or click Fill in grid) first. If every cell is set but at least one has 0 valid answers, you get a warning listing which cell(s) — you can still proceed, you'll just know going in that at least one box isn't solvable.
-- Actor and category values are drawn from the same curated pools used for random dealing (`ACTOR_POOL`, `GENRES`, `DECADES`, `DIRECTORS`, `COLLECTIONS`, plus every valid letter range, letter set and year range) via dropdowns, rather than free-text TMDb search — simpler and more robust, at the cost of not being able to hand-pick an actor or director outside those lists.
+- Actor and category values are drawn from the same curated pools used for random dealing (`ACTOR_POOL`, `GENRES`, `DECADES`, plus every valid letter range, letter set and year range) via dropdowns, rather than free-text TMDb search — simpler and more robust, at the cost of not being able to hand-pick an actor outside those lists.
 
 ### Inspecting the raw TMDb data (`inspect_tmdb.py`)
 
@@ -61,26 +61,28 @@ The script needs its own TMDb API key (separate from the one in the browser page
 
 ## Categories
 
-Every category comes from one of ten fixed types (one of them retired). Each type is one entry in the `CATEGORY_TYPES` table in `index.html`, which says everything about it: its label, allowed values, what a deal tries, how matching films are found, and how a guess is checked. To add a type, add an entry at the end of the table (the comment above it lists the fields) with a `dealsFrom` date, so Dailies already in play don't change.
+Every category comes from one of eleven fixed types (three of them retired). Each type is one entry in the `CATEGORY_TYPES` table in `index.html`, which says everything about it: its label, allowed values, what a deal tries, how matching films are found, and how a guess is checked. To add a type, add an entry at the end of the table (the comment above it lists the fields) with a `dealsFrom` date, so Dailies already in play don't change.
 
 | Type | Example | Source array |
 |---|---|---|
 | Genre | "Comedy" | `GENRES` |
 | Decade | "Released in the 2000s" | `DECADES` |
 | Director (retired 2026-11-22) | "Directed by Christopher Nolan" | `DIRECTORS`. No longer dealt or offered in Sandbox; past Dailies and old links still open |
-| Franchise / collection | "Marvel Cinematic Universe" | `COLLECTIONS` |
-| Co-star | "Co-starred with Tom Hanks" | sampled from the actor pool itself |
+| Franchise / collection (retired 2026-11-29) | "Marvel Cinematic Universe" | `COLLECTIONS`. Same as Director |
+| Co-star (retired 2026-11-29) | "Co-starred with Tom Hanks" | the actor pool itself. Same as Director |
 | Title starts with | "Title starts with D–M" | any 7–10 letter span of the alphabet (`allLetterRanges()`) |
 | Title contains | "Title contains F, V, W or Y" | `CONTAINS_LETTER_SETS` |
 | Title word count | 'Title has 2 words (ignore "The", "A/An", "And")' | `TITLE_WORD_COUNTS`: 1, 2, 3, 3 or more, 4 or more |
 | Title has a double letter | 'Title has a word with a double letter (like the "SS" in Jurassic)' | `DOUBLE_LETTER_VALUES` (one value) |
 | Release-year range | "Released 2010–2016" | any 5–10 year span from 1980 to this year (`allYearRanges()`) |
+| Oscar nominated | "Oscar Nominated Film" | `OSCAR_FILM_IDS`, a list stored in the page |
 
-A deal picks 3 categories at random from the combined pool of all the types (co-star candidates are limited to a random 15 other actors per deal, to keep the solvability check fast; letter and year ranges are limited to 3 of each per deal, so the dozens of possible ranges don't crowd out the other types). A dealt grid never has two categories of the same type, so no Comedy + Drama and no two co-stars. Dailies follow this rule from 2026-11-10 on (`ONE_CATEGORY_PER_TYPE_FROM`). In Sandbox, your own picks can share a type, but **Fill in grid** never adds a repeat.
+A deal draws three actors at random, then one column from each family: genre, time (decade or year range) and title (`DEAL.familyTypes` sets the odds within a family; letter and year ranges are limited to 3 of each per deal). Some deals try an **Oscar** column first (`DEAL.awardChance`); if all three actors can answer it, one of the other families is left out. So a dealt grid never has Comedy + Drama, or two title columns. In Sandbox, your own picks can share a type, but **Fill in grid** never adds a repeat.
 
 - **Title starts with** goes by a title's first letter, accents ignored. Each letter range is dealt with a random article rule, and the label always names it: "Title starts with P–Z" counts "The Big Short" as T; `(ignore "The")` skips a leading "The"; `(ignore "A/An")` skips a leading "A" or "An"; `(ignore articles)` skips all three. A title starting with a number fits no range. Dailies before 2026-11-12 (`ARTICLE_MODES_FROM`) always ignore articles, and now say so.
-- **Director** was retired on 2026-11-22: most actors have only one film with a given director, so a cell often had one right answer that another cell could use up. **Co-star** and **franchise** columns need at least 3 shared films per actor (1 well known) from the same date; at 1, 61% of co-star pairings and 40% of franchise ones had a single answer. The upcoming pre-dealt Dailies were re-dealt under these rules.
+- **Director** was retired on 2026-11-22: most actors have only one film with a given director, so a cell often had one right answer that another cell could use up. **Co-star** and **franchise** columns need at least 3 shared films per actor (1 well known) from the same date; at 1, 61% of co-star pairings and 40% of franchise ones had a single answer. The upcoming pre-dealt Dailies were re-dealt under these rules. **Co-star** and **franchise** were then retired too, on 2026-11-29, and the upcoming pre-dealt Dailies that used them re-dealt again. All three types' data stays in the page so past Dailies, saves and old links still open.
 - The scoreboard shows the grid's best possible score ("of N possible"): the highest total from nine different films, one per cell.
+- **Oscar Nominated Film** accepts any film nominated (or winning) in any competitive Academy Awards category, for anyone's work on it. TMDb has no awards data, so `v2/research/build_oscars.py` reads every ceremony's Wikipedia page and stores the matching TMDb ids in the page. Re-run it when new nominations come out. It's dealt in Dailies from 2026-12-01 on (its `dealsFrom`).
 - **Title contains** checks the whole title, "The" included.
 - **Title word count** leaves out "the", "a", "an" and "and" (or "&"), so "The Dark Knight" is 2 words; punctuation doesn't split a word, so "Spider-Man" is 1. It's dealt in Dailies from 2026-11-27 on (its `dealsFrom`), after the pre-dealt ones.
 - **Title has a double letter** needs the same letter twice in a row inside one word: the SS in "Jurassic Park", the LL in "Kill Bill". A space or punctuation breaks a pair ("Black Klansman" doesn't count), and digits aren't letters ("2001" doesn't count on its own). It's dealt in Dailies from 2026-11-28 on (its `dealsFrom`); the title family's weights are now starts with 40, contains 20, word count 20, double letter 20.
@@ -125,7 +127,6 @@ You only need one to replace the built-in key, to play the original at `v1/`, or
 - The actor pool (~235 names, all with substantial film work from ~1990 to today) and category pool are hardcoded near the top of the `<script>` in `index.html` — edit the `ACTORS`, `GENRES`, `DIRECTORS`, and `COLLECTIONS` arrays to tune who/what shows up. Changing a list changes the Daily for anyone who hasn't dealt today's yet.
 - An actor's own "See All" (as opposed to a grid box's) isn't affected by the ~50-most-popular-films cap — it lists their complete filmography.
 - Franchise/collection matching is a loose string match against TMDb's `belongs_to_collection` field and can occasionally miss films TMDb doesn't tag into a collection.
-- No award-based categories (e.g. Oscar nominations) since TMDb doesn't track those — would need a separate static dataset to add them.
 
 ## Open issues / to revisit
 

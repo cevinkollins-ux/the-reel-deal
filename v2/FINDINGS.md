@@ -396,7 +396,9 @@ the films TMDb lists as an actor's `known_for` clear the threshold.
 
 ## Part 3. What else v2 changes
 
-**Dealing.** The dealer now decides the shape of the grid first: usually one
+**Dealing.** (Superseded: director was retired on 2026-11-22, franchise and
+co-star on 2026-11-29, so a grid is now one genre, one time and one title
+column.) The dealer now decides the shape of the grid first: usually one
 "connection" column (director, franchise or co-star), sometimes none or two,
 and the rest from genre, time and title, never two from the same family. It
 starts from one actor drawn evenly from the pool, picks a connection that

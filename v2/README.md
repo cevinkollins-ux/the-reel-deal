@@ -36,7 +36,7 @@ separately.
 | A typed title | First hit of TMDb's search | The actor's own filmography first |
 | Director / franchise | The actor's 50 most popular films, one lookup each | The director's or franchise's full film list |
 | "Well known" (dealer) | 5,000 raw votes | Link strength of 3,000: famous for its year *and* a real role |
-| Category mix | First three categories that pass, so mostly genre + decade | Grid shape chosen first; usually one of director / franchise / co-star |
+| Category mix | First three categories that pass, so mostly genre + decade | One genre, one time and one title column, or an Oscar column in place of one (director, franchise and co-star are retired) |
 | Whole-grid check | None | Nine different well-known films must exist |
 | The Daily | Dealt live in each browser | Next 60 days dealt ahead and stored in the page; live dealing after that |
 | TMDb calls per deal | about 120 (up to 795) | about 13 (up to 33) |
@@ -56,9 +56,16 @@ python3 v2/research/build_data.py --write
 ```
 
 That rewrites the `<generated-data>` block: actor and director ids, franchise
-definitions, the votes-by-year table behind the scoring, and the lists the
-dealer uses to pick promising actor trios. Adding a franchise means adding it
+definitions, the votes-by-year table behind the scoring, and the director /
+franchise / co-star lists (unused since those types were retired). Adding a franchise means adding it
 to `FRANCHISES` at the top of that script as well as to `COLLECTIONS`.
+
+**Oscar nominations** are their own block, refreshed once a year when nominations
+come out (raise `LAST_CEREMONY` and its label in the script first):
+
+```bash
+python3 v2/research/build_oscars.py --refresh --write
+```
 
 **Pre-dealt Dailies** run out on 2027-01-14. To add more, open the Scoring lab,
 expand "Deal upcoming Dailies ahead of time", and paste the block it prints
@@ -82,6 +89,7 @@ patches/v1-hotfix.patch    optional three-line fix for the original (not applied
 tools/dev_server.py        local server: static files + TMDb proxy that adds the key
 tools/tmdbcache.py         TMDb client with a one-day disk cache (v2/.cache/, ignored by git)
 research/build_data.py     builds the <generated-data> block in index.html
+research/build_oscars.py   builds the <oscar-data> block (Wikipedia + Wikidata)
 research/model.py          the scoring model in Python, mirroring the page
 research/crosscheck.py     confirms the page's scoring and model.py agree
 research/audit_pool.py     re-runs the audit of the original's actor and category pools

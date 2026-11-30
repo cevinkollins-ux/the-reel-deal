@@ -15,8 +15,8 @@ What it builds (all from TMDB, cached under v2/.cache/ for a day):
                     behind "famous for its year"
   DEALABLE          pool actors with enough well-known films to carry a grid row
   CONNECTIONS       for each director, franchise and co-star: which pool actors
-                    have a well-known film with them. The dealer uses this only
-                    to pick promising trios; every pick is still checked live.
+                    have a well-known film with them. Unused by the page since
+                    the last of those types was retired (2026-11-29).
 
 Re-run it every month or two (vote counts drift, new films come out), and
 whenever ACTORS, DIRECTORS or COLLECTIONS change.
@@ -190,7 +190,7 @@ def main():
         "// Indexes into ACTORS. DEALABLE: actors with at least %d well-known films." % MIN_KNOWN_TO_DEAL,
         "const DEALABLE = %s;" % compact(dealable),
         "// For each director, franchise and co-star (by ACTORS index): the dealable actors who",
-        "// have a well-known film with them. Only a hint for picking trios; every deal is checked live.",
+        "// have a well-known film with them. Unused since those types were retired (2026-11-29).",
         "const CONNECTIONS = %s;" % compact(connections),
         "// </generated-data>",
     ]
