@@ -14,6 +14,9 @@ What it builds (all from TMDB, cached under v2/.cache/ for a day):
   YEAR_VOTES        vote count at fixed ranks within each release year: the table
                     behind "famous for its year"
   DEALABLE          pool actors with enough well-known films to carry a grid row
+  NUMBER_ACTORS     dealable actors with enough films for "Title contains a number".
+                    Counts shorts, which the page doesn't, so it can list a few
+                    actors too many; the page checks every deal live.
   CONNECTIONS       for each director, franchise and co-star: which pool actors
                     have a well-known film with them. Unused by the page since
                     the last of those types was retired (2026-11-29).
@@ -160,11 +163,15 @@ def main():
     table = model.YearTable(year_rows(date.today().year))
 
     # Each actor's eligible credits, and which of them are well-known links.
-    eligible, known = [], []
+    eligible, known, number_actors = [], [], []
     for name, cast in zip(actors, casts):
         creds = model.eligible_credits(name, cast, today)
         eligible.append({m["id"] for m in creds})
         known.append({m["id"] for m in creds if model.link_strength(table, m) >= model.KNOWN_LINK})
+        # Same rule as the page's broad categories: 5 matching films, 2 well known.
+        numbered = {m["id"] for m in creds if re.search("[0-9]", m["title"])}
+        if len(numbered) >= 5 and len(numbered & known[-1]) >= 2:
+            number_actors.append(len(known) - 1)
     dealable = [i for i in range(len(actors)) if len(known[i]) >= MIN_KNOWN_TO_DEAL]
 
     directed = {d: set().union(*[directed_film_ids(p) for p in ids]) for d, ids in director_ids.items()}
@@ -192,6 +199,8 @@ def main():
         "// For each director, franchise and co-star (by ACTORS index): the dealable actors who",
         "// have a well-known film with them. Unused since those types were retired (2026-11-29).",
         "const CONNECTIONS = %s;" % compact(connections),
+        '// Dealable actors with enough films for "Title contains a number" (5+ with a digit, 2 of them well known).',
+        "const NUMBER_ACTORS = %s;" % compact([i for i in number_actors if i in dealable]),
         "// </generated-data>",
     ]
     block = "\n".join(lines)

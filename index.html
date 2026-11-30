@@ -244,7 +244,8 @@
     color:#5a5240;
   }
   th .actor-name{margin-bottom:4px;}
-  /* The actor name doubles as a button that opens the headshot modal — styled
+  /* The actor name doubles as a button that opens the headshot modal (and some
+     column headers as one that explains the category) — styled
      to read as the plain bold row label it replaced, with a dotted underline
      as the only hint that it's clickable. */
   .actor-name-btn{
@@ -714,6 +715,8 @@ const DEALABLE = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,
 // For each franchise and co-star (by ACTORS index): the dealable actors who have
 // 3+ films with them, at least one well known. Unused since both types were retired (2026-11-29).
 const CONNECTIONS = {"costar":{"0":[205],"2":[47,48,114,127,243,271,274],"3":[4,13,16],"4":[3,13,16,46,50,91,155,166,180,238],"5":[61,114,216],"7":[140,215,232],"8":[14],"10":[13,61,66,67,68,69,70,107,163,164,165,168,196],"11":[65,66,96,128,129,130,144,168,239],"12":[60,149,214,215,271],"13":[3,4,10,16,27,48,50,91,141,192,201],"14":[8,200,260],"15":[191],"16":[3,4,13,91,105,166,196],"17":[82,84,85,89,251],"18":[19,26,27,28,29,56,91,95,96,97,125,141,153,154,158,160,201,259],"19":[18,26,27,28,29,88,91,95,96,97,98,105,141,153,160,165,196,201,255,259,274],"20":[30,33,37,117,124,164],"21":[27,29,75,88,208],"22":[25,50,68,93,164,180,181,182,241],"23":[24,50,158,196],"24":[23,154],"25":[22,99,114,158,180,181,182,189,243],"26":[18,19,27,28,29,50,52,88,91,94,95,96,97,141,153,154,160,201,255,258,259],"27":[18,19,21,26,28,29,31,88,91,94,95,96,97,98,141,153,165,201],"28":[18,19,26,27,29,30,88,91,94,95,96,97,141,153,158,165,201,240,245,255],"29":[4,18,19,21,26,27,28,33,50,73,75,76,77,78,82,88,91,95,96,97,107,135,138,140,141,153,157,197,201,242,255,259],"30":[20,28,32,33,78,117,119,124,158,197,229,245],"31":[27,88,126],"32":[30,92,199,236],"33":[20,29,30,62,63,64,87,117,124,126,131,238,239],"34":[105,107,166,168,189,196],"35":[208],"37":[20,102,169,189,192,223,228,245],"38":[13,16,91,170,192],"39":[18,29,133],"42":[153,154,260],"43":[45],"45":[43,196],"46":[4],"47":[2,123,129,170,243],"48":[2,13,127,173],"50":[4,22,23,26,29,83,225],"51":[120,179],"52":[15,26,53,56,59,60,61,109,188,196,206,215,259],"53":[52,54,59,60,188],"54":[53,202],"55":[199,203],"56":[18,52,55,57,58,59,61,100,114,188,194,215,244,246,271],"57":[52,56,58,59,114,168,194,196,214,246],"58":[52,53,56,57,59],"59":[52,53,56,57,58,61,188,193,234],"60":[12,52,53,59,61,123,149,188,214,215,226,271],"61":[5,10,30,52,53,56,59,60,98,188,225,229],"62":[33,63,64,126,129,131,239],"63":[33,62,64,126,129,131,239],"64":[33,62,63,126,129,131,239],"65":[11,66,127,128],"66":[10,11,65,67,68,69,70,128,164],"67":[10,66,68,69,70,164],"68":[10,22,66,67,69,70,93,163,164,165,241],"69":[10,66,67,68,70,164],"70":[10,66,67,68,69,164],"71":[94,196,240],"72":[73,74],"73":[29,72,74,161,164,174,175,176],"74":[72,73,161,164,174,175,176],"75":[21,29,164,197,243],"76":[29,137,149],"77":[29,78],"78":[3,29,30,77,243,248],"79":[80,84,145,148],"80":[79,84,148,236],"82":[17,27,29,83,84,85,86,94,98,99,141,219,251],"83":[50,82,84,85,86,251],"84":[17,79,80,82,83,85,148,219,251],"85":[17,82,83,84,86,219,251],"86":[82,83,85],"87":[33,117,124,153,165],"88":[19,21,26,27,28,29,31,94,97,141],"89":[17,158,165],"90":[168,194],"91":[4,13,16,18,19,26,27,28,29,93,95,96,97,141,142,153,160,201,259],"92":[32,47,200],"93":[22,68,91,241],"94":[26,27,28,71,82,88,98,99,141,165,222],"95":[18,19,26,27,28,29,91,96,97,141,153,160,165,259],"96":[11,18,19,26,27,28,29,91,95,97,164,201],"97":[18,19,26,27,28,29,88,91,95,96,141],"98":[19,26,27,61,82,94,99,107,141,153,171],"99":[19,21,25,27,82,94,98,114,141],"100":[56,133,141],"101":[103,135,215],"102":[37,140,192,223],"103":[101,107,243],"104":[158,189,213,243],"105":[16,34,166,196],"106":[108],"107":[10,29,34,98,108,147,168,196,237],"108":[106,107],"109":[52,206,236],"110":[141],"111":[236],"112":[113,114,235],"113":[112,114],"114":[2,5,25,56,57,99,112,113,115,194,206,237,271],"115":[114,198],"117":[20,30,33,87,124,125,270],"119":[30],"120":[51,203],"123":[47,60,141,169,211],"124":[20,30,33,87,117,197],"125":[18,117,130],"126":[31,33,62,63,64,127,129,131,210,239,271],"127":[2,48,65,126,130,210,239,250],"128":[10,11,65,66],"129":[11,47,62,63,64,126,131,152,223,239,244],"130":[11,125,144,211,212],"131":[33,62,63,64,126,129,197,211,239,243],"132":[208],"133":[39,100],"134":[135],"135":[29,101,134,215],"136":[56,190,224],"137":[76],"138":[29,236],"140":[7,29,102,141,158],"141":[13,18,19,26,27,28,29,82,88,91,94,95,97,98,99,100,110,140,142,143],"142":[91,141],"143":[141,144],"144":[11,130,143],"145":[79,146,195,200,234],"146":[67,145],"147":[107,148,214],"148":[79,80,84],"149":[12,60,76,214,215,271],"152":[129,223],"153":[18,19,26,27,28,29,42,87,91,95,98,154,155,160,165,184,201,259],"154":[18,24,26,42,153,155],"155":[4,17,52,153,154,168,172,192,202,216],"156":[183],"157":[29,53,203],"158":[18,23,25,28,30,89,100,104,140,154,189,196,231,243,245,248],"160":[18,19,26,91,95,153,259],"161":[73,74,164,174,175,176],"162":[218],"163":[68,164,165],"164":[10,20,22,66,67,68,69,70,73,74,96,161,163,174,175,176],"165":[10,19,27,28,68,89,94,95,153,163,181],"166":[4,16,19,34,105,107,131,168,196,197],"168":[10,11,34,57,90,103,107,142,155,166,196,202,208,216,237],"169":[37,192],"170":[38,47,181],"171":[98],"173":[48],"174":[73,74,161,164,175,176],"175":[73,74,161,164,174,176],"176":[73,74,161,164,174,175],"179":[51,137],"180":[4,22,25,181,182],"181":[22,25,170,180,182],"182":[22,25,180,181,183],"183":[156,182],"184":[153,185,186],"185":[184,186,245],"186":[184,185],"187":[196],"188":[10,52,53,56,59,60,61,229,253],"189":[25,34,37,104,158,243],"190":[136,218,258],"191":[15],"192":[13,37,38,102,155,169,201,223,228,245],"193":[59,243,253],"194":[56,57,90,114,246],"195":[145,200,234],"196":[10,16,19,23,34,45,52,57,71,105,107,158,166,168,187,271],"197":[29,30,59,75,124,131,166,193,239,254],"198":[115],"199":[32,55],"200":[14,92,145,195,203,234],"201":[13,18,19,26,27,28,29,91,96,153,192,208],"202":[54,155,168,216],"203":[55,120,157,200],"205":[0],"206":[52,109],"208":[21,35,132,168,201],"209":[265],"210":[126,127,239,250],"211":[130,131],"212":[130],"213":[104],"214":[12,57,60,149,215,233,271],"215":[7,12,52,56,60,103,135,149,214,271],"216":[5,155,168,202],"218":[162,190],"219":[82,84,85],"221":[241],"222":[94],"223":[37,102,129,152,192,228,245],"224":[136],"225":[19,50,61,98,123],"226":[60],"228":[37,192,223,245],"229":[30,61,188],"231":[158],"232":[7],"233":[214],"234":[145,195,200],"235":[112],"236":[32,77,80,83,109,111,138],"237":[114,247],"238":[4,33,154],"239":[11,33,62,63,64,126,127,129,131,197,210],"240":[28],"241":[22,50,68,93,197],"242":[29,166],"243":[2,25,47,75,78,103,104,131,158,189,193],"244":[56,129],"245":[28,30,37,158,185,192,223,228],"246":[56,57,194],"248":[158],"250":[127,210],"251":[17,35,82,83,84,85],"253":[193],"254":[197],"255":[19,26,28,29],"256":[13],"258":[26,190],"259":[18,19,26,29,52,91,95,153,160],"260":[14,42],"265":[209],"270":[117],"271":[2,12,56,60,114,149,196,208,214,215],"274":[2,19]},"collection":{"Marvel Cinematic Universe":[18,19,21,26,27,28,29,31,42,44,52,82,88,91,94,95,96,97,98,99,109,141,142,153,154,160,162,163,165,201,206,255,259],"Star Wars":[21,29,72,73,74,75,161,164,174,175,176,197],"Harry Potter":[33,62,63,64,126,129,131,239],"Fast & Furious":[17,82,83,84,85,86,219,251],"James Bond":[130,131,211,212,270],"Mission: Impossible":[14,260],"The Lord of the Rings":[10,66,67,68,69,70,164],"X-Men":[22,25,50,68,93,180,181,182,241],"Jurassic Park":[98,106,107,108,171],"Ocean's":[4,13,16,91],"The Dark Knight":[20,30,33,117,124],"Shrek":[145,195,200,234],"Toy Story":[0],"Rocky":[41,79],"Transformers":[227],"The Hunger Games":[25,158,189,243],"Pirates of the Caribbean":[11,65,66,128],"John Wick":[190,218],"Spider-Man":[42,153,154,155,168,202,216,217],"The Matrix":[190,218]}};
+// Dealable actors with enough films for "Title contains a number" (5+ with a digit, 2 of them well known).
+const NUMBER_ACTORS = [0,1,4,6,18,28,29,30,53,54,55,60,61,72,78,79,80,82,83,84,88,93,98,104,115,123,129,131,145,149,155,158,165,168,186,188,190,193,195,197,198,214,215,218,219,225,229,243];
 // </generated-data>
 
 // <oscar-data>
@@ -834,29 +837,54 @@ function titleHasAnyLetter(title, letters){
   return letters.split("").some(ch => t.includes(ch));
 }
 
-// Words in a title, not counting "the", "a", "an", "and" (or "&"): "The Dark
-// Knight" is 2, "Pride and Prejudice" is 2. Punctuation doesn't split a word,
-// so "Spider-Man" and "Ocean's" are one each; a lone dash isn't a word.
-const UNCOUNTED_TITLE_WORDS = new Set(["THE", "A", "AN", "AND"]);
-function titleWordCount(title){
+// Which words "Title has N words" leaves out, wherever they are in the title.
+// A value is a count plus an optional mode: "2:none", "2:the", "2:a", "2:and".
+// A bare "2" leaves out all of them. That's how every word count worked before
+// the modes existed, so older Dailies, saved games and share links keep their
+// meaning. The label always says which mode applies. ("&" was never a word.)
+const WORD_MODES = {
+  none: {suffix: ":none", note: "",                              skip: []},
+  the:  {suffix: ":the",  note: ' (ignore "The")',               skip: ["THE"]},
+  a:    {suffix: ":a",    note: ' (ignore "A/An")',              skip: ["A", "AN"]},
+  and:  {suffix: ":and",  note: ' (ignore "And")',               skip: ["AND"]},
+  all:  {suffix: "",      note: ' (ignore "The", "A/An", "And")', skip: ["THE", "A", "AN", "AND"]},
+};
+const WORD_MODE_ORDER = ["none", "the", "a", "and", "all"];
+const WORD_MODES_DEAL_FROM = "2026-12-01"; // Dailies before this deal only the bare values
+
+// Words in a title: "The Dark Knight" is 3, or 2 ignoring "The". Punctuation
+// doesn't split a word, so "Spider-Man" and "Ocean's" are one each; a lone
+// dash or "&" isn't a word.
+function titleWordCount(title, mode){
+  const skip = WORD_MODES[mode].skip;
   return plainTitle(title).split(/\s+/)
     .map(w => w.replace(/[^A-Z0-9]/g, ""))
-    .filter(w => w && !UNCOUNTED_TITLE_WORDS.has(w))
+    .filter(w => w && !skip.includes(w))
     .length;
 }
 
-// A value is an exact count ("2") or a minimum ("3+": 3 or more).
+// An exact count ("2") or a minimum ("3+": 3 or more).
 const TITLE_WORD_COUNTS = ["1", "2", "3", "3+", "4+"];
-// Every label carries the article note, so it shows in Sandbox's dropdown
-// as well as the column header.
-const TITLE_WORDS_NOTE = ' (ignore "The", "A/An", "And")';
+function allTitleWordValues(){ // ["1:none", "1:the", "1:a", "1:and", "1", "2:none", ...]
+  return TITLE_WORD_COUNTS.flatMap(n => WORD_MODE_ORDER.map(m => n + WORD_MODES[m].suffix));
+}
+// "2:the" -> {count:"2", mode:"the"}; "2" -> {count:"2", mode:"all"}.
+function parseTitleWordsValue(value){
+  const [count, tag] = value.split(":");
+  return {count, mode: tag === undefined ? "all" : tag};
+}
+function wordCountLabel(count){
+  const n = parseInt(count);
+  return count.endsWith("+") ? `${n} or more words` : n === 1 ? "1 word" : `${n} words`;
+}
 function titleWordsLabel(value){
-  const n = parseInt(value);
-  return (value.endsWith("+") ? `${n} or more words` : n === 1 ? "1 word" : `${n} words`) + TITLE_WORDS_NOTE;
+  const {count, mode} = parseTitleWordsValue(value);
+  return wordCountLabel(count) + WORD_MODES[mode].note;
 }
 function titleHasWordCount(title, value){
-  const n = titleWordCount(title), want = parseInt(value);
-  return value.endsWith("+") ? n >= want : n === want;
+  const {count, mode} = parseTitleWordsValue(value);
+  const n = titleWordCount(title, mode), want = parseInt(count);
+  return count.endsWith("+") ? n >= want : n === want;
 }
 
 // A word with the same letter twice in a row: the SS in "Jurassic Park", the
@@ -867,6 +895,11 @@ function doubleLetterLabel(){ return 'a word with a double letter (like the "SS"
 function titleHasDoubleLetter(title){
   return /([A-Z])\1/.test(plainTitle(title));
 }
+
+// Digits only: "Toy Story 2", "Se7en" and "21 Jump Street" have one; "Two" and
+// "Rocky II" don't.
+const NUMBER_VALUES = ["digit"];
+function titleHasNumber(title){ return /[0-9]/.test(title || ""); }
 
 function releasedInRange(releaseDate, range){
   const [from, to] = range.split("-").map(Number);
@@ -1418,6 +1451,8 @@ const MIN_KNOWN_FOR_BROAD_CATEGORY = 2;
 //                     checked against it, and it fills Sandbox's dropdown.
 //   optionLabel(v)    how a value reads in that dropdown (default: as is;
 //                     the dropdown sorts by this unless keepOrder is set)
+//   info              HTML blurb explaining the rule; if set, the column header
+//                     is clickable and opens it (optional)
 //   optionGroup(v)    heading to file the value under in that dropdown (optional)
 //   fromRaw(raw)      turns a dropdown's string back into a value (default: as is)
 //   dealValues({rng, excludeActors, date})
@@ -1530,9 +1565,11 @@ const CATEGORY_TYPES = {
     dealsFrom: "2026-11-27",
     family: "title",
     label: v => `Title has ${titleWordsLabel(v)}`,
-    values: () => TITLE_WORD_COUNTS,
+    values: () => allTitleWordValues(),
     optionLabel: titleWordsLabel,
+    optionGroup: v => wordCountLabel(parseTitleWordsValue(v).count),
     keepOrder: true, // 1, 2, 3, 3+, 4+ rather than alphabetical
+    dealValues: ({date}) => date && date < WORD_MODES_DEAL_FROM ? TITLE_WORD_COUNTS : allTitleWordValues(),
     minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
     minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
     matches: (profile, v) => profile.credits.filter(m => titleHasWordCount(m.title, v)),
@@ -1573,6 +1610,23 @@ const CATEGORY_TYPES = {
     minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
     minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
     matches: (profile, v) => profile.credits.filter(m => OSCAR_FILMS.has(m.id)),
+  },
+  // Only 1 in 6 actors has enough of these, so three random actors almost never
+  // all do. The dealer picks actors from NUMBER_ACTORS for it instead (see
+  // DEAL.numberChance), and it isn't in DEAL.familyTypes.
+  number: {
+    name: "Title contains a number",
+    dealsFrom: "2026-12-01",
+    family: "title",
+    label: () => "Title contains a number (0–9)",
+    // No film titles as examples: any of them could be an answer in the grid.
+    info: `The title needs a digit, <b>0–9</b>, anywhere in it, on its own or inside a word
+      ("2", "3rd", "1950s").<br><br>Numbers spelled out ("two") and Roman numerals ("II") don't count.`,
+    values: () => NUMBER_VALUES,
+    optionLabel: () => "Any digit, 0–9",
+    minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
+    minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
+    matches: (profile, v) => profile.credits.filter(m => titleHasNumber(m.title)),
   },
 };
 const OSCAR_VALUES = ["nominated"];
@@ -1673,6 +1727,20 @@ async function getHeadshotPath(profile){
   return profile.profilePath;
 }
 
+// A column header is plain text, or a button opening the type's blurb if it has one.
+function renderCategoryHeader(th, cat){
+  th.textContent = "";
+  const info = categoryType(cat.type)?.info;
+  if(!info){ th.textContent = cat.label; return; }
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "actor-name-btn";
+  btn.textContent = cat.label;
+  btn.title = "What counts?";
+  btn.addEventListener("click", () => openModal(cat.label, `<div>${info}</div>`));
+  th.appendChild(btn);
+}
+
 async function openActorHeadshot(actorName){
   openModal(actorName, `<div class="modal-status">Loading photo…</div>`);
   try{
@@ -1768,10 +1836,14 @@ const FAQ_ITEMS = [
         "A" or "An"; <i>(ignore articles)</i> skips all three. A title that starts with a number
         ("10 Cloverfield Lane") doesn't fit any letter range.
         <b>Title contains F, V, W or Y</b> checks the whole title, "The" included, for any one of those
-        letters. <b>Title has N words</b> counts the words in the title, leaving out "the", "a", "an"
-        and "and": "The Dark Knight" is 2 words, "Spider-Man" is 1. "3 or more" and "4 or more" include
-        anything longer. <b>Title has a word with a double letter</b> needs the same letter twice in a row
+        letters. <b>Title has N words</b> counts the words in the title. The category says
+        which words are left out: plain "3 words" counts them all, so "The Dark Knight" fits;
+        <i>(ignore "The")</i> makes it 2; <i>(ignore "A/An")</i>, <i>(ignore "And")</i> and all of them together
+        work the same way, wherever the word is in the title. "Spider-Man" is 1 word and "&amp;" isn't one.
+        "3 or more" and "4 or more" include anything longer. <b>Title has a word with a double letter</b> needs the same letter twice in a row
         inside one word, like the "SS" in <i>Jurassic Park</i> or the "LL" in <i>Kill Bill</i>; numbers don't count.
+        <b>Title contains a number</b> means a digit, 0–9, anywhere in the title: <i>Toy Story 2</i> and
+        <i>Se7en</i> fit, but "Two" spelled out and Roman numerals (<i>Rocky II</i>) don't.
         <b>Released</b> ranges (e.g. "Released 2010–2016") include both end years. All of these
         go by TMDb's English title and release date.`
   },
@@ -2258,6 +2330,9 @@ const DEAL = {
   // ...except this share of deals tries an award column first. If the actors
   // can all answer it, one of the three above is left out.
   awardChance: 0.5,
+  // This share of deals has "Title contains a number" as its title column, with
+  // the actors drawn from NUMBER_ACTORS.
+  numberChance: 0.1,
 };
 
 function familyOf(cat){ return categoryType(cat.type)?.family || cat.type; }
@@ -2366,14 +2441,21 @@ async function pickSolvablePuzzle(seed=null, dailyDate=null){
   const maxAttempts = seed ? MAX_DAILY_ACTOR_ATTEMPTS : MAX_ACTOR_ATTEMPTS;
   for(let attempt = 0; attempt < maxAttempts; attempt++){
     const rng = seed ? seededRng(`${seed}#${attempt}`) : Math.random;
-    const actors = sample(DEALABLE, 3, rng).map(i => ACTORS[i]);
+    // (The date is checked before rng() is called so earlier Dailies don't change.)
+    const numberDeal = !(dailyDate && dailyDate < CATEGORY_TYPES.number.dealsFrom) && rng() < DEAL.numberChance;
+    const actors = sample(numberDeal ? NUMBER_ACTORS : DEALABLE, 3, rng).map(i => ACTORS[i]);
     el("statusLine").textContent = `Dealing... checking ${actors.join(", ")}`;
 
     const actorProfiles = await Promise.all(actors.map(getActorProfile));
     if(actorProfiles.some(p => !p.id || p.credits.length === 0)) continue;
 
     const categories = [];
-    const families = sample(DEAL.families, DEAL.families.length, rng);
+    if(numberDeal){
+      const cat = makeCategory("number", NUMBER_VALUES[0]);
+      if(!(await categoryValidForAll(cat, actorProfiles))) continue; // NUMBER_ACTORS is a snapshot
+      categories.push(cat);
+    }
+    const families = sample(DEAL.families, DEAL.families.length, rng).filter(f => !(numberDeal && f === "title"));
     if(rng() < DEAL.awardChance) families.unshift("award");
     for(const family of families){
       if(categories.length >= 3) break;
@@ -2893,7 +2975,7 @@ function lockGrid(){
 // Builds the normal "type an answer and Submit" grid — used both by dealPuzzle()
 // and when leaving Sandbox mode with a hand-built actor/category trio.
 function renderPlayableGrid(actors, categories){
-  categories.forEach((c,i) => { el("cat"+i).textContent = c.label; });
+  categories.forEach((c,i) => renderCategoryHeader(el("cat"+i), c));
 
   const body = el("gridBody");
   body.innerHTML = "";

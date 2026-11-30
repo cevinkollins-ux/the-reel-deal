@@ -75,8 +75,8 @@ this rule.
   "an", "and"), so "The Dark Knight" is 2 words. Dealt from 2026-11-27.
 - **Done (2026-11-27):** Title has a word with a double letter (the SS in
   "Jurassic Park"). Dealt from 2026-11-28.
-- Title contains a number, written as digits or spelled out ("3" and
-  "Three" both count).
+- **Done (2026-11-29):** Title contains a number, as digits only ("3" counts,
+  "Three" doesn't). Dealt from 2026-12-01.
 
 All of these need only the title or release date, which every credit
 already has, so they cost no extra TMDb calls.
