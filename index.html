@@ -901,6 +901,11 @@ function titleHasDoubleLetter(title){
 const NUMBER_VALUES = ["digit"];
 function titleHasNumber(title){ return /[0-9]/.test(title || ""); }
 
+// Any Unicode punctuation mark or symbol. Letters (accented ones too), digits
+// (raised ones too, as in "Alien³") and spaces aren't.
+const PUNCTUATION_VALUES = ["any"];
+function titleHasPunctuation(title){ return /[\p{P}\p{S}]/u.test(title || ""); }
+
 function releasedInRange(releaseDate, range){
   const [from, to] = range.split("-").map(Number);
   const year = releaseYear(releaseDate);
@@ -1628,6 +1633,22 @@ const CATEGORY_TYPES = {
     minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
     matches: (profile, v) => profile.credits.filter(m => titleHasNumber(m.title)),
   },
+  punctuation: {
+    name: "Title contains punctuation",
+    dealsFrom: "2026-12-01",
+    family: "title",
+    label: () => "Title contains punctuation",
+    // As above, no film titles as examples.
+    info: `The title needs at least one mark that isn't a letter, a number or a space, such as:
+      <br><br><b style="letter-spacing:0.35em">: ' . , - &amp; ! ? / + $ # ( )</b>
+      <br><br>Accented letters (é, ñ, ö) are still letters, so they don't count.
+      This goes by the title as TMDb writes it.`,
+    values: () => PUNCTUATION_VALUES,
+    optionLabel: () => "Any mark or symbol",
+    minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
+    minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
+    matches: (profile, v) => profile.credits.filter(m => titleHasPunctuation(m.title)),
+  },
 };
 const OSCAR_VALUES = ["nominated"];
 
@@ -1843,7 +1864,8 @@ const FAQ_ITEMS = [
         "3 or more" and "4 or more" include anything longer. <b>Title has a word with a double letter</b> needs the same letter twice in a row
         inside one word, like the "SS" in <i>Jurassic Park</i> or the "LL" in <i>Kill Bill</i>; numbers don't count.
         <b>Title contains a number</b> means a digit, 0–9, anywhere in the title: <i>Toy Story 2</i> and
-        <i>Se7en</i> fit, but "Two" spelled out and Roman numerals (<i>Rocky II</i>) don't.
+        <i>Se7en</i> fit, but "Two" spelled out and Roman numerals (<i>Rocky II</i>) don't. <b>Title contains punctuation</b> means any mark that isn't a letter, a
+        number or a space, like the colon in <i>Mission: Impossible</i>, the hyphen in <i>Spider-Man</i> or an apostrophe.
         <b>Released</b> ranges (e.g. "Released 2010–2016") include both end years. All of these
         go by TMDb's English title and release date.`
   },
@@ -2318,11 +2340,12 @@ const MAX_ACTOR_ATTEMPTS = 12;        // re-plan this many times if a plan doesn
 const MAX_DAILY_ACTOR_ATTEMPTS = 30;  // the Daily's attempts are fixed by its seed, so allow more before giving up for the day
 
 const DEAL = {
-  // Which type fills a family's column, by weight.
+  // Which type fills a family's column, by weight. (Punctuation fits only about
+  // 2 trios in 5, so its weight is higher than how often it comes up.)
   familyTypes: {
     genre: [["genre", 1]],
     time:  [["decade", 50], ["years", 50]],
-    title: [["startswith", 40], ["contains", 20], ["words", 20], ["doubles", 20]],
+    title: [["startswith", 40], ["contains", 20], ["words", 20], ["doubles", 20], ["punctuation", 40]],
     award: [["oscar", 1]],
   },
   // Dealt by default, in random order...
@@ -2342,9 +2365,12 @@ function familyAlreadyUsed(categories, cand){
 
 // One family's column: the first value, in random order, that all three actors can answer.
 async function firstValidInFamily(family, actorProfiles, actors, rng, date){
-  for(const type of weightedOrder(DEAL.familyTypes[family], rng)){
+  // Types that don't deal yet on this date are left out before any random draw,
+  // so adding one can't change an earlier Daily.
+  const types = DEAL.familyTypes[family].filter(([type]) => !(date && date < CATEGORY_TYPES[type].dealsFrom));
+  if(!types.length){ rng(); return null; } // a family with nothing to deal yet has always used up one draw
+  for(const type of weightedOrder(types, rng)){
     const def = CATEGORY_TYPES[type];
-    if(def.dealsFrom && date && date < def.dealsFrom) continue;
     const values = def.dealValues ? def.dealValues({rng, excludeActors: actors, date}) : def.values();
     for(const value of sample(values, values.length, rng)){
       const cat = makeCategory(type, value);
