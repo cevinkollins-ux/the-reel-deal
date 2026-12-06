@@ -58,6 +58,7 @@
   }
   .setup label{display:block;font-size:0.85rem;margin-bottom:6px;color:#5a5240;}
   .setup .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .setup .import-row{margin-top:10px;}
   input[type=password], input[type=text]{
     font-family:inherit;
     font-size:0.95rem;
@@ -568,6 +569,10 @@
       <button id="dailyPuzzle">Today's Daily</button>
       <button id="newPuzzle" class="secondary">Deal a new puzzle</button>
       <label class="sandbox-toggle"><input type="checkbox" id="sandboxToggle"> Sandbox mode</label>
+    </div>
+    <div class="row import-row">
+      <input type="text" id="moviegridUrl" placeholder="https://moviegrid.io/archived/1997 — leave blank for today's" autocomplete="off" aria-label="MovieGrid puzzle URL (blank for today's)">
+      <button id="moviegridImport" class="secondary">Import from MovieGrid</button>
     </div>
     <div class="status-line" id="statusLine">Ready to deal a puzzle.</div>
   </div>
@@ -1161,10 +1166,11 @@ let usedMovieIds = new Set();
 let totalScore = 0;
 let guessCount = 0; // films submitted on this grid, right or wrong (shown, never scored)
 let sandboxMode = false;
-let gridContext = null; // {kind:"random"|"daily"|"shared"|"custom", date?:"YYYY-MM-DD"} for the grid being played
+let gridContext = null; // {kind:"random"|"daily"|"shared"|"custom"|"moviegrid", date?:"YYYY-MM-DD"} for the grid being played
 let gridLocked = false; // true once a Daily's answers have been revealed — no more submissions
 let answersRevealed = false; // "Ready to see answers" clicked on this grid (opens See All and the Explorer)
 let sandboxCellCounts = {}; // "r-c" -> valid-answer count, kept in sync by refreshSandboxCell
+let sandboxFromMovieGrid = null; // MovieGrid game number when an import seeded the Sandbox
 
 const el = id => document.getElementById(id);
 
@@ -1353,6 +1359,17 @@ function makeCredit(m){
 //   credits    eligible films, most-voted first, one entry per film
 //   byId       the same, keyed by movie id
 //   rejected   movie id -> {reason, credit} for cast credits that don't count
+// Actors outside ACTOR_IDS that a MovieGrid import (or a share link of one)
+// brought in, looked up on TMDb by name: name -> TMDb person id.
+const EXTRA_ACTOR_IDS = new Map();
+function actorTmdbId(name){ return ACTOR_IDS[name] || EXTRA_ACTOR_IDS.get(name) || null; }
+function isKnownActor(name){ return ACTOR_POOL.includes(name) || EXTRA_ACTOR_IDS.has(name); }
+// Names from outside the page end up in its HTML, so only plain name
+// characters are let in: letters (accented too), digits, spaces, . ' ’ -
+function isSafePersonName(name){
+  return typeof name === "string" && /^[\p{L}\p{M}][\p{L}\p{M}\p{N} .'’-]{0,60}$/u.test(name);
+}
+
 const personCache = new Map(); // name -> Promise<profile>
 function getActorProfile(name){
   if(personCache.has(name)) return personCache.get(name);
@@ -1363,7 +1380,7 @@ function getActorProfile(name){
 }
 
 async function loadActorProfile(name){
-  const id = ACTOR_IDS[name];
+  const id = actorTmdbId(name);
   if(!id) return {id:null, name, credits:[], byId:new Map(), rejected:new Map()};
   const [data, shortIds] = await Promise.all([tmdb(`/person/${id}/movie_credits`), suspectedShortIds(id)]);
   const today = todayInNewYork();
@@ -1460,6 +1477,9 @@ const MIN_KNOWN_FOR_BROAD_CATEGORY = 2;
 //                     is clickable and opens it (optional)
 //   optionGroup(v)    heading to file the value under in that dropdown (optional)
 //   fromRaw(raw)      turns a dropdown's string back into a value (default: as is)
+//   accepts(v)        optional: true for a value outside values() that still
+//                     works (a MovieGrid import's 1990-2010, say), so share
+//                     links to such a grid open
 //   dealValues({rng, excludeActors, date})
 //                     the values one deal may try (default: all of values())
 //   dealsFrom         first Daily date this type can appear in (optional)
@@ -1491,6 +1511,7 @@ const CATEGORY_TYPES = {
     values: () => DECADES,
     optionLabel: v => `${v}s`,
     fromRaw: raw => parseInt(raw),
+    accepts: v => Number.isInteger(v) && v % 10 === 0 && v >= 1900 && v <= 2090,
     minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
     minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
     matches: (profile, v) => profile.credits.filter(m => releasedInDecade(m.release_date, v)),
@@ -1547,6 +1568,7 @@ const CATEGORY_TYPES = {
     family: "title",
     label: v => `Title starts with ${letterRangeLabel(v)}`,
     values: () => allLetterRangeValues(),
+    accepts: v => typeof v === "string" && /^[A-Z]-[A-Z](:none|:the|:a)?$/.test(v) && v[0] <= v[2],
     optionLabel: letterRangeLabel,
     dealValues: ({rng}) => sample(allLetterRanges(), LETTER_RANGES_PER_DEAL, rng)
       .map(r => letterRangeValue(r, ARTICLE_MODE_ORDER[Math.floor(rng() * ARTICLE_MODE_ORDER.length)])),
@@ -1559,6 +1581,7 @@ const CATEGORY_TYPES = {
     family: "title",
     label: v => `Title contains ${lettersLabel(v)}`,
     values: () => CONTAINS_LETTER_SETS,
+    accepts: v => typeof v === "string" && /^[A-Z]{1,8}$/.test(v),
     optionLabel: lettersLabel,
     minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
     minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
@@ -1596,6 +1619,7 @@ const CATEGORY_TYPES = {
     family: "time",
     label: v => `Released ${dashed(v)}`,
     values: () => allYearRanges(latestRangeYear()),
+    accepts: v => typeof v === "string" && /^\d{4}-\d{4}$/.test(v) && +v.slice(0,4) >= 1880 && +v.slice(0,4) <= +v.slice(5),
     optionLabel: dashed,
     optionGroup: v => `Starting in the ${Math.floor(parseInt(v) / 10) * 10}s`,
     dealValues: ({rng, date}) => sample(allYearRanges(latestRangeYear(date)), YEAR_RANGES_PER_DEAL, rng),
@@ -2502,6 +2526,7 @@ function setDealButtonsDisabled(disabled){
   el("newPuzzle").disabled = disabled;
   el("dailyPuzzle").disabled = disabled;
   el("sandboxToggle").disabled = disabled;
+  el("moviegridImport").disabled = disabled;
 }
 
 async function dealPuzzle(){
@@ -2663,6 +2688,8 @@ function saveDailyProgress(){
 
 function gridToSpec(actors, categories, date=null){
   const spec = {a: actors, c: categories.map(c => [c.type, c.value])};
+  const extra = actors.filter(a => !ACTOR_POOL.includes(a) && EXTRA_ACTOR_IDS.has(a));
+  if(extra.length) spec.x = Object.fromEntries(extra.map(a => [a, EXTRA_ACTOR_IDS.get(a)]));
   if(date) spec.d = date;
   return spec;
 }
@@ -2675,7 +2702,16 @@ function gridFromSpec(spec){
   if(spec.a.length !== 3 || spec.c.length !== 3) return null;
   const current = name => (typeof name === "string" && ACTOR_ALIASES[name]) || name; // v1 spellings still open
   const actors = spec.a.map(current);
-  if(!actors.every(a => ACTOR_POOL.includes(a)) || new Set(actors).size !== 3) return null;
+  // An imported MovieGrid grid can have actors from outside the pool; the link
+  // carries their TMDb ids in x: {name: id}.
+  if(spec.x && typeof spec.x === "object"){
+    for(const [name, id] of Object.entries(spec.x)){
+      if(actors.includes(name) && !ACTOR_POOL.includes(name) && isSafePersonName(name) && Number.isInteger(id) && id > 0){
+        EXTRA_ACTOR_IDS.set(name, id);
+      }
+    }
+  }
+  if(!actors.every(isKnownActor) || new Set(actors).size !== 3) return null;
 
   const categories = [];
   for(const pair of spec.c){
@@ -2683,7 +2719,7 @@ function gridFromSpec(spec){
     const type = pair[0];
     const value = type === "costar" ? current(pair[1]) : pair[1];
     const def = categoryType(type);
-    if(!def || !def.values({actors}).includes(value)) return null;
+    if(!def || !(def.values({actors}).includes(value) || (def.accepts && def.accepts(value)))) return null;
     if(categories.some(c => c.type === type && c.value === value)) return null;
     categories.push(makeCategory(type, value));
   }
@@ -2882,8 +2918,12 @@ function renderGridInfo(){
     html = gridContext.date
       ? `<strong>Shared grid</strong> from Daily #${dailyNumber(gridContext.date)} (${formatDailyDate(gridContext.date)}) · ${code}`
       : `<strong>Shared grid</strong> · ${code}`;
+  } else if(gridContext.kind === "moviegrid"){
+    html = `<strong>MovieGrid #${gridContext.game}</strong> · ${escapeHtml(gridContext.gameDate || "")} · ${code} — imported from moviegrid.io`;
   } else if(gridContext.kind === "custom"){
-    html = `<strong>Sandbox grid</strong> · ${code}`;
+    html = gridContext.from
+      ? `<strong>Sandbox grid</strong> from MovieGrid #${gridContext.from} · ${code}`
+      : `<strong>Sandbox grid</strong> · ${code}`;
   } else {
     html = `<strong>Random deal</strong> · ${code}`;
   }
@@ -3100,6 +3140,7 @@ async function onSandboxToggle(e){
 
 function enterSandboxMode(){
   sandboxMode = true;
+  sandboxFromMovieGrid = null;
   closeModal();
   puzzle = {actors:[null,null,null], categories:[null,null,null]};
   cellAnswers = {};
@@ -3150,7 +3191,7 @@ async function exitSandboxMode(){
   }
 
   sandboxMode = false;
-  startGrid(puzzle.actors, puzzle.categories, {kind:"custom"});
+  startGrid(puzzle.actors, puzzle.categories, sandboxFromMovieGrid ? {kind:"custom", from: sandboxFromMovieGrid} : {kind:"custom"});
   el("statusLine").textContent = "Your sandbox grid is ready to play — click Share grid to send it to a friend. Good luck!";
   return true;
 }
@@ -3393,12 +3434,280 @@ async function fillInGrid(){
   }
 }
 
+// A value from outside a dropdown's list (an imported actor, or a 1990–2010
+// year range) gets an option of its own so the dropdown can show it.
+function ensureSelectOption(select, value, label){
+  if(![...select.options].some(o => o.value === value)){
+    const opt = document.createElement("option");
+    opt.value = value;
+    opt.textContent = label;
+    select.appendChild(opt);
+  }
+  select.value = value;
+}
+
+function setSandboxActor(r, name){
+  ensureSelectOption(el(`actorSelect-${r}`), name, name);
+  onSandboxActorChange(r);
+}
+
 function syncSandboxCategorySelects(c, cat){
   el(`catType-${c}`).value = cat.type;
   onSandboxCatTypeChange(c); // rebuilds the value <select> options for this type
-  el(`catValue-${c}`).value = String(cat.value);
+  const def = categoryType(cat.type);
+  ensureSelectOption(el(`catValue-${c}`), String(cat.value), def.optionLabel ? def.optionLabel(cat.value) : String(cat.value));
   puzzle.categories[c] = cat; // onSandboxCatTypeChange() clears it above; restore it
   el(`catLabel-${c}`).textContent = cat.label;
+}
+
+// ---------- Import from MovieGrid (moviegrid.io) ----------
+// Copies the actors and categories of a moviegrid.io puzzle: today's when the
+// box is empty, otherwise an archived one (https://moviegrid.io/archived/1997;
+// today's is the highest number, yesterday's one less). Categories this game
+// has an equivalent for come across as that category; the rest (box office,
+// character names, a director as a row, ...) are left blank in Sandbox mode
+// for you to fill.
+//
+// moviegrid.io doesn't let other sites read its pages (no CORS headers), and
+// this page has no server of its own, so the page is fetched through a public
+// reader proxy. Only the moviegrid.io address goes to it. Tried in order.
+const MOVIEGRID_PROXIES = [
+  url => fetch("https://r.jina.ai/" + url, {headers: {"X-Return-Format": "html", "X-No-Cache": "true"}}),
+  url => fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(url)),
+];
+
+// "" -> today's page; "1997", "moviegrid.io/archived/1997" or
+// "https://www.moviegrid.io/archived/1997" -> that archived one; anything
+// else -> null.
+function moviegridPageUrl(input){
+  const text = (input || "").trim();
+  if(!text) return "https://moviegrid.io/";
+  if(/^\d{1,6}$/.test(text)) return `https://moviegrid.io/archived/${text}`;
+  let url;
+  try{ url = new URL(/^https?:\/\//i.test(text) ? text : "https://" + text); } catch(err){ return null; }
+  if(!/^(www\.)?moviegrid\.io$/i.test(url.hostname)) return null;
+  const path = url.pathname.replace(/\/+$/, "");
+  if(path === "") return "https://moviegrid.io/";
+  const m = path.match(/^\/archived\/(\d{1,6})$/);
+  return m ? `https://moviegrid.io/archived/${m[1]}` : null;
+}
+
+// The puzzle is in the page's Next.js data, as JSON inside JS strings:
+// gameData: {id: 1997, gameDate: "12/06/2026", clues: [{name, location, imgUrl,
+// isYear, isGenre, ...}]}, where x1–x3 are the columns and y1–y3 the rows.
+function parseMoviegridPage(html){
+  const parts = [];
+  const re = /self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)/g;
+  let m;
+  while((m = re.exec(html))){
+    try{ parts.push(JSON.parse(`"${m[1]}"`)); } catch(err){ /* not a string chunk */ }
+  }
+  const text = parts.length ? parts.join("") : html;
+  const at = text.indexOf('"gameData":');
+  if(at < 0) return null;
+  const game = jsonObjectAt(text, text.indexOf("{", at));
+  return game && Array.isArray(game.clues) ? game : null;
+}
+
+// The JSON object that starts at text[start] ("{"), or null.
+function jsonObjectAt(text, start){
+  if(start < 0) return null;
+  let depth = 0, inString = false;
+  for(let i = start; i < text.length; i++){
+    const ch = text[i];
+    if(inString){
+      if(ch === "\\") i++;
+      else if(ch === '"') inString = false;
+    } else if(ch === '"') inString = true;
+    else if(ch === "{") depth++;
+    else if(ch === "}" && --depth === 0){
+      try{ return JSON.parse(text.slice(start, i + 1)); } catch(err){ return null; }
+    }
+  }
+  return null;
+}
+
+async function fetchMoviegridGame(url){
+  let problem = "couldn't reach moviegrid.io";
+  for(const viaProxy of MOVIEGRID_PROXIES){
+    try{
+      const res = await viaProxy(url);
+      if(!res.ok) continue;
+      const game = parseMoviegridPage(await res.text());
+      if(game) return game;
+      // The page came through but has no puzzle: a number past today's, say.
+      // Another proxy would only fetch the same page.
+      problem = "there's no puzzle on that page";
+      break;
+    } catch(err){ /* try the next proxy */ }
+  }
+  throw new Error(`Couldn't import that MovieGrid puzzle: ${problem}. Check the address, or try again in a minute.`);
+}
+
+// "(Ignore 'The')" -> "the", "(Ignore 'A, An')" -> "a", "(Ignore Articles)"
+// -> every article, nothing -> "none". kind is "letters" (ARTICLE_MODES) or
+// "words" (WORD_MODES). null when the note asks for something else.
+function moviegridIgnoreMode(name, kind){
+  const note = ((name.match(/\(\s*ignore\s+([^)]*)\)/i) || [])[1] || "").toLowerCase();
+  if(!note) return "none";
+  const all = kind === "letters" ? "articles" : "all";
+  if(/articles/.test(note)) return all;
+  const the = /\bthe\b/.test(note), a = /\ban?\b/.test(note);
+  if(the && a) return all;
+  return the ? "the" : a ? "a" : null;
+}
+
+const MOVIEGRID_GENRE_ALIASES = {"sci-fi": "Science Fiction", "scifi": "Science Fiction", "animated": "Animation"};
+const WORD_NUMBERS = {one: 1, two: 2, three: 3, four: 4, five: 5};
+
+// A MovieGrid column clue as one of this game's categories, or null.
+function moviegridCategory(clue){
+  const name = String(clue.name || "").replace(/\s+/g, " ").trim();
+  let m;
+  if((m = name.match(/^released\s+(?:from:?\s*)?(\d{4})\s*[-–]\s*(\d{4})$/i))){
+    const from = +m[1], to = +m[2];
+    if(from > to) return null;
+    return from % 10 === 0 && to === from + 9 ? makeCategory("decade", from) : makeCategory("years", `${from}-${to}`);
+  }
+  if((m = name.match(/^title\s+starts\s+with\s+(?:an?\s+)?([a-z])\s*[-–]\s*([a-z])\b/i))){
+    const mode = moviegridIgnoreMode(name, "letters");
+    const range = `${m[1].toUpperCase()}-${m[2].toUpperCase()}`;
+    return mode && range[0] <= range[2] ? makeCategory("startswith", letterRangeValue(range, mode)) : null;
+  }
+  if((m = name.match(/^(one|two|three|four|five|\d)\s+(or\s+more\s+)?words?\s+title\b/i))){
+    const n = WORD_NUMBERS[m[1].toLowerCase()] || +m[1];
+    const count = m[2] ? `${n}+` : String(n);
+    const mode = moviegridIgnoreMode(name, "words");
+    return mode && TITLE_WORD_COUNTS.includes(count) ? makeCategory("words", count + WORD_MODES[mode].suffix) : null;
+  }
+  if((m = name.match(/^title\s+contains\s+(?:an?\s+)?(.+)$/i))){
+    const tokens = m[1].split(/\s*,\s*|\s+/).filter(t => t && !/^or$/i.test(t));
+    if(tokens.length && tokens.every(t => /^[a-z]$/i.test(t))){
+      return makeCategory("contains", [...new Set(tokens.map(t => t.toUpperCase()))].join(""));
+    }
+  }
+  if(clue.isDoubleLetter || /double\s+letter/i.test(name)) return makeCategory("doubles", "any");
+  if(clue.isAnyOscar || /^oscar\s+nominated\b/i.test(name)) return makeCategory("oscar", "nominated");
+  if((m = name.match(/^genre:\s*(.+)$/i))){
+    const wanted = m[1].trim().toLowerCase();
+    const genre = MOVIEGRID_GENRE_ALIASES[wanted] || GENRES.find(g => g.toLowerCase() === wanted);
+    return genre ? makeCategory("genre", genre) : null;
+  }
+  if(clue.isNumber) return makeCategory("number", "digit");
+  if(clue.isPunctuation || /punctuation/i.test(name)) return makeCategory("punctuation", "any");
+  return null;
+}
+
+// A MovieGrid row clue as an actor: {name, note?}, or null. An actor in the
+// pool keeps the pool's spelling; anyone else is found on TMDb (the clue's
+// photo picks the right person when two share a name) and joins EXTRA_ACTOR_IDS.
+// "Director/Actor: X" becomes X, though only X's acting roles count here; a
+// row that's only behind the camera ("Director: X", "Composer: X") is null.
+async function moviegridActor(clue){
+  let name = String(clue.name || "").replace(/\s+/g, " ").trim();
+  const both = name.match(/^(?:director\s*\/\s*actor|actor\s*\/\s*director)\s*:\s*(.+)$/i);
+  if(both) name = both[1].trim();
+  else if(name.includes(":")) return null;
+  const note = both ? "only their acting roles count here, not films they directed" : "";
+  const folded = foldText(ACTOR_ALIASES[name] || name);
+  const inPool = ACTOR_POOL.find(a => foldText(a) === folded);
+  if(inPool) return {name: inPool, note};
+  if(!isSafePersonName(name)) return null;
+
+  const data = await tmdb("/search/person", {query: name, include_adult: "false"});
+  const people = data.results || [];
+  const person = (clue.imgUrl && people.find(p => p.profile_path === clue.imgUrl))
+    || people.find(p => foldText(p.name) === folded && p.known_for_department === "Acting")
+    || people.find(p => foldText(p.name) === folded);
+  if(!person) return null;
+  if(POOL_NAME_BY_ID.has(person.id)) return {name: POOL_NAME_BY_ID.get(person.id), note};
+  EXTRA_ACTOR_IDS.set(name, person.id);
+  return {name, note};
+}
+
+// "12/06/2026" -> "2026-12-06", or null.
+function moviegridIsoDate(gameDate){
+  const m = String(gameDate || "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  return m ? `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}` : null;
+}
+
+el("moviegridImport").addEventListener("click", importFromMoviegrid);
+el("moviegridUrl").addEventListener("keydown", e => { if(e.key === "Enter") importFromMoviegrid(); });
+
+async function importFromMoviegrid(){
+  if(el("moviegridImport").disabled) return;
+  const url = moviegridPageUrl(el("moviegridUrl").value);
+  if(!url){
+    el("statusLine").textContent = "That isn't a MovieGrid puzzle address. Use one like https://moviegrid.io/archived/1997, or leave the box empty for today's.";
+    return;
+  }
+
+  closeModal();
+  setDealButtonsDisabled(true);
+  el("statusLine").textContent = `Reading ${url.replace(/^https:\/\//, "")}…`;
+  let game, actors = [], categories = [];
+  const skipped = [], notes = [];
+  try{
+    game = await fetchMoviegridGame(url);
+    el("statusLine").textContent = `Matching MovieGrid #${game.id}'s actors and categories…`;
+    const clueAt = loc => game.clues.find(c => String(c.location).toLowerCase() === loc);
+    for(let i = 1; i <= 3; i++){
+      const clue = clueAt("y" + i);
+      const found = clue ? await moviegridActor(clue) : null;
+      if(found && !actors.includes(found.name)){
+        actors.push(found.name);
+        if(found.note) notes.push(`${found.name}: ${found.note}`);
+      } else {
+        actors.push(null);
+        skipped.push(clue ? clue.name : `row ${i}`);
+      }
+    }
+    for(let i = 1; i <= 3; i++){
+      const clue = clueAt("x" + i);
+      const cat = clue ? moviegridCategory(clue) : null;
+      if(cat && !categories.some(x => x && x.type === cat.type && x.value === cat.value)){
+        categories.push(cat);
+      } else {
+        categories.push(null);
+        skipped.push(clue ? clue.name : `column ${i}`);
+      }
+    }
+    if(actors.every(Boolean) && categories.every(Boolean)){
+      el("statusLine").textContent = `Checking MovieGrid #${game.id}'s cells against TMDb…`;
+      const profiles = await Promise.all(actors.map(getActorProfile));
+      for(let r = 0; r < 3; r++){
+        for(let c = 0; c < 3; c++){
+          if(!(await getValidFilms(profiles[r], categories[c])).length) notes.push(`${actors[r]} × ${categories[c].label} has no answer TMDb knows of`);
+        }
+      }
+    }
+  } catch(err){
+    el("statusLine").textContent = err.message || "Couldn't import that MovieGrid puzzle.";
+    setDealButtonsDisabled(false);
+    return;
+  }
+  setDealButtonsDisabled(false);
+
+  const label = `MovieGrid #${game.id}`;
+  const isoDate = moviegridIsoDate(game.gameDate);
+  const noteText = notes.length ? ` Heads up: ${notes.join("; ")}.` : "";
+  if(!skipped.length){
+    startGrid(actors, categories, {kind:"moviegrid", game: game.id, gameDate: isoDate ? formatDailyDate(isoDate) : game.gameDate});
+    el("statusLine").textContent = `Imported ${label}.${noteText} Good luck!`;
+    return;
+  }
+
+  // Some of it has no equivalent here: build it in Sandbox, leaving those blank.
+  enterSandboxMode();
+  el("sandboxToggle").checked = true;
+  sandboxFromMovieGrid = game.id;
+  actors.forEach((name, r) => { if(name) setSandboxActor(r, name); });
+  categories.forEach((cat, c) => { if(cat) syncSandboxCategorySelects(c, cat); });
+  refreshAllSandboxCells();
+  el("statusLine").textContent =
+    `Imported ${label} into Sandbox mode. Nothing here matches ${skipped.map(s => `"${s}"`).join(", ")}, so ` +
+    `${skipped.length === 1 ? "that spot is" : "those spots are"} blank: pick your own or click "Fill in grid", ` +
+    `then uncheck Sandbox mode to play.${noteText}`;
 }
 
 const debounceTimers = {};

@@ -46,6 +46,19 @@ and new points and lets you move the scoring sliders, a guess counter, a
 phone-sized typing box, arrow keys in the suggestion list, and a message that
 names the film that was checked.
 
+**Import from MovieGrid** copies a [moviegrid.io](https://moviegrid.io/) puzzle's
+actors and categories: today's when the box is empty, otherwise an archived one
+(`https://moviegrid.io/archived/1997`, or just `1997`; today's is the highest
+number). Columns with an equivalent here come across: title letters and word
+counts, "Title contains", double letters, year ranges, genre, Oscar nominated.
+Actors outside the pool are looked up on TMDb (by the photo moviegrid shows, when
+two people share a name), and share links carry their TMDb ids. "Director/Actor"
+rows count only acting roles. If everything matches, the grid starts right away.
+If anything doesn't (box office, "Plays a real person", a director's row, ...),
+it opens in Sandbox mode with those spots blank. moviegrid.io doesn't allow
+cross-site reads, so the page is fetched through a public reader proxy
+(`r.jina.ai`, then `api.allorigins.win`). Only the moviegrid address is sent.
+
 ## Keeping it current
 
 Three things in the root `index.html` are snapshots of TMDb and want refreshing every
