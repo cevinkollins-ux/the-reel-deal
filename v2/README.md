@@ -59,6 +59,15 @@ it opens in Sandbox mode with those spots blank. moviegrid.io doesn't allow
 cross-site reads, so the page is fetched through a public reader proxy
 (`r.jina.ai`, then `api.allorigins.win`). Only the moviegrid address is sent.
 
+**Top 50 only** (Sandbox, next to Fill in grid) makes **Fill in grid** pick its
+actors from the 50 biggest stars in the pool (`TOP_ACTORS`); actors you set by
+hand are left alone. The ranking scores each actor's 20 biggest films by
+era-corrected votes times billing (the same link strength the scoring uses) and
+takes the geometric mean, so a long run of hits beats one giant franchise:
+Rupert Grint misses on Harry Potter alone, and Al Pacino and Clint Eastwood
+make it despite 1970s vote counts. TMDb's voters lean toward action and
+franchise films, and the list does too: it's mostly men.
+
 ## Keeping it current
 
 Three things in the root `index.html` are snapshots of TMDb and want refreshing every
@@ -78,6 +87,13 @@ come out (raise `LAST_CEREMONY` and its label in the script first):
 
 ```bash
 python3 v2/research/build_oscars.py --refresh --write
+```
+
+**Top 50** is its own block (`<top-actors>`), and dealing never reads it.
+Refresh it whenever `ACTORS` changes, after `build_data.py`:
+
+```bash
+python3 v2/research/build_top_actors.py --write
 ```
 
 **Pre-dealt Dailies** run out on 2027-01-14. To add more, open the Scoring lab,
