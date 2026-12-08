@@ -68,8 +68,9 @@ Rupert Grint misses on Harry Potter alone, and Al Pacino and Clint Eastwood
 make it despite 1970s vote counts. Two hand-made rules sit on top
 (`EXCLUDED` and `MIN_WOMEN` in the script): stars carried by one or two giant
 series (Stallone, Schwarzenegger, Eastwood, Vin Diesel, Dwayne Johnson,
-Statham) are left out, and the list keeps at least 10 women, since TMDb's
-voters lean toward action and franchise films and the plain ranking had 4.
+Statham) are left out, as is Keanu Reeves; Nicole Kidman is always in
+(`INCLUDED`); and the list keeps at least 10 ranked women besides, since
+TMDb's voters lean toward action and franchise films and the plain ranking had 4.
 
 ## Keeping it current
 
