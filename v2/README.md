@@ -65,8 +65,11 @@ hand are left alone. The ranking scores each actor's 20 biggest films by
 era-corrected votes times billing (the same link strength the scoring uses) and
 takes the geometric mean, so a long run of hits beats one giant franchise:
 Rupert Grint misses on Harry Potter alone, and Al Pacino and Clint Eastwood
-make it despite 1970s vote counts. TMDb's voters lean toward action and
-franchise films, and the list does too: it's mostly men.
+make it despite 1970s vote counts. Two hand-made rules sit on top
+(`EXCLUDED` and `MIN_WOMEN` in the script): stars carried by one or two giant
+series (Stallone, Schwarzenegger, Eastwood, Vin Diesel, Dwayne Johnson,
+Statham) are left out, and the list keeps at least 10 women, since TMDb's
+voters lean toward action and franchise films and the plain ranking had 4.
 
 ## Keeping it current
 

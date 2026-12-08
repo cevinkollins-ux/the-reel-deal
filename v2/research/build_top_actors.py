@@ -20,8 +20,17 @@ the actor is billed in it. Then the geometric mean of those 20.
     solid hits beat eight giant ones and twelve small films.
 
 An actor with fewer than 20 films is averaged over 20 all the same, so the
-list favors long careers. TMDB's voters lean toward action and franchise
-films, and the ranking inherits that lean.
+list favors long careers.
+
+Two editorial rules on top of the score:
+
+  - EXCLUDED: stars whose standing rests on one or two giant series rather
+    than a varied career (Stallone, Schwarzenegger, ...). The score can't
+    tell them apart, so they're named here.
+  - MIN_WOMEN: TMDB's voters lean toward action and franchise films, which
+    leaves the plain ranking almost all men. While the list has fewer women
+    than this, its lowest-ranked man gives way to the highest-ranked woman
+    not on it (gender from TMDB's person record).
 
 Kept apart from build_data.py so refreshing it never changes anything the
 Daily dealer reads. Re-run it whenever ACTORS changes, or every few months.
@@ -42,6 +51,10 @@ import model  # noqa: E402
 PAGE = tmdbcache.ROOT / "index.html"
 TOP_N = 50
 FILMS_PER_ACTOR = 20
+MIN_WOMEN = 10
+EXCLUDED = {"Arnold Schwarzenegger", "Sylvester Stallone", "Clint Eastwood",
+            "Vin Diesel", "Dwayne Johnson", "Jason Statham"}
+TMDB_FEMALE = 1  # TMDB person gender: 0 not set, 1 female, 2 male, 3 non-binary
 
 
 def js_object(html, name):
@@ -69,11 +82,30 @@ def main():
             print("  ---- cut ----")
         print("%3d  %-26s %8.0f" % (i, name, score))
 
-    top = [name for name, _ in ranked[:TOP_N]]
+    for name in EXCLUDED - set(actor_ids):
+        raise SystemExit("EXCLUDED names someone not in ACTORS: %s" % name)
+    with ThreadPoolExecutor(10) as ex:
+        genders = dict(zip(actor_ids, ex.map(
+            lambda pid: tmdbcache.get("/person/%d" % pid, max_age=30 * 24 * 3600).get("gender"), actor_ids.values())))
+    is_woman = lambda name: genders[name] == TMDB_FEMALE
+
+    order = [name for name, _ in ranked if name not in EXCLUDED]
+    top = order[:TOP_N]
+    women_waiting = [n for n in order[TOP_N:] if is_woman(n)]
+    while sum(map(is_woman, top)) < MIN_WOMEN and women_waiting:
+        lowest_man = max((i for i, n in enumerate(top) if not is_woman(n)))
+        top[lowest_man:lowest_man + 1] = []
+        top.append(women_waiting.pop(0))
+    top.sort(key=order.index)
+
+    print()
+    print("excluded: %s" % ", ".join(sorted(EXCLUDED)))
+    print("top %d (%d women): %s" % (TOP_N, sum(map(is_woman, top)), ", ".join(top)))
     block = "\n".join([
         "// <top-actors>",
         "// Built by v2/research/build_top_actors.py: the %d pool actors with the biggest" % TOP_N,
-        "// careers (era-corrected, billing-weighted votes over their %d biggest films), most first." % FILMS_PER_ACTOR,
+        "// careers (era-corrected, billing-weighted votes over their %d biggest films), most first," % FILMS_PER_ACTOR,
+        "// less a few one-series stars and with at least %d women (see the script's docstring)." % MIN_WOMEN,
         "// Sandbox's \"Top 50 only\" box fills from these. Don't edit by hand; re-run the script.",
         "const TOP_ACTORS = %s;" % json.dumps(top, ensure_ascii=False, separators=(",", ":")),
         "// </top-actors>",
