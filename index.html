@@ -572,7 +572,7 @@
       <label class="sandbox-toggle"><input type="checkbox" id="sandboxToggle"> Sandbox mode</label>
     </div>
     <div class="row import-row">
-      <input type="text" id="moviegridUrl" placeholder="https://moviegrid.io/archived/1997 — leave blank for today's" autocomplete="off" aria-label="MovieGrid puzzle URL (blank for today's)">
+      <input type="text" id="moviegridUrl" placeholder="Blank for today's · 1997 · 2026-12-06 · moviegrid.io/archived/1997" autocomplete="off" aria-label="MovieGrid puzzle: blank for today's, an archive number, a date, or a link">
       <button id="moviegridImport" class="secondary">Import from MovieGrid</button>
     </div>
     <div class="status-line" id="statusLine">Ready to deal a puzzle.</div>
@@ -744,6 +744,14 @@ const OSCAR_FILM_IDS = [11,12,13,14,15,16,18,22,28,33,38,55,58,59,62,63,64,65,67
 // </oscar-data>
 const OSCAR_FILMS = new Set(OSCAR_FILM_IDS);
 
+// <boxoffice-data>
+// Built by v2/research/build_boxoffice.py. TMDb ids of every film that made $100
+// million or more worldwide. Don't edit by hand; re-run the script to refresh.
+const BOX_OFFICE_LISTED = "2026-12-11"; // the day the list was built
+const BOX_OFFICE_100M_IDS = [11,12,13,14,18,22,24,28,33,35,58,62,63,65,69,70,71,74,75,79,82,85,87,88,89,90,95,96,98,105,114,117,118,120,121,122,128,129,137,142,146,152,153,155,161,163,165,168,176,179,180,185,187,193,194,196,197,199,200,207,214,215,217,238,240,241,242,245,249,251,253,254,268,272,274,280,285,296,297,298,306,310,320,322,329,330,331,332,345,348,350,364,380,388,392,393,395,397,402,403,408,409,411,414,415,423,424,425,433,435,440,453,454,462,479,489,496,497,503,508,509,510,524,525,533,534,535,544,547,550,551,557,558,559,561,562,563,564,565,568,578,579,581,584,585,587,588,590,591,594,597,600,601,602,603,604,605,606,607,608,609,612,615,616,618,619,620,621,623,628,634,637,639,640,642,644,652,658,660,663,664,665,667,671,672,673,674,675,676,679,680,681,686,688,691,693,698,699,700,707,708,709,710,712,713,714,744,745,752,754,767,770,771,772,773,783,787,788,792,795,801,806,807,808,809,810,812,813,817,818,819,820,824,834,838,840,846,847,854,855,856,857,858,860,861,862,863,864,866,867,869,873,879,881,888,907,913,920,921,924,927,929,941,942,943,944,949,950,951,953,954,955,956,978,1049,1124,1125,1164,1165,1213,1246,1247,1250,1265,1267,1268,1271,1281,1366,1367,1368,1369,1370,1371,1372,1374,1375,1402,1406,1422,1427,1439,1452,1493,1495,1498,1535,1538,1552,1571,1572,1573,1574,1576,1577,1579,1581,1584,1592,1593,1597,1598,1620,1621,1624,1633,1634,1635,1637,1639,1642,1645,1647,1656,1667,1669,1677,1701,1724,1726,1727,1729,1734,1735,1771,1777,1813,1819,1824,1844,1852,1858,1865,1885,1891,1892,1893,1894,1895,1900,1903,1904,1907,1924,1927,1930,1933,1934,1945,1965,1966,1970,1979,1995,1996,2005,2022,2023,2024,2034,2039,2043,2044,2048,2054,2059,2062,2064,2067,2069,2080,2105,2109,2112,2118,2119,2123,2133,2135,2157,2164,2251,2253,2268,2270,2275,2280,2288,2289,2300,2310,2320,2322,2383,2395,2454,2486,2501,2502,2503,2567,2604,2623,2636,2642,2649,2655,2667,2668,2675,2698,2755,2758,2770,2789,2898,2899,2907,2924,2925,2928,2976,2978,3021,3036,3049,3050,3131,3170,3512,3525,3536,3563,3580,3595,3597,3933,3981,4032,4105,4147,4232,4233,4234,4244,4247,4248,4256,4257,4327,4347,4348,4379,4380,4442,4464,4476,4477,4478,4523,4547,4564,4584,4614,4806,4824,4922,4935,4944,4964,4970,4982,5174,5175,5255,5503,5551,5559,5919,5966,5994,6023,6068,6069,6073,6114,6279,6280,6282,6283,6415,6466,6471,6477,6479,6519,6520,6538,6557,6623,6637,6844,6877,6947,6950,6957,6964,6972,6977,7007,7131,7191,7303,7326,7350,7364,7442,7443,7446,7451,7453,7461,7484,7518,7520,7551,7552,7555,7737,7840,7978,8007,8012,8055,8065,8077,8078,8204,8247,8265,8271,8273,8328,8346,8355,8358,8363,8367,8373,8393,8467,8469,8470,8487,8488,8536,8587,8592,8619,8643,8645,8656,8676,8681,8688,8698,8818,8831,8834,8835,8839,8840,8843,8844,8845,8856,8871,8872,8874,8909,8914,8916,8920,8960,8961,8963,8966,8984,9007,9016,9021,9023,9029,9032,9036,9038,9051,9062,9072,9087,9208,9255,9257,9268,9273,9277,9279,9281,9285,9286,9291,9294,9297,9302,9312,9313,9315,9319,9325,9326,9327,9331,9334,9336,9339,9342,9348,9349,9350,9354,9356,9359,9360,9361,9366,9373,9374,9383,9384,9386,9390,9396,9408,9427,9437,9441,9444,9461,9462,9470,9471,9472,9475,9476,9477,9479,9480,9481,9482,9486,9487,9488,9489,9493,9494,9502,9506,9509,9513,9522,9532,9533,9535,9543,9552,9559,9563,9564,9574,9576,9593,9595,9598,9600,9602,9615,9618,9619,9620,9637,9641,9647,9654,9659,9671,9675,9679,9705,9718,9722,9737,9738,9739,9740,9741,9757,9762,9767,9772,9798,9799,9800,9801,9802,9804,9806,9816,9833,9836,9837,9869,9870,9874,9879,9880,9882,9889,9890,9894,9904,9907,9909,9919,9928,9944,9946,9955,9982,9986,9992,10003,10009,10015,10020,10021,10022,10040,10054,10057,10065,10068,10112,10136,10137,10138,10140,10144,10145,10157,10184,10189,10191,10192,10193,10195,10196,10198,10200,10201,10202,10207,10228,10246,10312,10314,10320,10326,10327,10329,10330,10333,10340,10357,10395,10396,10398,10438,10449,10481,10488,10521,10527,10528,10530,10545,10555,10567,10588,10590,10601,10603,10625,10637,10650,10661,10663,10671,10674,10678,10681,10684,10708,10719,10731,10756,10761,10764,10765,10771,10805,10808,10865,10895,10946,10982,10992,10996,10998,11000,11001,11003,11005,11006,11007,11009,11024,11036,11050,11066,11072,11087,11092,11096,11123,11128,11130,11172,11199,11224,11228,11253,11259,11283,11286,11287,11319,11321,11322,11324,11371,11395,11422,11451,11455,11467,11472,11529,11544,11565,11595,11618,11619,11631,11638,11665,11667,11674,11678,11688,11713,11774,11775,11806,11808,11816,11820,11836,11846,11862,11887,11888,11917,11970,12090,12096,12102,12103,12107,12113,12118,12121,12133,12139,12150,12153,12154,12155,12193,12222,12230,12233,12279,12289,12405,12429,12444,12445,12556,12589,12599,13027,13053,13183,13223,13387,13448,13475,13576,13680,13700,13767,13804,13811,13836,13885,14160,14161,14306,14405,14435,14444,14560,14741,14836,14869,14873,15121,15189,15384,15417,15472,15512,16290,16340,16523,16690,16866,16869,16996,17578,17654,17979,18126,18221,18239,18240,18360,18480,18487,18785,18823,19494,19585,19887,19899,19908,19912,19959,19995,20048,20352,20416,20504,20526,20662,20943,21629,21736,22794,22803,22881,22897,22947,22954,22971,23023,23168,23398,23437,23827,24021,24420,24428,24803,27022,27205,27573,27576,27578,27581,27932,32657,32856,33909,34544,34584,34851,35056,35791,36557,36586,36593,36643,36647,36648,36657,36658,36668,36669,36670,36685,36955,37135,37136,37137,37165,37233,37247,37686,37710,37724,37786,37799,37834,37958,38050,38055,38167,38317,38356,38365,38408,38575,38700,38745,38757,39254,39451,39514,39538,39691,40805,41154,41216,41233,41436,41439,41513,41515,41630,41733,43074,43347,44048,44214,44264,44560,44603,44825,44826,44833,44896,44912,44943,45243,45269,45317,45612,45772,46195,46529,47933,47964,47971,48138,48340,49013,49017,49018,49026,49040,49047,49051,49444,49519,49521,49529,49530,49538,49849,50014,50359,50544,50546,50619,50620,50646,51052,51497,51533,51540,51739,51876,52449,52451,52520,53182,54138,54318,55301,55384,55721,55779,55787,56292,57158,57165,57201,57212,57214,57800,58224,58233,58574,58595,59108,59436,59961,59962,59967,60304,60308,61791,62177,62211,62213,62351,62764,62838,64328,64635,64682,64686,64688,65057,65086,65754,65759,68718,68721,68724,68726,68728,68734,68735,68737,70160,70981,71552,71676,71679,71688,71880,72105,72190,72197,72331,72545,72559,72570,72571,72976,73723,74465,74534,74643,75612,75656,75780,76163,76170,76203,76285,76338,76341,76487,76492,76493,76600,76649,76726,76757,77174,77338,77930,77931,77950,77951,77953,80274,80278,80321,81005,81188,82654,82675,82682,82690,82693,82695,82696,82700,82702,82703,82990,82992,83533,83542,85446,86834,87101,87502,87827,88042,88751,91314,91586,93456,95610,97020,97630,98566,98567,99861,100042,100402,101299,102382,102651,102899,105864,106646,107846,109414,109418,109424,109431,109439,109443,109445,109451,114150,116149,116711,116745,117251,117263,118340,119450,119892,120454,120467,121856,122917,123052,124471,124905,126889,127380,127585,131631,131634,132232,132363,135397,136400,136795,136797,136799,137093,137094,137106,137113,137116,138103,138832,138843,140300,140607,140823,141052,146216,146233,147441,149870,150540,150689,151743,151960,152760,153518,156022,157336,157350,157353,157433,158852,159824,166424,166426,166428,168259,168530,168626,168672,170657,170687,171147,172385,173897,175574,177572,177677,181533,181808,181812,184315,187017,188927,190859,191421,193610,193756,193893,194662,195012,195589,196867,198184,198663,203801,205220,205584,205596,206647,207703,207932,208134,209112,210577,211672,211954,214756,216015,216282,218778,218836,222935,223702,224141,225574,225886,226486,227159,227306,227783,227973,228150,228161,228165,232672,233308,236751,238636,238713,240417,240832,241259,242512,243919,246655,250546,253412,254128,254470,256591,256961,257088,257091,257211,257344,257445,258489,258509,259316,259693,259694,260346,260513,260514,262391,262500,262504,263109,263115,264999,265712,266294,266647,266856,267860,267935,268531,268896,269149,270724,270774,270946,271110,271718,273248,274167,274479,274854,274855,274857,274862,274870,277216,277834,278154,278924,278927,280092,280217,281338,281957,282035,282631,283366,283995,284052,284053,284054,284298,286217,287947,289930,290595,290859,291805,291870,293167,293660,294254,294272,294992,295693,296096,296098,296099,296524,297222,297761,297762,297802,298250,298618,299534,299536,299537,299687,299824,300168,300669,301528,302699,302946,305470,308531,309302,309809,311324,312221,313108,313369,315162,315635,315837,316029,316727,318846,320288,321612,323675,324552,324668,324786,324849,324852,324857,325133,328111,329263,329865,329996,330457,330459,331482,332210,332562,332567,333339,333371,333484,334298,334543,334649,335787,335797,335977,335983,335984,335988,336843,337167,337170,337339,337404,338952,338953,338967,338970,339403,339846,339964,341013,341174,342473,343611,343668,345887,345911,345940,346364,346648,346685,346698,346910,348350,348892,350312,351286,351694,353081,353486,353491,353616,354912,356305,357940,359724,359940,360814,360920,361743,362682,362756,363088,363676,364324,364689,365222,369885,369972,370172,372058,373200,373449,373571,374720,376659,376812,377447,378236,379149,379686,381284,381288,381289,381719,381890,381902,383498,383785,384018,384682,385128,385687,390043,392044,395992,396422,397567,399035,399055,399404,399566,399579,400155,400157,400650,401981,402331,402431,402900,404368,406563,406997,407451,412117,414419,414906,415214,416249,417384,417859,417870,419430,419680,419704,420809,420814,420817,420818,423108,423204,423626,424139,424694,424783,425274,425909,426063,426543,427641,429617,431530,431580,431693,435800,436270,436969,437543,438148,438631,438695,439079,440021,440472,441889,442249,445571,446354,446894,447200,447273,447277,447332,447365,447404,448119,449924,450465,451048,452557,452910,453395,453405,454293,454626,454639,454640,455207,457251,458156,458423,458723,459151,460555,463272,463821,464052,466272,466420,474350,475557,476669,479306,479455,480414,480530,481084,481848,490132,491127,491418,493006,493529,495764,496243,497698,497984,498016,499701,502356,502682,503314,504172,504608,505026,505513,505642,506664,507086,507089,508439,508442,508747,508883,508935,512200,513335,513692,515195,516307,516729,518068,518896,519182,520763,521029,521777,522162,522478,522627,522681,524434,526896,527774,529203,530915,533216,533243,533533,533535,535167,535544,536554,538331,539681,540901,541671,543504,545611,546554,549053,550988,552524,558449,559974,565770,565916,566525,566555,567646,568124,568160,569094,570670,572802,573435,574475,575138,575219,575264,575265,575813,577922,579974,580489,581218,585245,587412,587807,594767,601493,602666,603692,605375,609681,610150,610253,611698,612845,614479,614930,614934,615453,615656,616037,616747,616820,617126,619803,624860,629542,634492,634649,635302,635389,637649,639557,639720,639721,640146,644495,646385,653346,656908,661539,667538,667717,670292,673593,675353,675445,677179,678512,682507,687163,693134,695721,696506,698687,713704,715904,716815,718789,718821,718930,723640,746036,748685,748783,752623,753342,756999,758891,762441,762504,762509,774370,779029,781732,783675,786892,787699,792307,797830,800939,801688,801803,802219,803266,807172,810693,822119,823464,830784,842675,845781,848880,855483,856289,857598,858024,864692,866398,869724,870028,872585,872906,882598,882704,889737,893723,895435,900667,901362,911430,912649,916224,917496,923192,923667,926393,927605,928123,929590,931285,931404,934433,936075,936108,937278,939243,940551,940721,945623,945664,945703,945729,945961,950387,951491,967847,967941,968051,969681,974576,976573,980477,980489,986056,991494,1011477,1011985,1012201,1022145,1022787,1022789,1022796,1035259,1038392,1047041,1054867,1061474,1066298,1072790,1076500,1078012,1078605,1079091,1081003,1083381,1084242,1084244,1087192,1089654,1100782,1100988,1101383,1108211,1108427,1125257,1128650,1136867,1147596,1153576,1155281,1159559,1160164,1161871,1173076,1175942,1184918,1185806,1197137,1204680,1209217,1218925,1226578,1226863,1228246,1228564,1228710,1228891,1229349,1233413,1234731,1234821,1241982,1242898,1263337,1272149,1273221,1274113,1275779,1278101,1283515,1289936,1291595,1291608,1292380,1297842,1298727,1299537,1300945,1300968,1301421,1302904,1304434,1305781,1311031,1314481,1315772,1316092,1317288,1321179,1321624,1325734,1327819,1339713,1357305,1368166,1368337,1377650,1379266,1381071,1391021,1396965,1400837,1400940,1419406,1423191,1447971,1462229,1491920,1495506,1500536,1567605,1567937,1582770,1586876,1607088,1633056,1667309,1765072,1773555];
+// </boxoffice-data>
+const BOX_OFFICE_100M_FILMS = new Set(BOX_OFFICE_100M_IDS);
+
 // ---------- Title and release-year categories ----------
 // These need only a film's title and release date, which every credit
 // already carries, so they cost no extra TMDb calls.
@@ -809,9 +817,9 @@ function allLetterRangeValues(){ // ["A-G:none", "A-G:the", "A-G:a", "A-G", ...]
   return allLetterRanges().flatMap(r => ARTICLE_MODE_ORDER.map(m => letterRangeValue(r, m)));
 }
 
-function letterRangeLabel(value){ // "B-J:the" -> 'B–J (ignore "The")'
+function letterRangeLabel(value){ // "B-J:the" -> 'B–J (ignore "The")'; "A-A" (from MovieGrid) -> "A ..."
   const {range, mode} = parseLetterRangeValue(value);
-  return dashed(range) + ARTICLE_MODES[mode].note;
+  return (range[0] === range[2] ? range[0] : dashed(range)) + ARTICLE_MODES[mode].note;
 }
 
 function lettersLabel(letters){ // "FVWY" -> "F, V, W or Y"
@@ -1479,7 +1487,7 @@ const MIN_KNOWN_FOR_BROAD_CATEGORY = 2;
 //   name              what Sandbox's type dropdown calls it
 //   family            types in one family never share a grid: "connection"
 //                     (who the film is with or by; all retired), "genre",
-//                     "time", "title", "award"
+//                     "time", "title", "honor" (Oscars or box office)
 //   label(v)          the column header, e.g. "Directed by Spike Lee"
 //   values({actors})  every allowed value. Share links and saved Dailies are
 //                     checked against it, and it fills Sandbox's dropdown.
@@ -1644,7 +1652,7 @@ const CATEGORY_TYPES = {
   oscar: {
     name: "Oscar nominated",
     dealsFrom: "2026-12-01",
-    family: "award",
+    family: "honor",
     label: () => "Oscar Nominated Film",
     values: () => OSCAR_VALUES,
     optionLabel: () => "Nominated in any category",
@@ -1685,8 +1693,37 @@ const CATEGORY_TYPES = {
     minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
     matches: (profile, v) => profile.credits.filter(m => titleHasPunctuation(m.title)),
   },
+  // Goes by a list stored in the page (see <boxoffice-data>), plus a live check
+  // of films too new for it: credits carry no box office, only a film's page does.
+  boxoffice: {
+    name: "$100M+ box office",
+    dealsFrom: "2026-12-12",
+    family: "honor",
+    label: () => "$100M+ Box Office",
+    info: `The film needs to have made at least <b>$100 million worldwide</b> in theaters, not just in the US.
+      <br><br>Older films aren't adjusted for inflation, so it's the dollars they made at the time, re-releases included.`,
+    values: () => BOX_OFFICE_VALUES,
+    optionLabel: () => "Worldwide",
+    minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
+    minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
+    matches: async (profile, v) => {
+      const fits = await Promise.all(profile.credits.map(madeHundredMillion));
+      return profile.credits.filter((m, i) => fits[i]);
+    },
+  },
 };
 const OSCAR_VALUES = ["nominated"];
+const BOX_OFFICE_VALUES = ["100m"];
+const BOX_OFFICE_MIN = 100e6;
+
+// Whether a film made $100M worldwide. One released after the list was built, or
+// in the year before (it may still have been earning), is looked up on TMDb.
+const BOX_OFFICE_LIVE_FROM = new Date(Date.parse(BOX_OFFICE_LISTED) - 365 * 86400000).toISOString().slice(0, 10);
+async function madeHundredMillion(m){
+  if(BOX_OFFICE_100M_FILMS.has(m.id)) return true;
+  if(!m.release_date || m.release_date < BOX_OFFICE_LIVE_FROM || m.release_date > todayInNewYork()) return false;
+  return ((await getMovieDetails(m.id)).revenue || 0) >= BOX_OFFICE_MIN;
+}
 
 // Types arrive from share links and storage, so "__proto__" and friends must
 // not resolve to anything.
@@ -1913,6 +1950,12 @@ const FAQ_ITEMS = [
         ${OSCARS_THROUGH}.`
   },
   {
+    q: "What counts as $100M+ Box Office?",
+    a: `A film that made at least $100 million in theaters worldwide, not just in the US. Older films aren't adjusted for
+        inflation. It goes by TMDb's worldwide figure, the one the Explorer shows, with a few that TMDb has wrong
+        corrected. A film released straight to streaming has little or no box office, so it doesn't count.`
+  },
+  {
     q: "How does the app guarantee a dealt puzzle is actually solvable?",
     a: `Every cell is checked against the real filmographies before the grid is shown. For every
         category, each actor needs at least
@@ -1920,7 +1963,7 @@ const FAQ_ITEMS = [
         <i>for that actor</i> (a link strength of ${SCORING.knownLink.toLocaleString()} or more). So no cell can be answered only
         with deep cuts, and a two-minute part in a blockbuster doesn't count as "well known".
         A grid has at most one genre column, one decade or year-range column, one title column and one
-        Oscar column.
+        Oscar or box office column.
         Sandbox mode deliberately bypasses the guarantee, warning you instead if a cell has 0 valid answers.`
   },
   {
@@ -2368,7 +2411,7 @@ function onSeeAllReady(){
 //
 // v2 draws three actors, then one column from each of three families, choosing
 // the type within a family by weight. The families are genre, time and title,
-// or sometimes an award column in place of one of those. Until 2026-11-29 a grid
+// or sometimes an Oscar or box office column in place of one of those. Until 2026-11-29 a grid
 // usually also had a "connection" column (franchise, co-star or director),
 // with the actors picked to suit it; those types are retired.
 // Every pick is checked against live TMDb data before the grid is shown.
@@ -2382,13 +2425,13 @@ const DEAL = {
     genre: [["genre", 1]],
     time:  [["decade", 50], ["years", 50]],
     title: [["startswith", 40], ["contains", 20], ["words", 20], ["doubles", 20], ["punctuation", 40]],
-    award: [["oscar", 1]],
+    honor: [["oscar", 50], ["boxoffice", 50]],
   },
   // Dealt by default, in random order...
   families: ["genre", "time", "title"],
-  // ...except this share of deals tries an award column first. If the actors
+  // ...except this share of deals tries an honor column first. If the actors
   // can all answer it, one of the three above is left out.
-  awardChance: 0.5,
+  honorChance: 0.5,
   // This share of deals has "Title contains a number" as its title column, with
   // the actors drawn from NUMBER_ACTORS.
   numberChance: 0.1,
@@ -2518,7 +2561,7 @@ async function pickSolvablePuzzle(seed=null, dailyDate=null){
       categories.push(cat);
     }
     const families = sample(DEAL.families, DEAL.families.length, rng).filter(f => !(numberDeal && f === "title"));
-    if(rng() < DEAL.awardChance) families.unshift("award");
+    if(rng() < DEAL.honorChance) families.unshift("honor");
     for(const family of families){
       if(categories.length >= 3) break;
       const cat = await firstValidInFamily(family, actorProfiles, actors, rng, dailyDate);
@@ -2527,7 +2570,7 @@ async function pickSolvablePuzzle(seed=null, dailyDate=null){
     if(categories.length < 3) continue;
     if(!(await gridFillableWithKnownFilms(actorProfiles, categories))) continue;
 
-    // Shuffle the columns so an award column isn't always on the left.
+    // Shuffle the columns so an honor column isn't always on the left.
     return {actors, categories: sample(categories, 3, rng)};
   }
 
@@ -3476,10 +3519,10 @@ function syncSandboxCategorySelects(c, cat){
 
 // ---------- Import from MovieGrid (moviegrid.io) ----------
 // Copies the actors and categories of a moviegrid.io puzzle: today's when the
-// box is empty, otherwise an archived one (https://moviegrid.io/archived/1997;
-// today's is the highest number, yesterday's one less). Categories this game
-// has an equivalent for come across as that category; the rest (box office,
-// character names, a director as a row, ...) are left blank in Sandbox mode
+// box is empty, otherwise an archived one, by link, number or date (see
+// parseMoviegridInput). Categories this game
+// has an equivalent for come across as that category; the rest (character
+// names, when it's set, a director as a row, ...) are left blank in Sandbox mode
 // for you to fill.
 //
 // moviegrid.io doesn't let other sites read its pages (no CORS headers), and
@@ -3490,20 +3533,27 @@ const MOVIEGRID_PROXIES = [
   url => fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(url)),
 ];
 
-// "" -> today's page; "1997", "moviegrid.io/archived/1997" or
-// "https://www.moviegrid.io/archived/1997" -> that archived one; anything
-// else -> null.
-function moviegridPageUrl(input){
+// What the import box asks for, or null:
+//   ""                                       {url} of today's page
+//   "1997"                                   {url} of https://moviegrid.io/archived/1997
+//   "https://moviegrid.io/archived/1997"     the same (www. and no https:// are fine)
+//   "2026-12-06"                             {date}: the daily puzzle of that day
+function parseMoviegridInput(input){
   const text = (input || "").trim();
-  if(!text) return "https://moviegrid.io/";
-  if(/^\d{1,6}$/.test(text)) return `https://moviegrid.io/archived/${text}`;
+  if(!text) return {url: "https://moviegrid.io/"};
+  if(/^\d{1,6}$/.test(text)) return {url: `https://moviegrid.io/archived/${+text}`};
+  const d = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(d){
+    const real = new Date(Date.UTC(+d[1], +d[2] - 1, +d[3])).toISOString().slice(0, 10) === text; // no 2026-02-30
+    return real ? {date: text} : null;
+  }
   let url;
   try{ url = new URL(/^https?:\/\//i.test(text) ? text : "https://" + text); } catch(err){ return null; }
   if(!/^(www\.)?moviegrid\.io$/i.test(url.hostname)) return null;
   const path = url.pathname.replace(/\/+$/, "");
-  if(path === "") return "https://moviegrid.io/";
+  if(path === "") return {url: "https://moviegrid.io/"};
   const m = path.match(/^\/archived\/(\d{1,6})$/);
-  return m ? `https://moviegrid.io/archived/${m[1]}` : null;
+  return m ? {url: `https://moviegrid.io/archived/${+m[1]}`} : null;
 }
 
 // The puzzle is in the page's Next.js data, as JSON inside JS strings:
@@ -3555,7 +3605,101 @@ async function fetchMoviegridGame(url){
       break;
     } catch(err){ /* try the next proxy */ }
   }
-  throw new Error(`Couldn't import that MovieGrid puzzle: ${problem}. Check the address, or try again in a minute.`);
+  const err = new Error(`Couldn't import that MovieGrid puzzle: ${problem}. Check the address, or try again in a minute.`);
+  err.noPuzzle = problem.startsWith("there's no");
+  throw err;
+}
+
+// ---- A date's puzzle ----
+// MovieGrid numbers its daily puzzles together with its other grids (Deep Cut,
+// Classic, Off Script, TV Grid: about five a week), so a date's number can't
+// be counted out from today's. Instead it's looked up: guess from the dailies
+// whose numbers are known, read that page, and narrow in. Every daily read
+// joins the known ones (kept in localStorage), so a date near one already
+// seen takes a single read. Archive pages carry gameDate "MM/DD/YYYY" for a
+// daily and "Deep Cut 256" and so on for the rest.
+const MOVIEGRID_DAILIES_KEY = "reel2_moviegrid_dailies";
+const MOVIEGRID_FIRST_DATE = "2023-08-28"; // daily #1
+// Checked by hand on 2026-12-06.
+const MOVIEGRID_DAILY_ANCHORS = {1: "2023-08-28", 500: "2024-07-24", 1500: "2026-02-19", 1937: "2026-11-01",
+  1960: "2026-11-14", 1980: "2026-11-26", 1996: "2026-12-05", 1997: "2026-12-06"};
+const MOVIEGRID_NUMBERS_PER_DAY = 12 / 7; // a daily every day plus about five other grids a week
+const MOVIEGRID_MAX_READS = 12;
+
+function knownMoviegridDailies(){ // [{id, date}], by number
+  let stored = {};
+  try{ stored = JSON.parse(safeStorageGet(MOVIEGRID_DAILIES_KEY) || "{}") || {}; } catch(err){ stored = {}; }
+  const all = {...stored, ...MOVIEGRID_DAILY_ANCHORS};
+  return Object.entries(all)
+    .map(([id, date]) => ({id: +id, date}))
+    .filter(k => Number.isInteger(k.id) && k.id > 0 && /^\d{4}-\d{2}-\d{2}$/.test(k.date))
+    .sort((a, b) => a.id - b.id);
+}
+
+// Notes a daily's number and date; returns the date ("YYYY-MM-DD"), or null
+// for any other kind of grid.
+function rememberMoviegridGame(game){
+  const date = moviegridIsoDate(game.gameDate);
+  if(!date || !Number.isInteger(game.id)) return null;
+  let stored = {};
+  try{ stored = JSON.parse(safeStorageGet(MOVIEGRID_DAILIES_KEY) || "{}") || {}; } catch(err){ stored = {}; }
+  if(stored[game.id] !== date){
+    stored[game.id] = date;
+    safeStorageSet(MOVIEGRID_DAILIES_KEY, JSON.stringify(stored));
+  }
+  return date;
+}
+
+// "2025-06-15" -> "Sun, Jun 15, 2025" (MovieGrid dates go back years, so the year stays).
+function moviegridDay(date){
+  return new Date(date + "T12:00:00Z").toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC"});
+}
+
+function daysBetween(fromDate, toDate){ return Math.round((Date.parse(toDate) - Date.parse(fromDate)) / 86400000); }
+
+// The daily puzzle for "YYYY-MM-DD". onRead(n) is told before each page read.
+async function moviegridGameForDate(date, onRead){
+  const today = todayInNewYork();
+  if(date > today) throw new Error(`There's no MovieGrid puzzle for ${moviegridDay(date)} yet.`);
+  if(date < MOVIEGRID_FIRST_DATE) throw new Error(`MovieGrid's first puzzle was on ${moviegridDay(MOVIEGRID_FIRST_DATE)}.`);
+  const notDaily = new Set();
+  for(let reads = 0; reads < MOVIEGRID_MAX_READS; reads++){
+    const known = knownMoviegridDailies();
+    const hit = known.find(k => k.date === date);
+    const before = known.filter(k => k.date < date).pop();
+    const after = known.find(k => k.date > date);
+    let n;
+    if(hit){
+      n = hit.id;
+    } else if(!after){
+      // Later than every daily known: today's page gives an upper bound.
+      onRead(null);
+      const game = await fetchMoviegridGame("https://moviegrid.io/");
+      if(rememberMoviegridGame(game) === date) return game;
+      if(!moviegridIsoDate(game.gameDate)) throw new Error("Couldn't find today's MovieGrid daily to count back from.");
+      continue;
+    } else {
+      // Numbers between the two known dailies that haven't turned out to be other grids.
+      const candidates = [];
+      for(let id = before.id + 1; id < after.id; id++) if(!notDaily.has(id)) candidates.push(id);
+      if(!candidates.length) throw new Error(`MovieGrid has no daily puzzle for ${moviegridDay(date)}.`);
+      const guess = before.id + (after.id - before.id) * daysBetween(before.date, date) / daysBetween(before.date, after.date);
+      n = candidates.reduce((best, id) => Math.abs(id - guess) < Math.abs(best - guess) ? id : best);
+    }
+    onRead(n);
+    let game;
+    try{
+      game = await fetchMoviegridGame(`https://moviegrid.io/archived/${n}`);
+    } catch(err){
+      if(!err.noPuzzle || hit) throw err;
+      notDaily.add(n); // a gap in the numbering
+      continue;
+    }
+    const got = rememberMoviegridGame(game);
+    if(got === date) return game;
+    if(!got) notDaily.add(n);
+  }
+  throw new Error(`Couldn't pin down MovieGrid's puzzle for ${moviegridDay(date)}. Try its archive number instead.`);
 }
 
 // "(Ignore 'The')" -> "the", "(Ignore 'A, An')" -> "a", "(Ignore Articles)"
@@ -3583,6 +3727,11 @@ function moviegridCategory(clue){
     if(from > to) return null;
     return from % 10 === 0 && to === from + 9 ? makeCategory("decade", from) : makeCategory("years", `${from}-${to}`);
   }
+  if((m = name.match(/^title\s+starts\s+with\s+(?:an?\s+)?([a-z])(?:\s*\(|$)/i))){ // one letter: "Title Starts With A (Ignore Articles)"
+    const mode = moviegridIgnoreMode(name, "letters");
+    const letter = m[1].toUpperCase();
+    return mode ? makeCategory("startswith", letterRangeValue(`${letter}-${letter}`, mode)) : null;
+  }
   if((m = name.match(/^title\s+starts\s+with\s+(?:an?\s+)?([a-z])\s*[-–]\s*([a-z])\b/i))){
     const mode = moviegridIgnoreMode(name, "letters");
     const range = `${m[1].toUpperCase()}-${m[2].toUpperCase()}`;
@@ -3602,7 +3751,10 @@ function moviegridCategory(clue){
   }
   if(clue.isDoubleLetter || /double\s+letter/i.test(name)) return makeCategory("doubles", "any");
   if(clue.isAnyOscar || /^oscar\s+nominated\b/i.test(name)) return makeCategory("oscar", "nominated");
-  if((m = name.match(/^genre:\s*(.+)$/i))){
+  // Written "$$100m + Box Office Run". (It has a "less than" version too, which has no equivalent.)
+  if(clue.is100Mil || /^\$+\s*100\s*m\w*\s*\+\s*box\s+office\b/i.test(name)) return makeCategory("boxoffice", "100m");
+  if((m = name.match(/^(?:genre:\s*)?(.+)$/i)) && (clue.isGenre || /^genre:/i.test(name) ||
+      MOVIEGRID_GENRE_ALIASES[name.toLowerCase()] || GENRES.some(g => g.toLowerCase() === name.toLowerCase()))){
     const wanted = m[1].trim().toLowerCase();
     const genre = MOVIEGRID_GENRE_ALIASES[wanted] || GENRES.find(g => g.toLowerCase() === wanted);
     return genre ? makeCategory("genre", genre) : null;
@@ -3623,18 +3775,22 @@ async function moviegridActor(clue){
   if(both) name = both[1].trim();
   else if(name.includes(":")) return null;
   const note = both ? "only their acting roles count here, not films they directed" : "";
-  const folded = foldText(ACTOR_ALIASES[name] || name);
-  const inPool = ACTOR_POOL.find(a => foldText(a) === folded);
+  // Compared without accents, punctuation or spaces: MovieGrid has written
+  // "Catherine Zeta Jones" for TMDb's "Catherine Zeta-Jones".
+  const key = n => foldText(n).replace(/[^\p{L}\p{N}]/gu, "");
+  const folded = key(ACTOR_ALIASES[name] || name);
+  const inPool = ACTOR_POOL.find(a => key(a) === folded);
   if(inPool) return {name: inPool, note};
   if(!isSafePersonName(name)) return null;
 
   const data = await tmdb("/search/person", {query: name, include_adult: "false"});
   const people = data.results || [];
   const person = (clue.imgUrl && people.find(p => p.profile_path === clue.imgUrl))
-    || people.find(p => foldText(p.name) === folded && p.known_for_department === "Acting")
-    || people.find(p => foldText(p.name) === folded);
+    || people.find(p => key(p.name) === folded && p.known_for_department === "Acting")
+    || people.find(p => key(p.name) === folded);
   if(!person) return null;
   if(POOL_NAME_BY_ID.has(person.id)) return {name: POOL_NAME_BY_ID.get(person.id), note};
+  if(isSafePersonName(person.name)) name = person.name; // TMDb's spelling: "Catherine Zeta-Jones"
   EXTRA_ACTOR_IDS.set(name, person.id);
   return {name, note};
 }
@@ -3650,19 +3806,33 @@ el("moviegridUrl").addEventListener("keydown", e => { if(e.key === "Enter") impo
 
 async function importFromMoviegrid(){
   if(el("moviegridImport").disabled) return;
-  const url = moviegridPageUrl(el("moviegridUrl").value);
-  if(!url){
-    el("statusLine").textContent = "That isn't a MovieGrid puzzle address. Use one like https://moviegrid.io/archived/1997, or leave the box empty for today's.";
+  const wanted = parseMoviegridInput(el("moviegridUrl").value);
+  if(!wanted){
+    el("statusLine").textContent = "The import box takes a moviegrid.io/archived/… link, an archive number (1997), " +
+      "a date (2026-12-06), or nothing for today's puzzle.";
     return;
   }
 
   closeModal();
   setDealButtonsDisabled(true);
-  el("statusLine").textContent = `Reading ${url.replace(/^https:\/\//, "")}…`;
   let game, actors = [], categories = [];
   const skipped = [], notes = [];
   try{
-    game = await fetchMoviegridGame(url);
+    if(wanted.date){
+      const day = moviegridDay(wanted.date);
+      game = await moviegridGameForDate(wanted.date, n => {
+        el("statusLine").textContent = n === null
+          ? `Looking up MovieGrid's puzzle for ${day}: reading today's…`
+          : `Looking up MovieGrid's puzzle for ${day}: reading #${n}…`;
+      });
+    } else {
+      el("statusLine").textContent = `Reading ${wanted.url.replace(/^https:\/\//, "")}…`;
+      game = await fetchMoviegridGame(wanted.url);
+      rememberMoviegridGame(game);
+    }
+    if(/^tv\s*grid/i.test(String(game.gameDate))){
+      throw new Error(`MovieGrid #${game.id} is a TV Grid (${game.gameDate}). Its answers are TV shows, so it can't be played here.`);
+    }
     el("statusLine").textContent = `Matching MovieGrid #${game.id}'s actors and categories…`;
     const clueAt = loc => game.clues.find(c => String(c.location).toLowerCase() === loc);
     for(let i = 1; i <= 3; i++){
@@ -3706,7 +3876,7 @@ async function importFromMoviegrid(){
   const isoDate = moviegridIsoDate(game.gameDate);
   const noteText = notes.length ? ` Heads up: ${notes.join("; ")}.` : "";
   if(!skipped.length){
-    startGrid(actors, categories, {kind:"moviegrid", game: game.id, gameDate: isoDate ? formatDailyDate(isoDate) : game.gameDate});
+    startGrid(actors, categories, {kind:"moviegrid", game: game.id, gameDate: isoDate ? moviegridDay(isoDate) : game.gameDate});
     el("statusLine").textContent = `Imported ${label}.${noteText} Good luck!`;
     return;
   }

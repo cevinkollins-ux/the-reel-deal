@@ -36,7 +36,7 @@ separately.
 | A typed title | First hit of TMDb's search | The actor's own filmography first |
 | Director / franchise | The actor's 50 most popular films, one lookup each | The director's or franchise's full film list |
 | "Well known" (dealer) | 5,000 raw votes | Link strength of 3,000: famous for its year *and* a real role |
-| Category mix | First three categories that pass, so mostly genre + decade | One genre, one time and one title column, or an Oscar column in place of one (director, franchise and co-star are retired) |
+| Category mix | First three categories that pass, so mostly genre + decade | One genre, one time and one title column, or an Oscar or $100M+ box office column in place of one (director, franchise and co-star are retired) |
 | Whole-grid check | None | Nine different well-known films must exist |
 | The Daily | Dealt live in each browser | Next 60 days dealt ahead and stored in the page; live dealing after that |
 | TMDb calls per deal | about 120 (up to 795) | about 13 (up to 33) |
@@ -47,14 +47,19 @@ phone-sized typing box, arrow keys in the suggestion list, and a message that
 names the film that was checked.
 
 **Import from MovieGrid** copies a [moviegrid.io](https://moviegrid.io/) puzzle's
-actors and categories: today's when the box is empty, otherwise an archived one
-(`https://moviegrid.io/archived/1997`, or just `1997`; today's is the highest
-number). Columns with an equivalent here come across: title letters and word
-counts, "Title contains", double letters, year ranges, genre, Oscar nominated.
+actors and categories. The box takes nothing (today's puzzle), a link
+(`https://moviegrid.io/archived/1997`), an archive number (`1997`), or a date
+(`2026-12-06`). A date can't be counted back from today's number, because
+moviegrid's Deep Cut, Classic, Off Script and TV Grid puzzles share the
+numbering (#1995 is TV Grid 165). So the page looks the number up instead: it
+guesses from dailies whose numbers it knows, reads that page, and narrows in.
+Every daily it reads is remembered in the browser, so most dates take one to
+three reads. TV Grid puzzles are refused, since their answers are TV shows. Columns with an equivalent here come across: title letters and word
+counts, "Title contains", double letters, year ranges, genre, Oscar nominated, $100M+ box office.
 Actors outside the pool are looked up on TMDb (by the photo moviegrid shows, when
 two people share a name), and share links carry their TMDb ids. "Director/Actor"
 rows count only acting roles. If everything matches, the grid starts right away.
-If anything doesn't (box office, "Plays a real person", a director's row, ...),
+If anything doesn't ("Character Name in Title", "Plays a real person", a director's row, ...),
 it opens in Sandbox mode with those spots blank. moviegrid.io doesn't allow
 cross-site reads, so the page is fetched through a public reader proxy
 (`r.jina.ai`, then `api.allorigins.win`). Only the moviegrid address is sent.
@@ -100,6 +105,13 @@ Refresh it whenever `ACTORS` changes, after `build_data.py`:
 python3 v2/research/build_top_actors.py --write
 ```
 
+**$100M+ box office** is a block of its own too. The page looks up recent films
+itself, so every few months is enough:
+
+```bash
+python3 v2/research/build_boxoffice.py --write
+```
+
 **Pre-dealt Dailies** run out on 2027-01-14. To add more, open the Scoring lab,
 expand "Deal upcoming Dailies ahead of time", and paste the block it prints
 over `PREDEALT_DAILIES`. With the dev server running, the same list can be
@@ -123,6 +135,7 @@ tools/dev_server.py        local server: static files + TMDb proxy that adds the
 tools/tmdbcache.py         TMDb client with a one-day disk cache (v2/.cache/, ignored by git)
 research/build_data.py     builds the <generated-data> block in index.html
 research/build_oscars.py   builds the <oscar-data> block (Wikipedia + Wikidata)
+research/build_boxoffice.py  builds the <boxoffice-data> block (TMDb, plus corrections)
 research/model.py          the scoring model in Python, mirroring the page
 research/crosscheck.py     confirms the page's scoring and model.py agree
 research/audit_pool.py     re-runs the audit of the original's actor and category pools
