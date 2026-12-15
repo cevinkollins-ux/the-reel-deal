@@ -505,6 +505,14 @@
   .x-table-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:0.78rem;color:#8a8265;margin-bottom:6px;}
   .x-table-tools label{cursor:pointer;}
   .x-more-btn{margin-top:12px;font-size:0.8rem;padding:5px 12px;}
+  /* Upcoming films: a collapsed panel above the filmography. */
+  .x-upcoming summary{cursor:pointer;list-style:none;}
+  .x-upcoming summary::-webkit-details-marker{display:none;}
+  .x-upcoming summary h2{display:inline;margin:0;}
+  .x-upcoming summary::before{content:"▸";display:inline-block;width:1.1em;color:var(--brass);}
+  .x-upcoming[open] summary::before{content:"▾";}
+  .x-upcoming[open] summary{margin-bottom:10px;}
+  .x-upcoming summary:hover h2{color:var(--brass);}
   @media (max-width:520px){
     .x-hero{flex-direction:column;}
     .x-hero-img{width:140px;}
@@ -4617,7 +4625,9 @@ async function renderMoviePage(root, id, seq){
   const rank = m.vote_count && year >= YEAR_FIRST && year <= YEAR_LAST ? Math.max(1, Math.round(rankInYear(m.vote_count, year))) : null;
   const feature = isRealFeatureCredit(m.title, upcoming ? MIN_VOTE_COUNT : m.vote_count, m.video, m.runtime);
   const facts = [
-    ["Released", m.release_date ? formatLongDate(m.release_date) + (upcoming ? ` <span class="x-badge">upcoming</span>` : "") : MUTED_DASH],
+    ["Released", m.release_date ? formatLongDate(m.release_date) + (upcoming ? ` <span class="x-badge">upcoming</span>` : "")
+       : m.status && m.status !== "Released" ? `<span class="muted">no date yet</span>` : MUTED_DASH],
+    ...(m.status && m.status !== "Released" ? [["Status", escapeHtml(X_STATUS_LABELS[m.status] || m.status)]] : []),
     ["Directed by", crewNames(crew, ["Director"]) || MUTED_DASH],
     ["Written by", crewNames(crew, ["Screenplay", "Writer", "Story", "Novel", "Author"], 5) || MUTED_DASH],
     ["Cinematography", crewNames(crew, ["Director of Photography"]) || MUTED_DASH],
@@ -4704,10 +4714,29 @@ const X_FILM_COLUMNS = {
             cell:f => f.revenue ? USD_SHORT.format(f.revenue) : f.detailsLoaded ? MUTED_DASH : `<span class="muted">…</span>`},
   points:  {label:"Pts", num:true, value:f => f.reason ? null : f.points,
             cell:f => f.reason ? `<span class="muted">${X_REASON_LABELS[f.reason] || f.reason}</span>` : f.points},
+  // For the Upcoming list.
+  // Soonest first; undated after every date, and canceled films last of all.
+  release: {label:"Release", num:true, firstDir:"asc", value:f => f.release_date || (f.status === "Canceled" ? "9999-2" : "9999-1"),
+            cell:f => f.release_date ? formatLongDate(f.release_date) : `<span class="muted">no date yet</span>`},
+  status:  {label:"Status", num:false, value:f => f.status ? X_STATUS_LABELS[f.status] || f.status : null,
+            cell:f => f.status ? escapeHtml(X_STATUS_LABELS[f.status] || f.status) : `<span class="muted">…</span>`},
+  game:    {label:"In the game", num:true, value:f => f.gamePoints || null, cell:f => upcomingGameCell(f)},
 };
+const X_STATUS_LABELS = {
+  "Rumored":"rumored", "Planned":"planned", "In Production":"filming", "Post Production":"post-production", "Canceled":"canceled",
+};
+// What a film that isn't out yet is worth to the game today. It's the game's
+// own rule: a future release counts, for the base points, once a release is
+// listed for some country; an undated one doesn't count until it's dated.
+function upcomingGameCell(f){
+  if(f.status === "Canceled") return `<span class="muted">—</span>`;
+  if(f.reason !== "upcoming") return `<span class="muted">${f.release_date ? X_REASON_LABELS[f.reason] || f.reason : "not until dated"}</span>`;
+  if(!f.detailsLoaded) return `<span class="muted">…</span>`;
+  return f.gamePoints ? `${f.gamePoints} pts` : `<span class="muted">not until dated</span>`;
+}
 
 // A sortable table into `container`. Returns a function that redraws it.
-function xFilmTable(container, rows, keys, sort){
+function xFilmTable(container, rows, keys, sort, ruled = f => f.reason && f.reason !== "upcoming"){
   container.innerHTML = `<table class="film-table x-table"><thead><tr>${keys.map(key => {
     const col = X_FILM_COLUMNS[key];
     return `<th class="${col.num ? "num" : ""} col-${key}" data-key="${key}"><button type="button" class="sort-btn">${col.label}<span class="sort-arrow"></span></button></th>`;
@@ -4720,7 +4749,7 @@ function xFilmTable(container, rows, keys, sort){
       th.querySelector(".sort-arrow").textContent = active ? (sort.dir === "asc" ? "▲" : "▼") : "";
     });
     tbody.innerHTML = sortFilms(rows(), sort.key, sort.dir, X_FILM_COLUMNS).map(f =>
-      `<tr class="${f.reason && f.reason !== "upcoming" ? "x-ruled" : ""}">${keys.map(key =>
+      `<tr class="${ruled(f) ? "x-ruled" : ""}">${keys.map(key =>
         `<td class="${X_FILM_COLUMNS[key].num ? "num" : ""} col-${key}">${X_FILM_COLUMNS[key].cell(f)}</td>`).join("")}</tr>`).join("");
   }
   table.querySelector("thead").addEventListener("click", e => {
@@ -4754,7 +4783,7 @@ function castRows(personName, cast, today){
     const row = {
       id:c.id, title:c.title, release_date:c.release_date || "", vote_count:c.vote_count || 0, vote_average:c.vote_average || 0,
       order: typeof c.order === "number" ? c.order : null, character:c.characters.join(" / "), role:c.characters.join(" / "),
-      poster_path:c.poster_path, reason:c.reason, upcoming: !!c.release_date && c.release_date > today,
+      poster_path:c.poster_path, reason:c.reason, upcoming: !!c.release_date && c.release_date > today, video:!!c.video,
     };
     return Object.assign(row, scoreCredit(row));
   });
@@ -4772,6 +4801,42 @@ function crewRows(crew, job, today){
   return [...byId.values()];
 }
 
+// "— 2 films not out yet · 1 canceled", for the collapsed Upcoming panel.
+function upcomingSummary(rows){
+  const canceled = rows.filter(f => f.status === "Canceled").length;
+  const live = rows.length - canceled;
+  return [live ? `— ${live} film${live === 1 ? "" : "s"} not out yet` : "— none still on the way",
+          canceled ? `${canceled} canceled` : ""].filter(Boolean).join(" · ");
+}
+
+// Fills the Upcoming panel: TMDb's status for each film (planned, filming, ...)
+// and what it would score in the game. Drawn at once; the details fill in.
+// A film TMDb calls released after all goes back to the filmography (onMove).
+async function loadUpcoming(root, seq, acting, upcomingIds, upcomingRows, onMove){
+  const wrap = root.querySelector("#xUpcoming");
+  const draw = xFilmTable(wrap, upcomingRows, ["title", "release", "status", "billed", "game"],
+    {key:"release", dir:"asc"}, f => f.status === "Canceled");
+  const refresh = () => {
+    if(seq !== explorerSeq) return;
+    const rows = upcomingRows();
+    const panel = root.querySelector("#xUpcomingPanel");
+    if(!rows.length){ panel.remove(); return; }
+    root.querySelector("#xUpcomingCount").textContent = upcomingSummary(rows);
+    draw();
+  };
+  await Promise.all(upcomingRows().map(async f => {
+    try{
+      const d = await getMovieDetails(f.id);
+      f.status = d.status;
+      f.revenue = d.revenue || 0;
+      f.detailsLoaded = true;
+      if(f.reason === "upcoming" && hasSetReleaseDate(d)) f.gamePoints = SCORING.base;
+      if(d.status === "Released"){ upcomingIds.delete(f.id); if(seq === explorerSeq) onMove(); }
+    } catch(err){ f.detailsLoaded = true; }
+    refresh();
+  }));
+}
+
 async function renderPersonPage(root, id, seq){
   const [p, credits] = await Promise.all([xGet(`/person/${id}`), xGet(`/person/${id}/movie_credits`)]);
   if(seq !== explorerSeq) return;
@@ -4783,8 +4848,16 @@ async function renderPersonPage(root, id, seq){
   // The table lists roles. Appearances as themself, archive footage, bonus
   // videos and no-vote entries sit behind a checkbox (they don't count in the game either).
   const HIDDEN_REASONS = ["junk", "unreleased", "documentary", "self", "archive"];
-  const actingMain = acting.filter(f => !HIDDEN_REASONS.includes(f.reason));
-  const actingMinor = acting.length - actingMain.length;
+  // Films not out yet (a future date, or none at all, as TMDb's own pages have
+  // it) get a list of their own above the filmography. TMDb's status for each,
+  // fetched below, drops any that turn out to be out already.
+  const notOut = f => (!f.release_date || f.release_date > today) && !f.video && !ARCHIVE_ROLE_PATTERN.test(f.character || "");
+  const upcomingIds = new Set(acting.filter(notOut).map(f => f.id));
+  const upcomingRows = () => acting.filter(f => upcomingIds.has(f.id));
+  const releasedRows = () => acting.filter(f => !upcomingIds.has(f.id));
+  const actingMain = releasedRows().filter(f => !HIDDEN_REASONS.includes(f.reason));
+  const minorCount = () => releasedRows().filter(f => HIDDEN_REASONS.includes(f.reason)).length;
+  const actingMinor = minorCount();
   const counted = acting.filter(f => !f.reason);
   const known = counted.filter(isKnownLink).length;
   const isDirector = p.known_for_department === "Directing" || (!actingMain.length && directing.length);
@@ -4819,10 +4892,13 @@ async function renderPersonPage(root, id, seq){
     <div class="x-card-name">${escapeHtml(f.title)}</div><div class="x-meta">${formatYear(f.release_date)}${f.role ? " · " + escapeHtml(f.role) : ""}</div>
     ${isDirector ? "" : `<div class="x-pts">${f.points} pts</div>`}</a>`).join("");
 
-  const actingPanel = acting.length ? `<div class="x-panel"><h2>Filmography <span class="muted">— acting, newest first</span></h2>
+  const upcomingPanel = upcomingIds.size ? `<details class="x-panel x-upcoming" id="xUpcomingPanel"><summary><h2>Upcoming
+      <span class="muted" id="xUpcomingCount">${upcomingSummary(upcomingRows())}</span></h2></summary>
+      <div class="x-tablewrap" id="xUpcoming"></div></details>` : "";
+  const actingPanel = (upcomingPanel || "") + (actingMain.length || actingMinor ? `<div class="x-panel"><h2>Filmography <span class="muted">— acting, newest first</span></h2>
       <div class="x-table-tools"><span id="xActingStatus"></span>
-        ${actingMinor ? `<label><input type="checkbox" id="xShowMinor"> Show ${actingMinor} more: as self, archive footage, bonus videos, no votes</label>` : ""}</div>
-      <div class="x-tablewrap" id="xActing"></div></div>` : "";
+        ${actingMinor ? `<label><input type="checkbox" id="xShowMinor"> Show <span id="xMinorCount">${actingMinor}</span> more: as self, archive footage, bonus videos, no votes</label>` : ""}</div>
+      <div class="x-tablewrap" id="xActing"></div></div>` : "");
   const directingPanel = directing.length ? `<div class="x-panel"><h2>Directing</h2><div class="x-tablewrap" id="xDirecting"></div></div>` : "";
 
   root.innerHTML = `
@@ -4847,13 +4923,18 @@ async function renderPersonPage(root, id, seq){
 
   let showMinor = false;
   const redraws = [];
-  if(acting.length){
+  if(root.querySelector("#xActing")){
     redraws.push(xFilmTable(root.querySelector("#xActing"),
-      () => showMinor ? acting : actingMain,
+      () => releasedRows().filter(f => showMinor || !HIDDEN_REASONS.includes(f.reason)),
       ["title", "year", "billed", "votes", "rating", "revenue", "points"], {key:"year", dir:"desc"}));
     const minorBox = root.querySelector("#xShowMinor");
     if(minorBox) minorBox.addEventListener("change", () => { showMinor = minorBox.checked; redraws.forEach(fn => fn()); });
   }
+  if(upcomingIds.size) loadUpcoming(root, seq, acting, upcomingIds, upcomingRows, () => {
+    const minor = root.querySelector("#xMinorCount");
+    if(minor) minor.textContent = minorCount();
+    redraws.forEach(fn => fn());
+  });
   if(directing.length){
     redraws.push(xFilmTable(root.querySelector("#xDirecting"), () => directing.filter(f => showMinor || !f.minor),
       ["title", "year", "votes", "rating", "revenue"], {key:"year", dir:"desc"}));
