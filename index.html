@@ -752,6 +752,119 @@ const BOX_OFFICE_100M_IDS = [11,12,13,14,18,22,24,28,33,35,58,62,63,65,69,70,71,
 // </boxoffice-data>
 const BOX_OFFICE_100M_FILMS = new Set(BOX_OFFICE_100M_IDS);
 
+// <character-data>
+// Built by v2/research/build_characters.py. TMDb ids of the pool's films with a
+// character's name in the title, and the words the rule treats as jobs or
+// descriptions rather than names. Don't edit by hand; re-run the script to refresh.
+const CHARACTERS_LISTED = "2026-12-14"; // the day the list was built
+const CHARACTER_TITLE_IDS = [12,13,24,35,87,89,97,101,106,115,118,120,137,141,156,161,162,163,184,186,217,218,249,254,257,268,272,280,290,296,297,298,310,314,348,364,378,393,398,403,414,415,421,424,454,455,462,466,475,479,489,492,496,505,506,522,525,533,544,549,557,558,559,561,564,601,623,634,635,639,642,646,658,671,672,673,674,675,693,703,705,711,747,752,767,783,787,788,808,809,810,812,816,817,818,847,854,857,879,888,889,903,913,984,995,1023,1049,1165,1213,1246,1250,1267,1268,1283,1360,1366,1367,1369,1370,1371,1374,1375,1439,1452,1485,1541,1587,1623,1630,1648,1649,1656,1677,1701,1722,1724,1770,1771,1810,1819,1883,1887,1904,1909,1924,1930,1934,1945,1956,1966,1979,1995,1996,2007,2021,2022,2047,2054,2075,2080,2123,2165,2284,2290,2291,2294,2310,2331,2405,2454,2486,2501,2502,2503,2565,2639,2640,2698,2728,2755,2789,2791,2928,2977,3034,3036,3049,3050,3067,3148,3179,3432,3486,3526,3556,3563,3573,3587,3784,3933,4104,4196,4255,4327,4441,4442,4464,4475,4512,4517,4518,4566,4599,4816,4824,4922,4923,4958,4975,5038,5051,5123,5128,5137,5143,5172,5227,5257,5375,5471,5492,5494,5924,5956,5966,6075,6114,6280,6439,6472,6529,6538,6575,6589,6615,6620,6951,7008,7092,7093,7095,7131,7211,7214,7220,7249,7301,7326,7340,7351,7443,7459,7515,7552,7555,7985,8005,8009,8010,8046,8053,8054,8080,8202,8204,8272,8285,8348,8359,8367,8373,8446,8457,8470,8487,8488,8489,8536,8592,8669,8697,8699,8810,8839,8849,8850,8871,8872,8873,8880,8881,8915,8920,8952,8960,8981,8992,9023,9040,9043,9044,9067,9074,9095,9096,9099,9264,9268,9273,9275,9292,9296,9298,9300,9306,9334,9342,9353,9355,9359,9360,9366,9384,9387,9390,9398,9425,9428,9434,9444,9447,9452,9453,9456,9460,9465,9471,9477,9480,9482,9489,9513,9515,9556,9574,9588,9610,9612,9613,9614,9618,9626,9659,9663,9678,9681,9685,9688,9710,9718,9719,9740,9745,9757,9768,9801,9806,9819,9822,9833,9870,9874,9886,9889,9894,9922,9923,9953,9965,9975,9982,9986,9992,10009,10013,10016,10047,10071,10117,10136,10139,10148,10150,10152,10192,10195,10199,10206,10252,10264,10276,10279,10303,10312,10314,10315,10324,10337,10342,10358,10368,10377,10379,10381,10386,10394,10400,10402,10410,10425,10433,10435,10461,10464,10478,10480,10488,10528,10530,10539,10544,10549,10550,10577,10588,10592,10596,10603,10608,10609,10628,10629,10658,10661,10674,10681,10688,10705,10719,10730,10747,10763,10773,10786,10808,10830,10858,10875,10878,10918,10945,10950,10956,10975,11002,11017,11034,11107,11161,11184,11210,11232,11238,11260,11282,11283,11284,11296,11307,11318,11326,11335,11353,11364,11365,11379,11411,11439,11451,11452,11453,11499,11515,11521,11565,11566,11584,11589,11615,11665,11679,11686,11692,11697,11774,11780,11790,11801,11811,11828,11836,11860,11887,11889,11890,11894,11916,11929,11934,11943,11970,12102,12107,12155,12160,12163,12177,12178,12180,12183,12184,12222,12227,12242,12244,12277,12404,12412,12435,12444,12445,12502,12509,12524,12589,12610,12647,12660,12665,12723,12771,13051,13053,13074,13151,13166,13179,13205,13243,13257,13346,13379,13394,13405,13435,13437,13440,13441,13476,13490,13495,13560,13573,13672,13673,13751,13768,13778,13885,13891,13934,13966,13967,13998,14043,14175,14195,14248,14317,14361,14411,14424,14442,14499,14506,14533,14534,14666,14667,14707,14711,14734,14881,14919,14923,14924,14976,15026,15044,15139,15263,15314,15394,15395,15531,15598,15657,15670,15674,15722,15723,15740,15764,15785,15875,15964,16052,16148,16153,16211,16234,16239,16279,16366,16409,16420,16433,16548,16577,16641,16710,16725,16806,17113,17159,17447,17465,17538,17578,17589,17629,17709,17711,17806,17813,17885,17993,18019,18035,18117,18168,18320,18446,18480,18516,18533,18615,18670,18710,18867,18887,18913,18971,18989,19059,19084,19587,19740,19754,19913,19994,20308,20410,20443,20504,20526,20533,20537,20542,20662,20771,21032,21131,21183,21241,21634,21644,21755,21866,21867,21868,22067,22081,22105,22215,22538,22602,22711,22796,22820,22971,23023,23056,23333,23483,23488,23570,23603,23615,23631,23685,23706,23759,23916,24006,24200,24238,24241,24432,24438,24479,24679,24748,24767,24803,24884,24914,25014,25018,25147,25154,25166,25475,25523,25598,25645,25853,25903,25913,25941,25969,26044,26114,26170,26177,26185,26268,26291,26306,26371,26618,26796,26840,26907,27094,27171,27190,27202,27350,27396,27448,27576,27583,27720,27944,28028,28118,28176,28200,28211,28238,28313,28943,28975,29143,29339,29346,29804,29973,30237,30347,30500,30584,30708,30762,30923,30941,31000,31004,31007,31011,31027,31046,31047,31174,31179,31200,31220,31586,31593,31643,31781,31923,31955,31967,32059,32063,32067,32072,32073,32221,32227,32332,32593,32627,32636,32657,32669,33226,33638,33644,33719,34027,34681,34723,34728,34769,34843,34851,35019,35144,35201,35432,35588,35680,35694,35884,35936,36094,36259,36328,36561,36586,36630,36647,36648,36682,36685,36759,36950,37062,37108,37135,37165,37430,37565,37606,37613,37626,37641,37754,37834,37857,37924,37931,37950,38055,38163,38291,38317,38321,38322,38413,38448,38579,38602,38684,38745,38749,38765,38857,38984,39053,39127,39209,39451,39513,39691,39773,39780,39787,40001,40047,40082,40166,40374,40688,40715,40805,40829,41009,41090,41149,41165,41183,41363,41479,41602,41682,41730,41757,41807,41843,41869,42084,42207,42217,42222,42256,42473,42486,42598,42605,42619,42785,42807,42884,42971,43205,43333,43575,43643,43654,43711,43727,43817,43943,44113,44214,44507,44683,44721,44826,44835,44857,44896,44912,44999,45145,45153,45158,45264,45265,45324,45595,45662,45682,45712,45752,45772,45920,46111,46498,46691,46786,46797,46827,46829,47018,47176,47329,47701,47898,47906,47941,47971,48358,48522,48643,48706,48747,48841,49012,49036,49146,49314,49524,49529,49622,49635,49683,49809,49812,50032,50152,50204,50382,50456,50794,50837,51052,51107,51256,51939,52221,52229,52579,53151,53172,53225,53905,53932,53985,54415,54417,54771,54982,55044,55061,55423,55563,56272,56311,56378,57089,57120,57158,57201,57331,57718,58093,58224,58242,58458,58574,58595,58628,58882,58884,58934,58937,58939,59174,59217,59517,59777,59855,59859,59861,59958,59967,59981,60293,60304,60312,60405,60437,60490,60540,61053,61178,61445,61469,61537,61742,61752,61807,62186,62326,62576,62670,62742,63020,64682,64942,65215,65762,65796,66590,66592,66742,66775,66799,66892,67198,67357,67365,67445,67897,68034,68199,68718,68728,68744,69787,69931,70113,70692,71006,71184,71192,71264,71430,71676,71754,71859,71880,71886,71940,72105,72483,72559,72758,72976,73079,73257,73482,73567,73612,73672,73723,73873,74147,74340,75090,75147,75579,75780,75900,75948,76168,76285,76338,76341,76544,76739,76757,76891,77006,77624,77805,77930,77950,78137,78149,78317,78571,79300,79365,79418,79694,79697,79816,79940,80219,80274,81005,81684,82532,82703,82911,83201,83974,84184,84201,84329,84511,84900,84981,85693,86196,86275,86543,86593,86773,86825,86829,86834,87101,87400,87421,87729,88794,89257,89300,89888,90122,90715,90804,91445,91550,91745,91767,91795,92323,92591,94105,94361,95136,95610,96337,96484,96724,97020,97054,98857,99336,99826,99861,99963,100241,100402,101173,102382,102651,102899,103332,103711,103731,104430,104535,105404,106397,106563,106747,106848,106961,107331,107840,108311,108458,108726,109091,109349,109424,109551,109614,110000,110168,110395,111042,111477,111774,111815,111839,112019,112336,113213,113777,113939,114155,114953,115782,115954,116149,116214,116345,116745,117211,118254,118289,119283,119454,119918,119928,119946,120192,120546,120613,120653,121011,121100,121285,121986,122165,122522,123187,123772,124269,124459,124461,124847,124902,124905,125694,125709,127373,127374,127380,128899,128914,128943,130925,130966,131320,132232,132542,133110,133448,133575,133805,133958,134542,136726,136799,136832,137094,137116,137818,138697,139244,139751,140109,140300,141640,141879,143411,146212,146381,147967,149445,149450,150030,150342,150689,150776,151043,151071,152599,153076,153153,157036,157147,157829,157841,157847,158928,158939,159324,160588,160715,160768,160832,161321,161479,163047,164251,165640,167738,171372,172340,172390,172391,173153,173299,173670,174271,174335,174341,174751,175112,175833,175948,177444,177494,178541,179155,179641,179826,181553,181812,183043,184315,184500,185759,186971,189042,189043,189682,189962,192134,192136,192199,193257,193777,194113,194758,196867,198184,199352,200942,201749,204744,205220,205587,205608,206412,207011,207630,209091,209112,209688,210071,210479,210546,210860,211449,211672,212778,213559,213635,214632,214756,215157,215211,216015,217919,218606,218778,219716,220099,220516,221127,223605,225728,226486,227156,227300,228066,228150,228165,228968,230266,230915,233146,233748,234004,236833,237205,237796,238302,238407,239227,239563,240745,240832,241259,244562,244566,245685,245891,246655,246860,247880,249743,250155,250494,252451,252665,253934,254905,255275,255343,255540,255850,256924,258480,258489,258514,258859,260448,260513,260609,260615,260675,261439,262926,263036,263091,263115,263782,264372,264999,265208,265741,266165,266639,266647,269886,270064,270487,271110,271714,271969,272240,273552,274479,274857,275060,275601,275860,276401,277355,277834,278846,279926,280180,280996,281448,281786,282256,283366,283596,283700,284052,284053,284054,284129,284293,287424,287992,289098,290300,290595,290637,290797,291264,291385,291984,292011,293167,293570,293660,293767,293863,294016,294272,295315,295693,296273,296537,297270,297662,297725,297802,298015,298618,298838,299537,300672,300686,301348,302401,302960,307650,308369,308751,308783,309298,309581,309809,310131,310431,310524,311307,312100,312221,312669,313297,315162,315635,315664,316000,316021,316023,316204,316715,318781,318882,319888,320288,321612,321697,321757,322487,323368,323676,324033,324552,324668,324849,324857,325346,326094,326368,328226,329833,329996,330982,331472,331588,333348,333385,333667,335970,335977,335983,337401,337404,338103,338389,338762,338952,338953,338964,339103,339355,339403,339419,339877,339964,340036,340104,340275,340743,340971,342493,342521,342708,343248,343611,346134,346516,346648,346681,346698,346820,348350,353571,354979,355747,355783,357391,358091,359406,359468,359724,359790,360389,360920,361743,362314,362826,363088,363676,363994,364067,365620,366143,366672,367147,367265,370567,370682,370755,371695,371828,372300,372981,373546,373571,374251,374461,375588,376290,376866,376984,377264,379170,380831,381283,381690,381719,381911,382079,382322,382614,383498,384018,385955,387426,389015,390061,391713,392133,392961,392982,396371,396398,397538,398173,399035,399170,399217,399366,399579,400160,400579,400650,401686,402200,402403,402725,402900,403114,404222,404368,405177,405739,405806,406442,406444,407436,407439,409687,410694,410775,411013,411143,411741,412547,413279,413362,413446,413998,414419,414906,415366,416234,416452,416669,416673,417327,417859,418680,419700,419706,419769,420808,420809,420814,420817,420821,421725,421749,423899,424201,424277,424783,425336,425980,426254,426257,426563,427143,427694,427772,428836,429070,429107,429290,429416,429422,429451,429617,433498,434714,435995,436270,438148,438819,439079,440113,440161,440762,441829,442064,444000,446893,447404,448119,448450,449406,450465,453395,454467,454626,454652,456171,456661,456735,456740,457136,458005,458156,458253,458777,458897,459151,459159,459910,460003,460071,460885,461801,461834,463272,463630,465743,466696,467867,467917,467956,468224,468918,469721,470472,471726,472331,475430,478639,480530,481084,484641,486131,487791,488286,488496,489928,491277,491283,491473,492452,492565,492616,492840,493515,494734,494974,495036,495764,495781,496741,496884,497582,497698,499701,500387,501395,501841,501939,501979,502356,504827,505941,505945,505953,507532,508570,508943,508965,510298,511817,513427,513986,514031,515001,516729,517412,517851,519056,520900,521007,521029,521353,522402,522440,522478,522526,522887,522938,524218,526702,526896,529983,532512,532639,533533,533535,533555,533575,534341,534556,535845,537996,539885,539972,543335,544401,546866,548755,549475,550600,550988,552269,552688,554184,554188,554190,554191,555285,555427,555604,556678,558144,559907,562742,563493,565770,566525,566611,567303,567604,567690,567929,569094,572125,574207,574638,575426,580489,581600,583317,584246,585378,585724,586101,587563,589063,591293,591538,593910,594767,595813,597891,601470,602495,603692,604768,606876,609681,611914,612701,614917,614933,614934,615177,615667,616037,617126,617505,617762,618416,618588,619594,621954,622855,624479,630476,633657,634544,634649,639721,640146,643215,643586,644083,644120,644495,647265,649609,649858,650073,653744,655317,656991,664341,664394,667642,667739,668482,675353,676259,677179,677691,678287,683287,683565,683877,687163,688676,693617,696157,696506,696806,698756,701123,701163,702517,703284,716612,718789,719761,722149,722913,724209,725228,739405,740985,742922,745434,746036,747781,748783,749007,753342,755697,756307,756397,758025,758330,759688,762509,765184,769146,771301,778814,778840,786892,787699,790190,798286,799883,800158,800510,800513,804095,808023,808087,809140,809891,812379,817758,818789,821379,822119,822504,823610,828898,829280,830784,832964,837521,842924,844135,844404,844417,846542,848538,850028,854239,858035,860901,861565,869025,869612,872585,878361,881415,889737,895549,896536,899524,901362,906221,912649,916719,917496,918023,920775,921452,923939,924848,927254,928344,933260,936075,936108,937161,937278,939243,940009,943822,945937,956057,957936,969681,972614,974878,974950,976576,976584,977262,978047,984030,985617,991494,992940,995133,999932,1010818,1010820,1010821,1011985,1018259,1018950,1019875,1020006,1020047,1022690,1022787,1023463,1024546,1025491,1026436,1031038,1035803,1035806,1038263,1042317,1045968,1048140,1048149,1048156,1050981,1058648,1059811,1061474,1062722,1069905,1072371,1075794,1077120,1077280,1081003,1081610,1084514,1086866,1096831,1102883,1105513,1108427,1109255,1115408,1115544,1124142,1126475,1128505,1128655,1128752,1129104,1130737,1131943,1138687,1139829,1140535,1140572,1149504,1159831,1175842,1186957,1191759,1192116,1195631,1199809,1202033,1205709,1206008,1207830,1212271,1213643,1214684,1217584,1218684,1225359,1225607,1226578,1226863,1226899,1228710,1229271,1233179,1241982,1242404,1243381,1246049,1259973,1263256,1263321,1267905,1272149,1276521,1278134,1280282,1283515,1284061,1284465,1286185,1287322,1288069,1299329,1308767,1313424,1315772,1317288,1329016,1329662,1339666,1351951,1354518,1360616,1365576,1377237,1380291,1381221,1397947,1400336,1400837,1401281,1418220,1425058,1425122,1430041,1435092,1457866,1471626,1476682,1476832,1480860,1497946,1514026,1517174,1531702,1532319,1548113,1562638,1567605,1570726,1588237,1602449,1610876,1618063,1625931,1646573,1661770,1716258,1716395,1722484,1727734,1775691,1811785,1827764,1856125,1866031];
+const CHARACTER_TITLE_NOT = [243,713,782,2330,5559,9555,9683,10637,11517,15264,18947,20173,26593,32274,34592,44465,47232,51051,70954,95608,99729,129597,294963,310133,332210,343073,345934,401200,433501,625651,646380,774531,989662,1008102,1084153,1357305]; // ruled out by hand
+const CHARACTER_JOB_WORDS = new Set("1 1969 2 3 4 5 aa activist actor actress additional administrator adolf adulation adult advisor african age aged agency agent aid aide air airplane airport alien alley american analyst anchor anchorman android angel angry animal announcer another ant anti apache apartment ape applicant arab arayan armed armored army arresting art artist asian assassin asset assistant associate astronette athlete atlantean attacker attendant attendee attorney attractive audience auditioner auror autograph babe baby babysitter backup bad baggage bailiff baja bakery bald ball ballerina ballet band bandit banger bank banker bar barbarian barbershop barmaid barman bartender baseball basketball bathroom bbq beach bearded bearer beautiful bee beggar bellas betting big biker bird birthday black blind blonde blue board boat bobby body bodyguard bohemian bomb bookstore border boss bottle bouncer box boxer boy boyfriend boys boyz bride bridesmaid bridge british bro broker brother bu buddy bully bum bunker bunny bureau burger burglar burmese bus business businessman buyer bystander c cab cabbie cadet cafe caller camera cameraman camp campaign captain car card caribe caroler carrot cashier casino castle cat catcher cellar center centurion ceo chancellor chang channel cheerleader chef chess chick child children chinese choir chp christmas church cia circus citizen city class classmate clerk client clinic clone clown club clubgoer cms co coach coast colleague college collier comic command commander commando commentator committee commuter company compound computer concerned concerto conference confessional constable construction contest contestant contraband contractor control controller convict cook cool coordinator cop cops corpse corrections couch council couple court cousin cow cowboy cowgirl crazy cream creature creepy crew crewman crewmember crony crowd crying cuban customer customs cute cyclist d dad dancer dancing date daughter day dea dead dealer debater delivery demon demonstrator deputy deserter desk detainee detective detroit devil digger dim diner dinner director disco district dj dock doctor dog donkey donor dont door doorman double downsizing dr dream drinker driver drone drug drunk duck dude dumb dwarf editor egyptian elder elderly elephant elevator elf emergency employee emt enforcer engine engineer english ensemble enslaved er erudite european evil exec executive extra factory fake family fan farm farmer farmhand fat father fbi fed federal felon female festival fey field fight fighter figure fire firefighter fireman first fish fisher fisherman flamenco fleet flic flight flower folk follower football force foreign foreman forest frat fraternity french friend frog funeral fur galaxy gambler game games gang gangbanger gangster garage gardener gary gas gate gay geek gem gendarme general gentleman german ghost giant gibraltar girl girlfriend girls gladiator go goblin goer golfer good goon gorgeous gorilla gossip gr grad grandfather grandmother grape gravedigger green greeter grizzly groom groomsman ground group groupie guard guards guardsman guest guide gun gunman guy guys gym gypsy hacker hair hall hand handler handsome happy harem harmonics hazmat head heavy heckler helicopter helmsman helper henchman herald hero herself high highway himself hippie hipster hitman hobbit hobo holland hollywood home homeless hooded hooker horse hospital host hostage hostess hot hotel house housewife hs hullabahoo hun hunter husband hustler ice icu immigrant immigration imperial impersonator indian inmate inspector instructor intern interpreter interrogator interview interviewer investigator investor iraqi irish irs island italian jail jamaican japanese jock jogger journalist judge junior junkie juror keeper kgb kid kidnapper kids killer kissing kitchen knight korean lab ladies lady landlord last lawyer lead leader legal legend library lieutenant lion little lobby local lover lovetown low machine maid mail mailman mailroom main malankov male man manager manicurist maple marine market marshal mask masked mechanic media medic medical member men merc mercenary merchant mermaid messenger mexican miami midwife migrant military militia milkman mill mime miner minion minister mirror misc mission mobster model mom monkey monster moon mother mourner mouse mover movie mp mr mugger mujer mum museum musician musketeer muto mysterious naked narc nasa national nativity navy nd neanderthal neighbor neighborhood neighbour nerd network new news newscaster newspaper next nick nigerian night ninja number numbuh nun nurse ny nypd nº observer ocean oddity oem office officer officers official old older onlooker opening operative operator opossum opponent opposing orc orderly orgy orphan other outside owner pageant pain palace pallbearer paparazzi parade paramedic parent parents park partner party partygoer passenger passerby patient patriot patrol patrolman patron pd pedestrian penguin people performer person personnel pfizer phone phony photographer piano pig pilot pirate plainclothes plane planet planner player plaza pointe poker police policeman policewoman policia political politician pool poor porter postman pow pregnant presenter press pretty priest priestess prince prison prisoner pro professor prom prostitute protection protester protestor psych pub publican punk punter pupil puppet puppeteer puppy purge qigong queen r r2 radio railroad rally ranch ranger rapper raptor rat reader rebel receptionist recruit red redneck ref referee reflection refugee removal rep reporter representative resident resistance restaurant retiree rich rider rio river road robber robot rocker room rothschild rough roughneck royal running russian sad sailor sale sales salesman samurai san santa sausage scavenger school schoolboy scientist scout screaming sea second secret secretary security senator senior sentry sergeant servant server service sex sf shadow sheep shelter shepherd sheriff shinja ship shooter shop shopper show shower showgirl shrim sicario side silhouette sing singer singing sister situationism skateboarder skeleton ski skinny skizm slave sleeping snake sniper social sockapella soldier soldiers son sorority space spanish spartanette speaker special spectator spectre spy squad st staff staffer stage stakeman stand star state station steel steward stewardess stoner store stork storks storm stranger street stripper student studio stunt subject subway suit sum sunday super supervisor supporter surfer surgeon surveillance survivor suspect swat swimmer switchboard system tailor talk talking tall tattoo taxi teacher team teammate teamster tech technician teen teenage teenager tele television teller temple tennis terminal terrorist testimonial testing texas theater theatre thief thin third thrall thug thugs tiger time titan toilet tough toulour tourist tower town townie townsperson toy trader trailer train trainee trainer translator trash treasure treble tree trek tribute trio trooper truck trucker tsa tunnel turning tv twin umpire un undercover undergraduate uniform uniformed union universe up us usher valet vampire various vegas vendor victim video viking village villager vip visitor voice voices volunteer waiter waiting waitress wannabee war ward warehouse warrior wasp watch watchman water weasel wedding west wet white whore widow wife wise witch witness wizard wolf woman women worker working workman world woulda wrestler wrestling writer yacht yakuza yang year yellow york young youth zoo zookeeper".split(" "));
+const CHARACTER_TITLES = new Set("admiral agent aunt auntie baron baroness bishop brother capt captain cardinal chief cmdr coach col colonel commander constable corporal count countess cpl cpt deputy det detective doctor dr duchess duke emperor empress father gen general governor grandma grandpa granny insp inspector judge king lady lieutenant lil lord lt madam madame maj major mama master mayor miss mister monsieur mother mr mrs ms nurse officer papa pastor pope president prince princess private prof professor pvt queen rev reverend saint secretary sen senator sensei sergeant sgt sheriff sir sister special st trooper uncle warden".split(" "));
+const CHARACTER_SMALL_WORDS = new Set("a al an and as at be bin by da de del den der di du el for from ibn ii iii in is it its iv jr la las le los no not of on one or sr the three to two van vi von with".split(" "));
+// </character-data>
+const CHARACTER_TITLE_FILMS = new Set(CHARACTER_TITLE_IDS);
+const CHARACTER_TITLE_RULED_OUT = new Set(CHARACTER_TITLE_NOT);
+
+// ---------- Character Name in Title ----------
+// The same rule as why() in v2/research/build_characters.py, which explains it;
+// change one, change the other. Used live on films too new for the stored list,
+// and on actors from outside the pool. characters: the film's whole cast, in
+// billing order. Returns the credit that fits, or null.
+const CHARACTER_LEADS = 15;
+function characterWords(text){
+  return foldText(text).replace(/[’‘`´]/g, "'").replace(/'s\b/g, "")
+    .replace(/([\p{L}\p{N}])['.](?=[\p{L}\p{N}])/gu, "$1").match(/[\p{L}\p{N}]+/gu) || [];
+}
+function creditedNames(character){ // "Bruce Wayne / Batman (voice)" -> ["Bruce Wayne", "Batman"]
+  return (character || "").replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
+    .replace(/\b(?:aged?|at)\s+\d+\b|\b\d+\s+years?(?:\s+old)?\b/gi, " ")
+    .split(/\s*\/\s*|\s+a\.?k\.?a\.?\s+|;|,\s+|\s+-\s+/i).filter(s => s.trim());
+}
+const CHARACTER_QUOTED = /(^|\s)["“”'‘]([^"“”]{2,}?)["“”'’](?=\s|$)/g;
+function titleHasCharacter(title, characters){
+  const t = characterWords(title);
+  const noArticle = w => ["the", "a", "an"].includes(w[0]) ? w.slice(1) : w;
+  const whole = noArticle(t).join(" "), inTitle = new Set(t);
+  const heading = x => CHARACTER_TITLES.has(x) || CHARACTER_SMALL_WORDS.has(x);
+  const plain = x => !CHARACTER_JOB_WORDS.has(x) && !heading(x) && x.length > 1;
+  const pluralIn = x => inTitle.has(x + "s") || inTitle.has(x + "es");
+  const runIn = w => t.some((_, i) => w.every((x, j) => t[i + j] === x));
+  for(const [order, character] of characters.entries()){
+    if(/^\s*(self|himself|herself|themselves|narrator)\b/i.test(character || "")) continue;
+    if(!characterWords(character).some(x => inTitle.has(x) || pluralIn(x))) continue;
+    const lead = order < CHARACTER_LEADS;
+    for(const credit of creditedNames(character)){
+      const parts = [credit.replace(CHARACTER_QUOTED, "$1 "), ...[...credit.matchAll(CHARACTER_QUOTED)].map(m => m[2])];
+      for(const part of parts){
+        const w = noArticle(characterWords(part));
+        if(!w.length) continue;
+        if(w.join(" ") === whole) return character;
+        if(runIn(w)){
+          if(w.length > 1 && !w.every(x => heading(x) || (CHARACTER_JOB_WORDS.has(x) && !lead))) return character;
+          if(w.length === 1 && (plain(w[0]) || (lead && !heading(w[0])))) return character;
+        }
+        // A first or last name. "Robin of Loxley" is Robin; "Frank the Doorman" is Frank.
+        const name = part.trim().split(/\s+(?:of|the|from|in|at|on|with|for|by|and|&)\s+/)[0].replace(/^(?:the|an?)\s+/i, "");
+        if(/\d|#|'s\b/.test(name)) continue;
+        const cased = name.normalize("NFC").replace(/([\p{L}\p{N}])['’.](?=[\p{L}\p{N}])/gu, "$1");
+        if((cased.match(/\p{L}+/gu) || []).some(x => /^\p{Ll}/u.test(x) && !CHARACTER_SMALL_WORDS.has(x))) continue; // "Woman buying coffee"
+        const n = characterWords(name);
+        if(n.length > 6 || !n.some(plain)) continue;
+        if(!lead && (n.length < 2 || CHARACTER_TITLES.has(n[n.length - 1]) ||
+          n.some(x => CHARACTER_JOB_WORDS.has(x) && !CHARACTER_TITLES.has(x)))) continue;
+        if(n.some(x => inTitle.has(x) && !heading(x) && x.length > 1)) return character;
+        const last = n[n.length - 1];
+        if(plain(last) && last.length > 2 && pluralIn(last)) return character; // "Meet the Fockers"
+      }
+    }
+  }
+  return null;
+}
+
+// A film's whole cast, once per session (an actor's credits name only their own role).
+const castCache = new Map();
+function getMovieCast(movieId){
+  if(castCache.has(movieId)) return castCache.get(movieId);
+  const pending = tmdb(`/movie/${movieId}/credits`).then(d => (d.cast || []).map(c => c.character || ""));
+  pending.catch(() => castCache.delete(movieId));
+  castCache.set(movieId, pending);
+  return pending;
+}
+
+// Pool actors' films from before the list was built are answered by the list;
+// anything newer, or an actor from outside the pool, is checked live, a few
+// films at a time. (A film's cast can still change around its release, so the
+// last couple of months before the list are checked again too.)
+const CHARACTERS_LIVE_FROM = new Date(Date.parse(CHARACTERS_LISTED) - 60 * 86400000).toISOString().slice(0, 10);
+async function filmsWithCharacterTitles(profile){
+  const isDoc = m => m.genre_ids.includes(GENRE_IDS.Documentary);
+  const listed = !!ACTOR_IDS[profile.name];
+  const fits = new Set(), toCheck = [];
+  for(const m of profile.credits){
+    if(isDoc(m) || CHARACTER_TITLE_RULED_OUT.has(m.id)) continue;
+    if(CHARACTER_TITLE_FILMS.has(m.id)) fits.add(m.id);
+    else if(!listed || !m.release_date || m.release_date >= CHARACTERS_LIVE_FROM) toCheck.push(m);
+  }
+  const worker = async () => {
+    while(toCheck.length){
+      const m = toCheck.shift();
+      if(titleHasCharacter(m.title, await getMovieCast(m.id))) fits.add(m.id);
+    }
+  };
+  await Promise.all(Array.from({length: 6}, worker));
+  return fits;
+}
+const characterFitsCache = new Map(); // actor name -> Promise<Set of film ids>
+function characterTitleFilms(profile){
+  if(!characterFitsCache.has(profile.name)){
+    const pending = filmsWithCharacterTitles(profile);
+    pending.catch(() => characterFitsCache.delete(profile.name));
+    characterFitsCache.set(profile.name, pending);
+  }
+  return characterFitsCache.get(profile.name);
+}
+
 // ---------- Title and release-year categories ----------
 // These need only a film's title and release date, which every credit
 // already carries, so they cost no extra TMDb calls.
@@ -916,7 +1029,6 @@ function titleHasWordCount(title, value){
 // OO in "Goodfellas". Spaces and punctuation break a pair, so "Black Klansman"
 // doesn't count, and digits aren't letters, so "2001" doesn't either.
 const DOUBLE_LETTER_VALUES = ["any"];
-function doubleLetterLabel(){ return 'a word with a double letter (like the "SS" in Jurassic)'; }
 function titleHasDoubleLetter(title){
   return /([A-Z])\1/.test(plainTitle(title));
 }
@@ -1624,12 +1736,14 @@ const CATEGORY_TYPES = {
   },
   // Added 2026-11-27, when that day's Daily was already out.
   doubles: {
-    name: "Title has a double letter",
+    name: "Double letter word in title",
     dealsFrom: "2026-11-28",
     family: "title",
-    label: v => `Title has ${doubleLetterLabel(v)}`,
+    label: () => "Double Letter Word in Title",
+    info: `Name a movie that has the same letter repeated consecutively in one word.
+      <br><br>For example, "Oppenheimer" would work but "The Dark Knight" wouldn't.`,
     values: () => DOUBLE_LETTER_VALUES,
-    optionLabel: doubleLetterLabel,
+    optionLabel: () => "Any letter",
     minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
     minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
     matches: (profile, v) => profile.credits.filter(m => titleHasDoubleLetter(m.title)),
@@ -1693,6 +1807,28 @@ const CATEGORY_TYPES = {
     minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
     matches: (profile, v) => profile.credits.filter(m => titleHasPunctuation(m.title)),
   },
+  // Goes by the character names TMDb credits, for anyone in the cast: a list
+  // stored in the page (see <character-data>) plus a live check, both by
+  // titleHasCharacter.
+  character: {
+    name: "Character name in title",
+    dealsFrom: "2026-12-15",
+    family: "title",
+    label: () => "Character Name in Title",
+    info: `The title needs the first or last name of a character in the film, anyone in the cast, not just
+      the actor in that row.<br><br>It goes by the names TMDb credits. A hero counts by either name when
+      both are credited ("Bruce Wayne / Batman"), but not by one that isn't. A credit that's the whole
+      title counts, even a voice or a nickname, and so does a family name in the plural.
+      <br><br>A job or description isn't a name ("Train Passenger"). Documentaries don't count.`,
+    values: () => CHARACTER_VALUES,
+    optionLabel: () => "Any character",
+    minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
+    minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
+    matches: async (profile, v) => {
+      const fits = await characterTitleFilms(profile);
+      return profile.credits.filter(m => fits.has(m.id));
+    },
+  },
   // Goes by a list stored in the page (see <boxoffice-data>), plus a live check
   // of films too new for it: credits carry no box office, only a film's page does.
   boxoffice: {
@@ -1713,6 +1849,7 @@ const CATEGORY_TYPES = {
   },
 };
 const OSCAR_VALUES = ["nominated"];
+const CHARACTER_VALUES = ["any"];
 const BOX_OFFICE_VALUES = ["100m"];
 const BOX_OFFICE_MIN = 100e6;
 
@@ -1934,13 +2071,22 @@ const FAQ_ITEMS = [
         which words are left out: plain "3 words" counts them all, so "The Dark Knight" fits;
         <i>(ignore "The")</i> makes it 2; <i>(ignore "A/An")</i>, <i>(ignore "And")</i> and all of them together
         work the same way, wherever the word is in the title. "Spider-Man" is 1 word and "&amp;" isn't one.
-        "3 or more" and "4 or more" include anything longer. <b>Title has a word with a double letter</b> needs the same letter twice in a row
+        "3 or more" and "4 or more" include anything longer. <b>Double Letter Word in Title</b> needs the same letter twice in a row
         inside one word, like the "SS" in <i>Jurassic Park</i> or the "LL" in <i>Kill Bill</i>; numbers don't count.
         <b>Title contains a number</b> means a digit, 0–9, anywhere in the title: <i>Toy Story 2</i> and
         <i>Se7en</i> fit, but "Two" spelled out and Roman numerals (<i>Rocky II</i>) don't. <b>Title contains punctuation</b> means any mark that isn't a letter, a
         number or a space, like the colon in <i>Mission: Impossible</i>, the hyphen in <i>Spider-Man</i> or an apostrophe.
         <b>Released</b> ranges (e.g. "Released 2010–2016") include both end years. All of these
         go by TMDb's English title and release date.`
+  },
+  {
+    q: "What counts as Character Name in Title?",
+    a: `A film whose title has the first or last name of any character in it, credited to anyone in the cast,
+        going by the character names TMDb lists. <i>Batman Begins</i> fits, because TMDb credits "Bruce Wayne /
+        Batman"; <i>The Dark Knight</i> doesn't (only "Bruce Wayne"), and neither does <i>Iron Man</i> (only "Tony Stark").
+        A credit that's the whole title counts, whoever it is: the voice credited as "The Substance" makes
+        <i>The Substance</i> fit. A family name counts in the plural (<i>Meet the Fockers</i>). A job or description
+        isn't a name, so a "Train Passenger" doesn't make <i>The Girl on the Train</i> fit. Documentaries don't count.`
   },
   {
     q: "What counts as an Oscar Nominated Film?",
@@ -2424,7 +2570,7 @@ const DEAL = {
   familyTypes: {
     genre: [["genre", 1]],
     time:  [["decade", 50], ["years", 50]],
-    title: [["startswith", 40], ["contains", 20], ["words", 20], ["doubles", 20], ["punctuation", 40]],
+    title: [["startswith", 40], ["contains", 20], ["words", 20], ["doubles", 20], ["punctuation", 40], ["character", 30]],
     honor: [["oscar", 50], ["boxoffice", 50]],
   },
   // Dealt by default, in random order...
@@ -3521,8 +3667,8 @@ function syncSandboxCategorySelects(c, cat){
 // Copies the actors and categories of a moviegrid.io puzzle: today's when the
 // box is empty, otherwise an archived one, by link, number or date (see
 // parseMoviegridInput). Categories this game
-// has an equivalent for come across as that category; the rest (character
-// names, when it's set, a director as a row, ...) are left blank in Sandbox mode
+// has an equivalent for come across as that category; the rest (when it's
+// set, a real person, a director as a row, ...) are left blank in Sandbox mode
 // for you to fill.
 //
 // moviegrid.io doesn't let other sites read its pages (no CORS headers), and
@@ -3761,6 +3907,7 @@ function moviegridCategory(clue){
   }
   if(clue.isNumber) return makeCategory("number", "digit");
   if(clue.isPunctuation || /punctuation/i.test(name)) return makeCategory("punctuation", "any");
+  if(clue.isCharacter || /^character\s+name\s+in\s+title$/i.test(name)) return makeCategory("character", "any");
   return null;
 }
 

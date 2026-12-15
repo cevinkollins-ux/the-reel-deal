@@ -55,11 +55,11 @@ numbering (#1995 is TV Grid 165). So the page looks the number up instead: it
 guesses from dailies whose numbers it knows, reads that page, and narrows in.
 Every daily it reads is remembered in the browser, so most dates take one to
 three reads. TV Grid puzzles are refused, since their answers are TV shows. Columns with an equivalent here come across: title letters and word
-counts, "Title contains", double letters, year ranges, genre, Oscar nominated, $100M+ box office.
+counts, "Title contains", double letters, year ranges, genre, Oscar nominated, $100M+ box office, character name in title.
 Actors outside the pool are looked up on TMDb (by the photo moviegrid shows, when
 two people share a name), and share links carry their TMDb ids. "Director/Actor"
 rows count only acting roles. If everything matches, the grid starts right away.
-If anything doesn't ("Character Name in Title", "Plays a real person", a director's row, ...),
+If anything doesn't ("Set Before 1980", "Plays a real person", a director's row, ...),
 it opens in Sandbox mode with those spots blank. moviegrid.io doesn't allow
 cross-site reads, so the page is fetched through a public reader proxy
 (`r.jina.ai`, then `api.allorigins.win`). Only the moviegrid address is sent.
@@ -112,6 +112,15 @@ itself, so every few months is enough:
 python3 v2/research/build_boxoffice.py --write
 ```
 
+**Character Name in Title** is a block too. It reads every pool film's cast
+(about 6 minutes the first time), so run it every few months or when `ACTORS`
+changes. Its rule is written twice, in the script and in the page
+(`titleHasCharacter`); change both:
+
+```bash
+python3 v2/research/build_characters.py --write
+```
+
 **Pre-dealt Dailies** run out on 2027-01-14. To add more, open the Scoring lab,
 expand "Deal upcoming Dailies ahead of time", and paste the block it prints
 over `PREDEALT_DAILIES`. With the dev server running, the same list can be
@@ -136,6 +145,7 @@ tools/tmdbcache.py         TMDb client with a one-day disk cache (v2/.cache/, ig
 research/build_data.py     builds the <generated-data> block in index.html
 research/build_oscars.py   builds the <oscar-data> block (Wikipedia + Wikidata)
 research/build_boxoffice.py  builds the <boxoffice-data> block (TMDb, plus corrections)
+research/build_characters.py builds the <character-data> block (every pool film's cast)
 research/model.py          the scoring model in Python, mirroring the page
 research/crosscheck.py     confirms the page's scoring and model.py agree
 research/audit_pool.py     re-runs the audit of the original's actor and category pools
