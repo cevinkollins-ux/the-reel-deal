@@ -78,7 +78,7 @@ Every category comes from one of sixteen fixed types (three of them retired). Ea
 | Title contains punctuation | "Title contains punctuation" | `PUNCTUATION_VALUES` (one value) |
 | Title contains "The" | 'Title Contains "The"' | `THE_WORD_VALUES` (one value) |
 | Character name in title | "Character Name in Title" | `CHARACTER_TITLE_IDS`, a list stored in the page, plus a live check (`titleHasCharacter`) |
-| Release-year range | "Released 2010–2016" | any 5–10 year span from 1980 to this year (`allYearRanges()`) |
+| Release-year range | "Released 1995–2015" | any 15–21 year span from 1980 to this year (`allYearRanges()`) |
 | Oscar nominated | "Oscar Nominated Film" | `OSCAR_FILM_IDS`, a list stored in the page |
 | $100M+ box office | "$100M+ Box Office" | `BOX_OFFICE_100M_IDS`, a list stored in the page, plus a live check of recent films |
 
@@ -96,7 +96,7 @@ A deal draws three actors at random, then one column from each family: genre, ti
 - **Title contains** checks the whole title, "The" included.
 - **Title word count** has five ignore rules, always named in the label: none ("The Dark Knight" is 3 words), `(ignore "The")` (2), `(ignore "A/An")`, `(ignore "And")`, and all of them. The words are left out wherever they are in the title. Before 2026-12-01 (`WORD_MODES_DEAL_FROM`) Dailies always ignore all of them, and so do old links. "&" is never a word, and punctuation doesn't split a word, so "Spider-Man" is 1. It's dealt in Dailies from 2026-11-27 on (its `dealsFrom`), after the pre-dealt ones.
 - **Double Letter Word in Title** needs the same letter twice in a row inside one word: the SS in "Jurassic Park", the LL in "Kill Bill". A space or punctuation breaks a pair ("Black Klansman" doesn't count), and digits aren't letters ("2001" doesn't count on its own). It's dealt in Dailies from 2026-11-28 on (its `dealsFrom`); the title family's weights are now starts with 40, contains 20, word count 20, double letter 20, punctuation 40 (it fits only about 2 trios in 5).
-- **Release-year ranges** include both end years. A range that's exactly a decade (e.g. 2010–2019) is left out, since Decade covers it.
+- **Release-year ranges** include both end years. They were 5–10 years until 2026-12-14, when they were widened to 15–21 to match MovieGrid's (its last month of dailies used 2010–2026, 1995–2015, 1985–2005, 1990–2009 and 1980–2000). Stored Dailies and old links keep their narrower ranges.
 - Like Genre and Decade, these three need at least 5 matching films per actor before they're dealt. They use only a film's title and release date, so they cost no extra TMDb calls.
 - These three types only appear in Dailies from 2026-11-09 on (`TITLE_YEAR_CATEGORIES_FROM`), so a Daily already in progress didn't change when they were added. Random deals and Sandbox have them now.
 

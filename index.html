@@ -872,7 +872,10 @@ const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const LETTER_RANGE_MIN = 7, LETTER_RANGE_MAX = 10; // letters covered, inclusive: "D-M" is 10
 const CONTAINS_LETTER_SETS = ["FVWY"];
 const YEAR_RANGE_EARLIEST = 1980;
-const YEAR_RANGE_MIN = 5, YEAR_RANGE_MAX = 10; // years covered, inclusive: "2010-2014" is 5
+// Years covered, inclusive: "2010-2026" is 17. Widened from 5-10 on 2026-12-14 to match
+// MovieGrid's ranges (17-21 years: "Released From: 1995-2015"). Stored Dailies and
+// old links keep their narrower ranges; `accepts` takes any span.
+const YEAR_RANGE_MIN = 15, YEAR_RANGE_MAX = 21;
 // How many letter ranges and year ranges one deal tries before moving on.
 // They're checked against credits already in memory, so trying more is free.
 const LETTER_RANGES_PER_DEAL = 8;
@@ -905,13 +908,11 @@ function latestRangeYear(date){
   return parseInt((date || todayInNewYork()).slice(0,4));
 }
 
-function allYearRanges(latest){ // ["1980-1984", ..., "2017-2026"]
+function allYearRanges(latest){ // ["1980-1994", ..., "2012-2026"]
   const out = [];
   for(let start=YEAR_RANGE_EARLIEST; start<=latest; start++){
     for(let n=YEAR_RANGE_MIN; n<=YEAR_RANGE_MAX && start+n-1<=latest; n++){
-      const end = start+n-1;
-      if(start % 10 === 0 && n === 10) continue; // exactly a decade, already its own category
-      out.push(`${start}-${end}`);
+      out.push(`${start}-${start+n-1}`);
     }
   }
   return out;
@@ -2851,28 +2852,37 @@ const PREDEALT_DAILIES = {
   "2026-12-11": {"a":["Javier Bardem","Jack Nicholson","Margot Robbie"],"c":[["genre","Drama"],["oscar","nominated"],["contains","FVWY"]]},
   "2026-12-13": {"a":["Martin Freeman","Helena Bonham Carter","Felicity Jones"],"c":[["genre","Action"],["words","3+"],["years","2006-2015"]]},
   "2026-12-14": {"a":["Laura Dern","Bryce Dallas Howard","Jeff Goldblum"],"c":[["genre","Drama"],["startswith","H-O:none"],["decade",2010]]},
-  "2026-12-18": {"a":["Cameron Diaz","Carrie Fisher","Willem Dafoe"],"c":[["decade",2010],["startswith","P-X:the"],["genre","Adventure"]]},
-  "2026-12-19": {"a":["Michelle Yeoh","Geoffrey Rush","Aaron Eckhart"],"c":[["oscar","nominated"],["words","3+"],["genre","Action"]]},
-  "2026-12-20": {"a":["Channing Tatum","Renée Zellweger","Ryan Gosling"],"c":[["genre","Comedy"],["startswith","I-Q:none"],["decade",2000]]},
-  "2026-12-21": {"a":["Johnny Depp","Jake Gyllenhaal","Ethan Hawke"],"c":[["genre","Thriller"],["years","1998-2006"],["contains","FVWY"]]},
-  "2026-12-22": {"a":["Stanley Tucci","Scarlett Johansson","Felicity Jones"],"c":[["startswith","R-Z"],["decade",2020],["genre","Action"]]},
-  "2026-12-23": {"a":["Zoe Saldaña","Brie Larson","Helen Mirren"],"c":[["years","2016-2022"],["words","1"],["genre","Adventure"]]},
-  "2026-12-24": {"a":["Ryan Reynolds","Tom Holland","Elizabeth Olsen"],"c":[["genre","Science Fiction"],["doubles","any"],["years","2016-2020"]]},
-  "2026-12-25": {"a":["Emma Watson","Demi Moore","Michelle Yeoh"],"c":[["words","3+"],["oscar","nominated"],["genre","Drama"]]},
-  "2026-12-26": {"a":["Eddie Murphy","Ewan McGregor","Andrew Garfield"],"c":[["decade",2020],["words","3"],["genre","Action"]]},
-  "2026-12-29": {"a":["Jennifer Lawrence","Mads Mikkelsen","Marisa Tomei"],"c":[["genre","Drama"],["decade",2010],["contains","FVWY"]]},
-  "2027-01-01": {"a":["Dev Patel","Amy Adams","Laurence Fishburne"],"c":[["decade",2010],["startswith","P-W:none"],["genre","Drama"]]},
-  "2027-01-02": {"a":["Clint Eastwood","Joseph Gordon-Levitt","Kevin Spacey"],"c":[["contains","FVWY"],["decade",2000],["genre","Comedy"]]},
-  "2027-01-03": {"a":["Bryce Dallas Howard","Chris Hemsworth","Jacob Elordi"],"c":[["startswith","Q-W"],["genre","Drama"],["years","2019-2025"]]},
-  "2027-01-04": {"a":["Julianne Moore","Emma Thompson","Sebastian Stan"],"c":[["startswith","O-V:a"],["years","2013-2017"],["genre","Adventure"]]},
-  "2027-01-05": {"a":["George Clooney","Natalie Portman","Sam Rockwell"],"c":[["contains","FVWY"],["genre","Drama"],["decade",2000]]},
-  "2027-01-08": {"a":["Michelle Pfeiffer","J.K. Simmons","Emma Thompson"],"c":[["oscar","nominated"],["contains","FVWY"],["genre","Adventure"]]},
-  "2027-01-09": {"a":["Jennifer Lopez","Bryce Dallas Howard","Robert Pattinson"],"c":[["decade",2000],["genre","Drama"],["words","1"]]},
-  "2027-01-10": {"a":["Julianne Moore","Benedict Cumberbatch","Robert De Niro"],"c":[["decade",2010],["oscar","nominated"],["genre","Drama"]]},
-  "2027-01-11": {"a":["Michael Douglas","Judi Dench","Chris Evans"],"c":[["genre","Comedy"],["years","1998-2006"],["contains","FVWY"]]},
-  "2027-01-12": {"a":["Patrick Stewart","Rebecca Ferguson","Tom Cruise"],"c":[["decade",2010],["words","1"],["genre","Science Fiction"]]},
-  "2027-01-13": {"a":["Emily Blunt","Timothée Chalamet","Forest Whitaker"],"c":[["years","2016-2023"],["genre","Drama"],["startswith","L-S:a"]]},
-  "2027-01-14": {"a":["Scarlett Johansson","Marisa Tomei","Jude Law"],"c":[["genre","Adventure"],["contains","FVWY"],["decade",2010]]},
+  "2026-12-15": {"a":["Jamie Lee Curtis","Jesse Eisenberg","Colin Firth"],"c":[["decade",2010],["genre","Comedy"],["oscar","nominated"]]},
+  "2026-12-16": {"a":["Susan Sarandon","Jason Statham","Miles Teller"],"c":[["genre","Science Fiction"],["years","1998-2015"],["startswith","B-J:none"]]},
+  "2026-12-17": {"a":["Paul Dano","Mike Myers","Jackie Chan"],"c":[["startswith","L-U"],["genre","Drama"],["decade",2000]]},
+  "2026-12-18": {"a":["Carrie Fisher","Michael Shannon","Martin Freeman"],"c":[["decade",2010],["boxoffice","100m"],["startswith","P-X:the"]]},
+  "2026-12-19": {"a":["Helena Bonham Carter","Maggie Gyllenhaal","Timothée Chalamet"],"c":[["genre","Drama"],["years","2005-2022"],["startswith","D-L:the"]]},
+  "2026-12-20": {"a":["Renée Zellweger","Ryan Gosling","Heath Ledger"],"c":[["decade",2000],["startswith","M-V:a"],["genre","Drama"]]},
+  "2026-12-21": {"a":["Jake Gyllenhaal","Helena Bonham Carter","Bryce Dallas Howard"],"c":[["genre","Thriller"],["boxoffice","100m"],["years","1999-2013"]]},
+  "2026-12-22": {"a":["Felicity Jones","Jake Gyllenhaal","Margot Robbie"],"c":[["decade",2020],["genre","Action"],["startswith","E-M:the"]]},
+  "2026-12-23": {"a":["Arnold Schwarzenegger","Stanley Tucci","Willem Dafoe"],"c":[["number","digit"],["decade",2000],["boxoffice","100m"]]},
+  "2026-12-24": {"a":["Millie Bobby Brown","Zoe Saldaña","Matt Damon"],"c":[["startswith","A-J:none"],["decade",2020],["genre","Adventure"]]},
+  "2026-12-25": {"a":["Demi Moore","Salma Hayek","Paul Dano"],"c":[["years","2000-2014"],["genre","Thriller"],["contains","FVWY"]]},
+  "2026-12-26": {"a":["Rupert Grint","Ethan Hawke","Lucy Liu"],"c":[["contains","FVWY"],["decade",2000],["boxoffice","100m"]]},
+  "2026-12-27": {"a":["Mel Gibson","Anna Kendrick","Meryl Streep"],"c":[["decade",2000],["boxoffice","100m"],["genre","Drama"]]},
+  "2026-12-28": {"a":["Jonah Hill","Gerard Butler","Sylvester Stallone"],"c":[["number","digit"],["oscar","nominated"],["genre","Crime"]]},
+  "2026-12-29": {"a":["Mark Wahlberg","Helena Bonham Carter","Vin Diesel"],"c":[["genre","Action"],["decade",1990],["number","digit"]]},
+  "2026-12-30": {"a":["Robert De Niro","Johnny Depp","Anya Taylor-Joy"],"c":[["decade",2010],["punctuation","any"],["genre","Thriller"]]},
+  "2026-12-31": {"a":["Steve Carell","Kristen Wiig","Will Smith"],"c":[["decade",2020],["genre","Comedy"],["boxoffice","100m"]]},
+  "2027-01-01": {"a":["Dev Patel","Sylvester Stallone","Zoe Saldaña"],"c":[["years","2006-2026"],["startswith","A-I"],["genre","Drama"]]},
+  "2027-01-02": {"a":["Joseph Gordon-Levitt","Kevin Spacey","Tom Hanks"],"c":[["genre","Thriller"],["decade",2000],["punctuation","any"]]},
+  "2027-01-03": {"a":["Martin Lawrence","Val Kilmer","Geoffrey Rush"],"c":[["boxoffice","100m"],["decade",2000],["contains","FVWY"]]},
+  "2027-01-04": {"a":["Emma Thompson","Sebastian Stan","J.K. Simmons"],"c":[["decade",2010],["startswith","F-O"],["genre","Drama"]]},
+  "2027-01-05": {"a":["Eddie Murphy","Kristen Wiig","Morgan Freeman"],"c":[["decade",2010],["genre","Action"],["number","digit"]]},
+  "2027-01-06": {"a":["Chris Evans","Vera Farmiga","Ralph Fiennes"],"c":[["words","3+:the"],["genre","Action"],["boxoffice","100m"]]},
+  "2027-01-07": {"a":["Tom Hanks","Whoopi Goldberg","Javier Bardem"],"c":[["boxoffice","100m"],["theword","the"],["genre","Drama"]]},
+  "2027-01-08": {"a":["Miles Teller","Colin Firth","Meg Ryan"],"c":[["boxoffice","100m"],["genre","Drama"],["years","1998-2015"]]},
+  "2027-01-09": {"a":["Christopher Walken","Anthony Hopkins","Jodie Foster"],"c":[["decade",1990],["oscar","nominated"],["startswith","H-P"]]},
+  "2027-01-10": {"a":["Andy Serkis","Robert De Niro","Penélope Cruz"],"c":[["theword","the"],["decade",2000],["genre","Drama"]]},
+  "2027-01-11": {"a":["Adam Driver","Matthew McConaughey","Paul Bettany"],"c":[["decade",2010],["genre","Adventure"],["startswith","G-O:the"]]},
+  "2027-01-12": {"a":["Taraji P. Henson","Willem Dafoe","Marilyn Monroe"],"c":[["genre","Drama"],["oscar","nominated"],["contains","FVWY"]]},
+  "2027-01-13": {"a":["Timothée Chalamet","Martin Lawrence","Dustin Hoffman"],"c":[["years","2005-2024"],["boxoffice","100m"],["genre","Comedy"]]},
+  "2027-01-14": {"a":["Orlando Bloom","Chris Pine","John Krasinski"],"c":[["genre","Action"],["years","2007-2027"],["startswith","A-I:the"]]},
 };
 
 function predealtDaily(date){
