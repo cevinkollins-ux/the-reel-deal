@@ -1043,6 +1043,12 @@ function titleHasNumber(title){ return /[0-9]/.test(title || ""); }
 const PUNCTUATION_VALUES = ["any"];
 function titleHasPunctuation(title){ return /[\p{P}\p{S}]/u.test(title || ""); }
 
+// "The" as a word of its own, anywhere in the title, any case: not just at the
+// start, and not inside another word ("There", "Theory", "Other"). Anything that
+// isn't a letter or digit ends a word, so a hyphen or a colon does too.
+const THE_WORD_VALUES = ["the"];
+function titleHasThe(title){ return /(^|[^A-Z0-9])THE(?![A-Z0-9])/.test(plainTitle(title)); }
+
 function releasedInRange(releaseDate, range){
   const [from, to] = range.split("-").map(Number);
   const year = releaseYear(releaseDate);
@@ -1748,6 +1754,21 @@ const CATEGORY_TYPES = {
     minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
     matches: (profile, v) => profile.credits.filter(m => titleHasDoubleLetter(m.title)),
   },
+  // Added 2026-12-14 from that day's MovieGrid column.
+  theword: {
+    name: 'Title contains "The"',
+    dealsFrom: "2026-12-15",
+    family: "title",
+    label: () => 'Title Contains "The"',
+    // No film titles as examples: any of them could be an answer in the grid.
+    info: `Name a movie where the single word <b>"The"</b> is found anywhere in the title, not just at the start.
+      <br><br>It has to be the word on its own: "The" inside a longer word ("There", "Theory", "Other") doesn't count.`,
+    values: () => THE_WORD_VALUES,
+    optionLabel: () => 'The word "The"',
+    minMatches: MIN_MATCHES_FOR_BROAD_CATEGORY,
+    minKnown: MIN_KNOWN_FOR_BROAD_CATEGORY,
+    matches: (profile, v) => profile.credits.filter(m => titleHasThe(m.title)),
+  },
   years: {
     name: "Release-year range",
     family: "time",
@@ -2076,6 +2097,8 @@ const FAQ_ITEMS = [
         <b>Title contains a number</b> means a digit, 0–9, anywhere in the title: <i>Toy Story 2</i> and
         <i>Se7en</i> fit, but "Two" spelled out and Roman numerals (<i>Rocky II</i>) don't. <b>Title contains punctuation</b> means any mark that isn't a letter, a
         number or a space, like the colon in <i>Mission: Impossible</i>, the hyphen in <i>Spider-Man</i> or an apostrophe.
+        <b>Title Contains "The"</b> needs "The" as a word of its own anywhere in the title, like <i>Pirates of the Caribbean</i>;
+        "The" inside a longer word (<i>There Will Be Blood</i>) doesn't count.
         <b>Released</b> ranges (e.g. "Released 2010–2016") include both end years. All of these
         go by TMDb's English title and release date.`
   },
@@ -2570,7 +2593,7 @@ const DEAL = {
   familyTypes: {
     genre: [["genre", 1]],
     time:  [["decade", 50], ["years", 50]],
-    title: [["startswith", 40], ["contains", 20], ["words", 20], ["doubles", 20], ["punctuation", 40], ["character", 30]],
+    title: [["startswith", 40], ["contains", 20], ["words", 20], ["doubles", 20], ["punctuation", 40], ["character", 30], ["theword", 20]],
     honor: [["oscar", 50], ["boxoffice", 50]],
   },
   // Dealt by default, in random order...
@@ -3889,6 +3912,7 @@ function moviegridCategory(clue){
     const mode = moviegridIgnoreMode(name, "words");
     return mode && TITLE_WORD_COUNTS.includes(count) ? makeCategory("words", count + WORD_MODES[mode].suffix) : null;
   }
+  if(/^title\s+contains\s+(?:the\s+word\s+)?['"‘’“”]?the['"‘’“”]?$/i.test(name)) return makeCategory("theword", "the");
   if((m = name.match(/^title\s+contains\s+(?:an?\s+)?(.+)$/i))){
     const tokens = m[1].split(/\s*,\s*|\s+/).filter(t => t && !/^or$/i.test(t));
     if(tokens.length && tokens.every(t => /^[a-z]$/i.test(t))){

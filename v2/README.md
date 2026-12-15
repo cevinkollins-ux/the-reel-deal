@@ -55,7 +55,7 @@ numbering (#1995 is TV Grid 165). So the page looks the number up instead: it
 guesses from dailies whose numbers it knows, reads that page, and narrows in.
 Every daily it reads is remembered in the browser, so most dates take one to
 three reads. TV Grid puzzles are refused, since their answers are TV shows. Columns with an equivalent here come across: title letters and word
-counts, "Title contains", double letters, year ranges, genre, Oscar nominated, $100M+ box office, character name in title.
+counts, "Title contains", double letters, year ranges, genre, Oscar nominated, $100M+ box office, character name in title, title contains "The".
 Actors outside the pool are looked up on TMDb (by the photo moviegrid shows, when
 two people share a name), and share links carry their TMDb ids. "Director/Actor"
 rows count only acting roles. If everything matches, the grid starts right away.
