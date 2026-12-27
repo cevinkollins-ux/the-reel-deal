@@ -37,8 +37,8 @@ The 75 MovieGrid daily puzzles from Oct 14 to Dec 27, 2026 (#1906–#2033), read
 | Title Starts with a Vowel (Ignore 'The') | 1 | `—` | not supported |
 
 Rows: 225 in all. 28 are "Director/Actor: X", which the import plays with only X's acting roles. 2 are
-director-only (Director: Steven Spielberg), which the import leaves blank. 30 different actors weren't in the
-280-actor pool on 2026-12-27 (Adrien Brody, Alec Baldwin, Andie MacDowell, Anthony Mackie, Bill Skarsgård, Blake Lively, Carey Mulligan, Catherine Zeta-Jones, Daniel Day-Lewis, Daniel Kaluuya, Eddie Redmayne, Elle Fanning, Guy Pearce, Jeffrey Wright, Jennifer Connelly, Jesse Plemons, John C. Reilly, John Goodman, John Malkovich, Laura Linney, Martin Scorsese, Michael Cera, Parker Posey, Regina Hall, Rosamund Pike, Rosario Dawson, Rose Byrne, Simon Pegg, Sofia Coppola, Toni Collette); the import looks those up on TMDb.
+director-only (Director: Steven Spielberg), which the import leaves blank. 26 different actors weren't in the
+284-actor pool on 2026-12-27 (Adrien Brody, Alec Baldwin, Andie MacDowell, Anthony Mackie, Bill Skarsgård, Blake Lively, Catherine Zeta-Jones, Daniel Kaluuya, Eddie Redmayne, Elle Fanning, Guy Pearce, Jeffrey Wright, Jennifer Connelly, Jesse Plemons, John C. Reilly, Laura Linney, Martin Scorsese, Michael Cera, Parker Posey, Regina Hall, Rosamund Pike, Rosario Dawson, Rose Byrne, Simon Pegg, Sofia Coppola, Toni Collette); the import looks those up on TMDb.
 
 ## Dailies
 
