@@ -389,6 +389,18 @@ the films TMDb lists as an actor's `known_for` clear the threshold.
   votes, so it will look more famous than it is until the table is rebuilt.
   That errs in a harmless direction (new releases are fresh in memory), but
   the table wants rebuilding every month or two.
+- **Recent films score too rare** (found 2027-01-02, not fixed). Checked against
+  MovieGrid's most popular answer for each square of its dailies from 2026-12-03
+  to 2027-01-01 (`research/moviegrid_categories.md`). Where that answer was more
+  than three years old, our median score for it was 56, and 4 of 223 scored 75
+  or more. Where it was under three years old, the median was 67, and 5 of 27
+  did: *The Debut* (Julianne Moore, 99), *Behemoth!* (Pedro Pascal, 97), *Rust*
+  (Alec Baldwin, 92), *Song Sung Blue* (Kate Hudson, 83) and *If I Had Legs I'd
+  Kick You* (Rose Byrne, 80). Their TMDb votes haven't caught up with how fresh
+  they are in players' minds, and the year adjustment doesn't make up for it.
+  Big releases are fine (*Project Hail Mary* scores 50). It also makes a jump: a
+  dated film that isn't out yet scores 50, then *The Debut* scores 99 once it is.
+  One month of puzzles, so a small sample. (Each actor + film is counted once.)
 - **It's still a proxy.** The real measure of a deep cut is how few *players*
   pick it, as the sports grids do. That needs a server collecting answers.
 
